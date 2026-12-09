@@ -1,36 +1,24 @@
-const SETTINGS_KEY = "elfin_settings_v1";
+/* ================= 1. 獨立音量設定（BGM 與 SFX 分開控制） ================= */
+const SETTINGS_KEY = "elfin_audio_settings_v2";
 
-function loadSettings() {
+function loadAudioSettings() {
   try {
     const saved = localStorage.getItem(SETTINGS_KEY);
     if (saved) {
-      return {
-        bgmVolume: 0.5,
-        sfxVolume: 0.7,
-        bgmMuted: false,
-        ...JSON.parse(saved)
-      };
+      return { bgmVolume: 0.5, sfxVolume: 0.7, ...JSON.parse(saved) };
     }
   } catch (err) {
-    console.warn("讀取設定失敗，改用預設值：", err);
+    console.warn("讀取音量設定失敗，使用預設值");
   }
   return {
-    bgmVolume: 0.5,
-    sfxVolume: 0.7,
-    bgmMuted: false
+    bgmVolume: 0.5, // 背景音樂預設音量（0.0 ~ 1.0）
+    sfxVolume: 0.7  // 按鍵音效預設音量（0.0 ~ 1.0）
   };
 }
 
-function saveSettings(settings) {
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  } catch (err) {
-    console.warn("儲存設定失敗：", err);
-  }
-}
+const audioSettings = loadAudioSettings();
 
-const gameSettings = loadSettings();
-
+/* ================= 2. 取得畫面上的元素 ================= */
 const titleBgm = document.getElementById("titleBgm");
 const sfxHover = document.getElementById("sfxHover");
 const sfxClick = document.getElementById("sfxClick");
@@ -39,72 +27,75 @@ const bgmIcon = document.getElementById("bgmIcon");
 const bgmLabel = document.getElementById("bgmLabel");
 const menuButtons = document.querySelectorAll(".menu-btn");
 
-titleBgm.volume = gameSettings.bgmVolume;
-sfxHover.volume = gameSettings.sfxVolume;
-sfxClick.volume = gameSettings.sfxVolume;
+// 套用初始音量
+titleBgm.volume = audioSettings.bgmVolume;
+sfxHover.volume = audioSettings.sfxVolume;
+sfxClick.volume = audioSettings.sfxVolume;
 
-// 依照「設定狀態」更新按鈕顯示（預設即為 ON）
-function updateBgmToggleUI() {
-  const isOn = !gameSettings.bgmMuted;
-  bgmLabel.textContent = isOn ? "BGM: ON" : "BGM: OFF";
-  bgmIcon.textContent = isOn ? "♪" : "✕";
-  bgmToggleBtn.setAttribute("aria-pressed", String(isOn));
-  bgmToggleBtn.classList.toggle("is-muted", !isOn);
+/* ================= 3. 同步 BGM 按鈕文字（以「實際是否正在播放」為唯一標準） ================= */
+function syncBgmUI() {
+  const isPlaying = !titleBgm.paused && !titleBgm.ended;
+  bgmIcon.textContent = isPlaying ? "♪" : "✕";
+  bgmLabel.textContent = isPlaying ? "BGM: ON" : "BGM: OFF";
+  bgmToggleBtn.setAttribute("aria-pressed", String(isPlaying));
+  bgmToggleBtn.classList.toggle("is-muted", !isPlaying);
 }
 
-async function playBgm() {
-  try {
-    await titleBgm.play();
-  } catch (err) {
-    console.warn("等待使用者點擊畫面後播放 BGM：", err.message);
+// 只要音樂開始播或暫停，就自動更新按鈕文字，絕不會反過來
+titleBgm.addEventListener("play", syncBgmUI);
+titleBgm.addEventListener("pause", syncBgmUI);
+
+/* ================= 4. 右上角 BGM 開關點擊控制 ================= */
+bgmToggleBtn.addEventListener("click", () => {
+  playClickSound();
+
+  if (titleBgm.paused) {
+    titleBgm.play().catch((err) => {
+      console.warn("BGM 播放失敗：", err);
+      syncBgmUI();
+    });
+  } else {
+    titleBgm.pause();
   }
-}
+});
 
+/* ================= 5. 首次點擊畫面空白處時自動啟動 BGM ================= */
+function startBgmOnFirstClick(e) {
+  // 如果點的是右上角 BGM 按鈕本身，交給上面的 click 處理，不重複觸發
+  if (bgmToggleBtn.contains(e.target)) {
+    document.removeEventListener("click", startBgmOnFirstClick);
+    return;
+  }
+
+  if (titleBgm.paused) {
+    titleBgm.play().catch(() => {});
+  }
+  document.removeEventListener("click", startBgmOnFirstClick);
+}
+document.addEventListener("click", startBgmOnFirstClick);
+
+/* ================= 6. 按鍵音效（快速劃過每次皆重播） ================= */
 function playHoverSound() {
-  if (gameSettings.sfxVolume <= 0) return;
+  if (audioSettings.sfxVolume <= 0) return;
   sfxHover.currentTime = 0;
   sfxHover.play().catch(() => {});
 }
 
 function playClickSound() {
-  if (gameSettings.sfxVolume <= 0) return;
+  if (audioSettings.sfxVolume <= 0) return;
   sfxClick.currentTime = 0;
   sfxClick.play().catch(() => {});
 }
 
-// 1. 載入時套用 UI 並嘗試播放
-updateBgmToggleUI();
-if (!gameSettings.bgmMuted) {
-  playBgm();
-}
-
-// 2. 首次點擊畫面空白處時自動喚醒 BGM
-function handleFirstInteraction(e) {
-  if (bgmToggleBtn.contains(e.target)) return;
-  if (!gameSettings.bgmMuted && titleBgm.paused) {
-    playBgm();
-  }
-  document.removeEventListener("pointerdown", handleFirstInteraction);
-}
-document.addEventListener("pointerdown", handleFirstInteraction);
-
-// 3. 點擊右上角 BGM 開關
-bgmToggleBtn.addEventListener("click", () => {
-  playClickSound();
-  gameSettings.bgmMuted = !gameSettings.bgmMuted;
-
-  if (gameSettings.bgmMuted) {
-    titleBgm.pause();
-  } else {
-    playBgm();
-  }
-
-  updateBgmToggleUI();
-  saveSettings(gameSettings);
-});
-
-// 4. 主選單四顆按鈕的移入與點擊音效
+// 綁定四顆主選單按鈕的移入與點擊音效
 menuButtons.forEach((btn) => {
   btn.addEventListener("mouseenter", playHoverSound);
   btn.addEventListener("click", playClickSound);
+});
+
+/* ================= 7. 網頁載入完成時初始化 ================= */
+syncBgmUI();
+titleBgm.play().catch(() => {
+  // 若瀏覽器阻擋自動播放，按鈕會誠實顯示 BGM: OFF，等玩家點擊後自動變成 ON
+  syncBgmUI();
 });
