@@ -1,4 +1,14 @@
-* {
+:root {
+  --bg-fallback: #f6ede4;
+  --text-muted: #6b5e66;
+  --glass-bg: rgba(255, 252, 248, 0.55);
+  --glass-bg-hover: rgba(255, 252, 248, 0.85);
+  --glass-border: rgba(130, 118, 125, 0.35);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -9,7 +19,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #f6ede4;
+  background-color: var(--bg-fallback);
 }
 
 /* 滿版視窗容器 */
@@ -17,6 +27,7 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -33,7 +44,7 @@ body {
   pointer-events: none;
 }
 
-/* 右側選單區塊：更靠右、間距更緊密 */
+/* 右側選單區塊：靠右、間距緊密 */
 .menu-nav {
   position: absolute;
   top: 57%;
@@ -53,19 +64,22 @@ body {
   padding: 0;
   cursor: pointer;
   line-height: 0;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
 }
 
-.menu-btn:hover {
+.menu-btn:hover,
+.menu-btn:focus-visible {
   transform: scale(1.07);
   filter: brightness(1.04);
+  outline: none;
 }
 
 .menu-btn:active {
   transform: scale(0.99);
 }
 
-/* 選項圖檔尺寸放大 */
+/* 選項圖檔尺寸 */
 .menu-btn img {
   display: block;
   width: clamp(135px, 13.5vw, 220px);
@@ -82,22 +96,26 @@ body {
   z-index: 10;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(130, 118, 125, 0.35);
-  background: rgba(255, 252, 248, 0.55);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  color: #6b5e66;
-  font-family: "Noto Serif TC", serif;
+  color: var(--text-muted);
+  font-family: "Noto Serif TC", "Songti TC", serif;
   font-size: 13px;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
   opacity: 0.85;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
 }
 
-.bgm-toggle:hover {
-  background: rgba(255, 252, 248, 0.85);
+.bgm-toggle:hover,
+.bgm-toggle:focus-visible {
+  background: var(--glass-bg-hover);
   opacity: 1;
   transform: translateY(-1px);
+  outline: none;
 }
 
 .bgm-toggle:active {
