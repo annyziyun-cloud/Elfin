@@ -89,6 +89,23 @@ body {
   -webkit-user-drag: none;
 }
 
+/* ================= 5-1. 底部並排圖標（Gallery / Notice） ================= */
+.menu-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;                      /* 兩顆圖標之間的左右間距 */
+  padding-left: 6px;              /* 微調左側對齊視覺（不需縮排可改 0） */
+}
+
+.icon-btn {
+  transform-origin: center;       /* 圖標從中心點放大 */
+}
+
+.icon-btn img {
+  width: clamp(46px, 4.5vw, 68px); /* 圖標寬度（可依實際圖檔大小微調） */
+  height: auto;
+}
+
 /* ================= 6. 右上角半透明 BGM 開關按鈕 ================= */
 .bgm-toggle-btn {
   position: absolute;
