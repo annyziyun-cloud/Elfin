@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elfin</title>
-  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
 </head>
 <body>
   <main class="title-stage" aria-label="Elfin 遊戲封面">
@@ -12,25 +13,32 @@
       class="cover-bg"
       src="assets/images/cover.png"
       alt="Elfin 封面"
-    />
+      draggable="false"
+    >
 
     <!-- 右上角半透明 BGM 控制按鈕 -->
-    <button class="bgm-toggle" id="bgmToggle" type="button" aria-label="切換背景音樂">
+    <button
+      class="bgm-toggle"
+      id="bgmToggle"
+      type="button"
+      aria-label="切換背景音樂"
+      aria-pressed="false"
+    >
       BGM: OFF
     </button>
 
     <nav class="menu-nav" aria-label="主選單選項">
-      <button class="menu-btn" type="button" aria-label="START">
-        <img src="assets/images/btn-start.png" alt="START" />
+      <button class="menu-btn" id="btnStart" type="button" aria-label="START">
+        <img src="assets/images/btn-start.png" alt="START" draggable="false">
       </button>
-      <button class="menu-btn" type="button" aria-label="SETTINGS">
-        <img src="assets/images/btn-settings.png" alt="SETTINGS" />
+      <button class="menu-btn" id="btnSettings" type="button" aria-label="SETTINGS">
+        <img src="assets/images/btn-settings.png" alt="SETTINGS" draggable="false">
       </button>
-      <button class="menu-btn" type="button" aria-label="SAVES">
-        <img src="assets/images/btn-saves.png" alt="SAVES" />
+      <button class="menu-btn" id="btnSaves" type="button" aria-label="SAVES">
+        <img src="assets/images/btn-saves.png" alt="SAVES" draggable="false">
       </button>
-      <button class="menu-btn" type="button" aria-label="QUIT">
-        <img src="assets/images/btn-quit.png" alt="QUIT" />
+      <button class="menu-btn" id="btnQuit" type="button" aria-label="QUIT">
+        <img src="assets/images/btn-quit.png" alt="QUIT" draggable="false">
       </button>
     </nav>
   </main>
@@ -39,7 +47,5 @@
   <audio id="titleBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
   <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
   <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
-
-  <script src="js/index.js"></script>
 </body>
 </html>
