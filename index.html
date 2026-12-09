@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elfin</title>
+
+  <!-- 載入封面樣式表 -->
   <link rel="stylesheet" href="css/index.css">
+
+  <!-- 載入封面互動腳本（defer 確保畫面載入完才執行） -->
   <script src="js/index.js" defer></script>
 </head>
 <body>
+  <!-- ================= 封面主舞台 ================= -->
   <main class="title-stage" aria-label="Elfin 遊戲封面">
+
+    <!-- 封面底圖 -->
     <img
       class="cover-bg"
       src="assets/images/cover.png"
@@ -16,18 +23,19 @@
       draggable="false"
     >
 
-    <!-- 右上角輕巧背景音樂開關 -->
-<button
-  type="button"
-  id="bgmToggleBtn"
-  class="bgm-toggle-btn"
-  aria-label="Toggle Background Music"
-  aria-pressed="true"
->
-  <span class="bgm-icon" id="bgmIcon">♪</span>
-  <span class="bgm-label" id="bgmLabel">BGM: ON</span>
-</button>
+    <!-- 右上角：背景音樂開關按鈕 -->
+    <button
+      type="button"
+      id="bgmToggleBtn"
+      class="bgm-toggle-btn"
+      aria-label="切換背景音樂"
+      aria-pressed="false"
+    >
+      <span class="bgm-icon" id="bgmIcon">✕</span>
+      <span class="bgm-label" id="bgmLabel">BGM: OFF</span>
+    </button>
 
+    <!-- 右側：主選單四顆圖片按鈕 -->
     <nav class="menu-nav" aria-label="主選單選項">
       <button class="menu-btn" id="btnStart" type="button" aria-label="START">
         <img src="assets/images/btn-start.png" alt="START" draggable="false">
@@ -42,9 +50,10 @@
         <img src="assets/images/btn-quit.png" alt="QUIT" draggable="false">
       </button>
     </nav>
+
   </main>
 
-  <!-- 音訊資源：BGM 與音效分開 -->
+  <!-- ================= 音訊檔案（BGM 與 SFX 分開） ================= -->
   <audio id="titleBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
   <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
   <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
