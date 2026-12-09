@@ -93,9 +93,9 @@ body {
 .menu-icons {
   display: flex;
   align-items: center;
-  margin-top: 14px;               /* 往下微調：數字越大越往下 */
+  margin-top: 28px;               /* 往下微調：數字越大越往下 */
   gap: 36px;                      /* 兩顆圖標之間的左右間距：數字越大越開 */
-  padding-left: 6px;              /* 微調左側對齊視覺（不需縮排可改 0） */
+  padding-left: 10px;              /* 微調左側對齊視覺（不需縮排可改 0） */
 }
 
 .icon-btn {
