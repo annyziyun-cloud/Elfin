@@ -45,16 +45,15 @@ body {
   pointer-events: none;
 }
 
-/* ================= 4. 右側主選單位置與排版 ================= */
+/* ================= 4. 中下方主選單位置與置左對齊 ================= */
 .menu-nav {
   position: absolute;
-  top: 57%;                       /* 上下位置：數字越大越往下 */
-  left: 76%;                      /* 左右位置：數字越大越往右 */
-  transform: translate(-50%, -30%);
+  top: 46%;                       /* 上下位置：數字越大越往下 */
+  left: 39%;                      /* 左右位置：數字越大越往右 */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;                       /* 四顆按鈕之間的上下間距 */
+  align-items: flex-start;        /* 置左對齊，讓對話框尖尖處切齊 */
+  gap: 10px;                      /* 三顆按鈕之間的上下間距 */
   z-index: 2;
 }
 
@@ -66,14 +65,15 @@ body {
   padding: 0;
   cursor: pointer;
   line-height: 0;
+  transform-origin: left center;  /* 放大時以左側尖角為基準，不會歪掉 */
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
 }
 
 .menu-btn:hover,
 .menu-btn:focus-visible {
-  transform: scale(1.07);         /* 滑鼠移入時微幅放大 */
-  filter: brightness(1.04);
+  transform: scale(1.06);         /* 滑鼠移入時微幅放大 */
+  filter: brightness(1.03);
   outline: none;
 }
 
@@ -83,7 +83,7 @@ body {
 
 .menu-btn img {
   display: block;
-  width: clamp(135px, 13.5vw, 220px); /* 按鈕寬度：最小 135px、最大 220px */
+  width: clamp(190px, 21vw, 320px); /* 對話框寬度（可依視覺大小微調） */
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
