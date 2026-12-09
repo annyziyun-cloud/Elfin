@@ -88,12 +88,15 @@ body {
   -webkit-user-drag: none;
 }
 
-/* 右上角半透明 BGM 開關按鈕 */
-.bgm-toggle {
+/* 右上角輕巧背景音樂開關 */
+.bgm-toggle-btn {
   position: absolute;
   top: 24px;
   right: 28px;
   z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--glass-border);
@@ -110,14 +113,19 @@ body {
   transition: background 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
 }
 
-.bgm-toggle:hover,
-.bgm-toggle:focus-visible {
+.bgm-toggle-btn:hover,
+.bgm-toggle-btn:focus-visible {
   background: var(--glass-bg-hover);
   opacity: 1;
   transform: translateY(-1px);
   outline: none;
 }
 
-.bgm-toggle:active {
+.bgm-toggle-btn:active {
   transform: translateY(0);
+}
+
+/* 關閉狀態稍微淡一點 */
+.bgm-toggle-btn.is-muted {
+  opacity: 0.55;
 }
