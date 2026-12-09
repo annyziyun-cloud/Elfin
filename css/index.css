@@ -73,3 +73,33 @@ body {
   user-select: none;
   -webkit-user-drag: none;
 }
+
+/* 右上角半透明 BGM 開關按鈕 */
+.bgm-toggle {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 118, 125, 0.35);
+  background: rgba(255, 252, 248, 0.55);
+  backdrop-filter: blur(4px);
+  color: #6b5e66;
+  font-family: "Noto Serif TC", serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+  opacity: 0.85;
+}
+
+.bgm-toggle:hover {
+  background: rgba(255, 252, 248, 0.85);
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.bgm-toggle:active {
+  transform: translateY(0);
+}
