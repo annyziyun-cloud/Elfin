@@ -14,6 +14,11 @@
       alt="Elfin 封面"
     />
 
+    <!-- 右上角半透明 BGM 控制按鈕 -->
+    <button class="bgm-toggle" id="bgmToggle" type="button" aria-label="切換背景音樂">
+      BGM: OFF
+    </button>
+
     <nav class="menu-nav" aria-label="主選單選項">
       <button class="menu-btn" type="button" aria-label="START">
         <img src="assets/images/btn-start.png" alt="START" />
@@ -29,5 +34,12 @@
       </button>
     </nav>
   </main>
+
+  <!-- 音訊資源：BGM 與音效分開 -->
+  <audio id="titleBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+
+  <script src="js/index.js"></script>
 </body>
 </html>
