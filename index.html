@@ -19,21 +19,11 @@
       background-color: #f6ede4;
     }
 
-    /* 16:9 封面容器，置中滿版並保留畫面比例 */
+    /* 滿版視窗容器：不按 F11 也不會左右留白 */
     .title-stage {
       position: relative;
       width: 100vw;
       height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #f6ede4;
-    }
-
-    .title-frame {
-      position: relative;
-      width: min(100vw, 177.78vh);
-      height: min(100vh, 56.25vw);
       overflow: hidden;
     }
 
@@ -44,21 +34,22 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: left center;
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
     }
 
-    /* 右側暖色空白處：由上到下垂直排列、偏小巧精緻 */
+    /* 右下方暖色空白處：由上到下垂直排列、避開 Elfin 字樣與右下花叢 */
     .menu-nav {
       position: absolute;
-      top: 44%;
-      left: 65%;
-      transform: translate(-50%, -35%);
+      top: 56%;
+      left: 71%;
+      transform: translate(-50%, -30%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2.2%;
+      gap: 16px;
       z-index: 2;
     }
 
@@ -69,11 +60,21 @@
       padding: 0;
       cursor: pointer;
       line-height: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.07);
+      filter: brightness(1.04);
+    }
+
+    .menu-btn:active {
+      transform: scale(0.99);
     }
 
     .menu-btn img {
       display: block;
-      width: clamp(110px, 11.5vw, 185px);
+      width: clamp(110px, 11vw, 180px);
       height: auto;
       user-select: none;
       -webkit-user-drag: none;
@@ -82,28 +83,26 @@
 </head>
 <body>
   <main class="title-stage" aria-label="Elfin 遊戲封面">
-    <div class="title-frame">
-      <img
-        class="cover-bg"
-        src="assets/images/cover.png"
-        alt="Elfin 封面"
-      />
+    <img
+      class="cover-bg"
+      src="assets/images/cover.png"
+      alt="Elfin 封面"
+    />
 
-      <nav class="menu-nav" aria-label="主選單選項">
-        <button class="menu-btn" type="button" aria-label="START">
-          <img src="assets/images/btn-start.png" alt="START" />
-        </button>
-        <button class="menu-btn" type="button" aria-label="SETTINGS">
-          <img src="assets/images/btn-settings.png" alt="SETTINGS" />
-        </button>
-        <button class="menu-btn" type="button" aria-label="SAVES">
-          <img src="assets/images/btn-saves.png" alt="SAVES" />
-        </button>
-        <button class="menu-btn" type="button" aria-label="QUIT">
-          <img src="assets/images/btn-quit.png" alt="QUIT" />
-        </button>
-      </nav>
-    </div>
+    <nav class="menu-nav" aria-label="主選單選項">
+      <button class="menu-btn" type="button" aria-label="START">
+        <img src="assets/images/btn-start.png" alt="START" />
+      </button>
+      <button class="menu-btn" type="button" aria-label="SETTINGS">
+        <img src="assets/images/btn-settings.png" alt="SETTINGS" />
+      </button>
+      <button class="menu-btn" type="button" aria-label="SAVES">
+        <img src="assets/images/btn-saves.png" alt="SAVES" />
+      </button>
+      <button class="menu-btn" type="button" aria-label="QUIT">
+        <img src="assets/images/btn-quit.png" alt="QUIT" />
+      </button>
+    </nav>
   </main>
 </body>
 </html>
