@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Elfin</title>
-
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
   <script src="js/index.js" defer></script>
 </head>
@@ -61,20 +64,21 @@
 
     <!-- ================= 開始新遊戲確認視窗（共用遊戲視窗樣式） ================= -->
     <div class="modal-overlay" id="startModal" aria-hidden="true">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
-        <!-- 上半部：文字內容區 -->
-        <div class="modal-body">
-          <h2 class="modal-title" id="startModalTitle">Start a New Game?</h2>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
+        <!-- 視窗本體：純 CSS 邊框與彈性高度 -->
+        <div class="modal-card">
+          <h2 class="modal-title" id="startModalTitle">Start a new game?</h2>
+          <hr class="modal-divider" aria-hidden="true">
           <p class="modal-hint">
             Already have a story in progress?<br>
             You can load it from <strong>Saves</strong> anytime.
           </p>
         </div>
 
-        <!-- 下半部：滿版雙分區選項（各占 50%） -->
+        <!-- 下方：分開的圓角膠囊雙按鈕（左右並排、中間留間隙） -->
         <div class="modal-actions">
-          <button type="button" class="modal-btn modal-btn-cancel" id="btnCancelStart">Cancel</button>
-          <button type="button" class="modal-btn modal-btn-confirm" id="btnConfirmStart">Start</button>
+          <button type="button" class="modal-pill modal-btn-cancel" id="btnCancelStart">Cancel</button>
+          <button type="button" class="modal-pill modal-btn-confirm" id="btnConfirmStart">Start</button>
         </div>
       </div>
     </div>
