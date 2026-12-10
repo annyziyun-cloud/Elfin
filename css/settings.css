@@ -200,7 +200,7 @@ body {
 .sub-options {
   position: absolute;
   top: 41%;
-  right: 25%;
+  right: 30%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
