@@ -67,6 +67,20 @@ function playClickSound() {
 }
 
 /* ================= 5. 主選單互動（移入音效＋點擊鑰匙開鎖動畫） ================= */
+const startModal = document.getElementById("startModal");
+const btnConfirmStart = document.getElementById("btnConfirmStart");
+const btnCancelStart = document.getElementById("btnCancelStart");
+
+function openStartModal() {
+  startModal.classList.add("is-open");
+  startModal.setAttribute("aria-hidden", "false");
+}
+
+function closeStartModal() {
+  startModal.classList.remove("is-open");
+  startModal.setAttribute("aria-hidden", "true");
+}
+
 menuButtons.forEach((btn) => {
   btn.addEventListener("mouseenter", playHoverSound);
 
@@ -74,12 +88,38 @@ menuButtons.forEach((btn) => {
     playClickSound();
     btn.classList.add("is-unlocking");
 
-    // 等待鑰匙向右戳完（220ms）再執行切換畫面或開啟視窗
+    // 等待鑰匙向右戳完（220ms）再彈出視窗
     setTimeout(() => {
       btn.classList.remove("is-unlocking");
-      // 之後在這裡依 btn.id 接跳轉頁面或彈窗邏輯
+      if (btn.id === "btnStart") {
+        openStartModal();
+      }
     }, 220);
   });
+});
+
+/* ================= 5-1. 確認視窗按鈕事件 ================= */
+[btnCancelStart, btnConfirmStart].forEach((btn) => {
+  btn.addEventListener("mouseenter", playHoverSound);
+});
+
+// 點擊取消或視窗外圍暗處關閉
+btnCancelStart.addEventListener("click", () => {
+  playClickSound();
+  closeStartModal();
+});
+
+startModal.addEventListener("click", (e) => {
+  if (e.target === startModal) {
+    closeStartModal();
+  }
+});
+
+// 點擊確認開始
+btnConfirmStart.addEventListener("click", () => {
+  playClickSound();
+  closeStartModal();
+  // 下一步：在這裡加上「檢查存檔是否已滿」與跳轉頁面的邏輯
 });
 
 /* ================= 6. 右下角雙圖標音效 ================= */
