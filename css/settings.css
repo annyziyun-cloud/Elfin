@@ -1,0 +1,275 @@
+/* ================= 1. 全域變數與歸零設定 ================= */
+:root {
+  --bg-fallback: #f5eff6;
+  --ink-primary: #5e4b64;
+  --ink-muted: #827187;
+  --box-bg: rgba(255, 253, 255, 0.88);
+  --box-bg-active: rgba(242, 232, 246, 0.96);
+  --box-border: rgba(130, 113, 135, 0.35);
+  --box-border-active: rgba(114, 90, 122, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-fallback);
+  font-family: "Quicksand", "jf open 粉圓體", "Noto Sans TC", sans-serif;
+}
+
+/* ================= 2. 滿版舞台與背景底圖 ================= */
+.settings-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.settings-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* ================= 3. 左側月亮＋星星旋轉控制區（1080x1080） ================= */
+.moon-dial-zone {
+  position: absolute;
+  top: 46%;
+  left: 16%;                         /* 月亮圓心左右位置（可依實際底圖微調） */
+  width: min(86vh, 52vw);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+}
+
+.moon-dial-zone.is-dragging {
+  cursor: grabbing;
+}
+
+.moon-star-layer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transform: rotate(0deg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 拖曳時關閉過渡動畫，讓星星即時跟手 */
+.moon-dial-zone.is-dragging .moon-star-layer {
+  transition: none;
+}
+
+/* ================= 4. 月亮右側上下端點文字提示 ================= */
+.dial-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dial-label {
+  position: absolute;
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: clamp(18px, 1.8vw, 26px);
+  color: var(--ink-muted);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+/* 上端文字位置（對應 0°） */
+.dial-label-top {
+  top: 13%;
+  left: 45%;
+}
+
+/* 下端文字位置（對應 75°） */
+.dial-label-bottom {
+  top: 73%;
+  left: 40%;
+}
+
+/* 語言模式下，目前選中的那一端高亮 */
+.dial-label.is-highlighted {
+  color: var(--ink-primary);
+  opacity: 1;
+  font-weight: 700;
+  transform: scale(1.06);
+}
+
+/* ================= 5. 右上角類別圖標（230x230） ================= */
+.category-icons {
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 32px);
+  z-index: 4;
+}
+
+.cat-btn {
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.65;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.cat-btn:hover,
+.cat-btn:focus-visible {
+  opacity: 0.92;
+  transform: scale(1.06);
+  outline: none;
+}
+
+.cat-btn.is-active {
+  opacity: 1;
+  transform: scale(1.08);
+  filter: drop-shadow(0 4px 10px rgba(94, 75, 100, 0.22));
+}
+
+.cat-btn img {
+  display: block;
+  width: clamp(64px, 6.2vw, 94px);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ================= 6. 人物左側子選項小方框 ================= */
+.sub-options {
+  position: absolute;
+  top: 41%;
+  right: 26%;                        /* 位於花精靈左側空白處 */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+  z-index: 4;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sub-options.is-switching {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.sub-btn {
+  min-width: clamp(148px, 14vw, 200px);
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: 1px solid var(--box-border);
+  background: var(--box-bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(94, 75, 100, 0.08);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.sub-btn:hover,
+.sub-btn:focus-visible {
+  border-color: var(--box-border-active);
+  color: var(--ink-primary);
+  transform: translateX(-3px);
+  outline: none;
+}
+
+/* 正在編輯的子選項高亮狀態 */
+.sub-btn.is-active {
+  background: var(--box-bg-active);
+  border-color: var(--box-border-active);
+  color: var(--ink-primary);
+  box-shadow: 0 6px 18px rgba(94, 75, 100, 0.16);
+}
+
+/* ================= 7. 右下角 Save Settings 按鈕（230x230） ================= */
+.save-area {
+  position: absolute;
+  bottom: 7%;
+  right: 25%;                        /* 位於花精靈腳邊左側 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+
+.save-toast {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: rgba(255, 253, 255, 0.9);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--box-border);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.save-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.save-btn {
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+.save-btn:hover,
+.save-btn:focus-visible {
+  transform: scale(1.07);
+  filter: drop-shadow(0 4px 10px rgba(94, 75, 100, 0.18));
+  outline: none;
+}
+
+.save-btn:active {
+  transform: scale(0.96);
+}
+
+.save-btn img {
+  display: block;
+  width: clamp(74px, 7vw, 108px);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
