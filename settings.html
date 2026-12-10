@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - My Elfin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/settings.css">
+  <script src="js/settings.js" defer></script>
+</head>
+<body>
+  <main class="settings-stage" aria-label="My Elfin 遊戲設定頁面">
+
+    <!-- 1920x1080 背景底圖（含水彩底色與右下角花精靈） -->
+    <img
+      class="settings-bg"
+      src="assets/images/bg-settings.png"
+      alt="設定頁背景"
+      draggable="false"
+    >
+
+    <!-- 左側：可拖曳旋轉的月亮＋星星圖層（1080x1080，角度 0° ~ 75°） -->
+    <div class="moon-dial-zone" id="moonDialZone" aria-label="滑動調整設定值">
+      <img
+        class="moon-star-layer"
+        id="moonStarLayer"
+        src="assets/images/layer-moon-star.png"
+        alt="月亮與星星滑動控制項"
+        draggable="false"
+      >
+    </div>
+
+    <!-- 月亮旁動態端點提示文字（依模式顯示 0% / 100% 或 English / 中文） -->
+    <div class="dial-labels" aria-live="polite">
+      <span class="dial-label dial-label-top" id="dialLabelTop">0%</span>
+      <span class="dial-label dial-label-bottom" id="dialLabelBottom">100%</span>
+    </div>
+
+    <!-- 右上角：主類別雙圖標（Music / Globe） -->
+    <div class="category-icons" role="tablist" aria-label="設定類別">
+      <button
+        type="button"
+        class="cat-btn is-active"
+        id="btnCatMusic"
+        role="tab"
+        aria-selected="true"
+        aria-label="Music & Volume"
+      >
+        <img src="assets/images/icon-music.png" alt="Music" draggable="false">
+      </button>
+
+      <button
+        type="button"
+        class="cat-btn"
+        id="btnCatGlobe"
+        role="tab"
+        aria-selected="false"
+        aria-label="Language"
+      >
+        <img src="assets/images/icon-globe.png" alt="Language" draggable="false">
+      </button>
+    </div>
+
+    <!-- 人物左側：子選項框（點擊 Music 或 Globe 後浮現並切換項目） -->
+    <div class="sub-options" id="subOptions" aria-label="細項選擇">
+      <button type="button" class="sub-btn is-active" id="subBtnFirst" data-sub="narration">
+        narration
+      </button>
+      <button type="button" class="sub-btn" id="subBtnSecond" data-sub="bgm">
+        bgm
+      </button>
+    </div>
+
+    <!-- 右下角：Save Settings 圖標按鈕 -->
+    <div class="save-area">
+      <span class="save-toast" id="saveToast" role="status" aria-live="polite">Saved!</span>
+      <button type="button" class="save-btn" id="btnSaveSettings" aria-label="Save Settings">
+        <img src="assets/images/icon-saves.png" alt="Save Settings" draggable="false">
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 音訊資源：與封面共用同套設定 -->
+  <audio id="settingsBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
