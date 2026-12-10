@@ -95,9 +95,12 @@ menuButtons.forEach((btn) => {
       if (btn.id === "btnStart") {
         openStartModal();
       } else if (btn.id === "btnSettings") {
-        window.location.href = "settings.html";
-      }
-    }, 220);
+        if (window.ElfinTransition) {
+          window.ElfinTransition.go("settings.html");
+        } else {
+          window.location.href = "settings.html";
+        }
+      }, 220);
   });
 });
 
