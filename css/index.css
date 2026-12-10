@@ -95,7 +95,7 @@ body {
 .menu-key {
   position: absolute;
   top: 50%;
-  right: 220%;                       /* 鑰匙與文字的水平距離：數字越大越靠左 */
+  right: 130%;                       /* 鑰匙與文字的水平距離：數字越大越靠左 */
   height: clamp(16px, 1.9vw, 27px); /* 與選項同高，保持 350x160 原比例 */
   width: auto;
   opacity: 0;
