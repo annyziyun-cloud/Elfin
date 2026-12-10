@@ -2,17 +2,19 @@
 const AUDIO_SETTINGS_KEY = "elfin_audio_settings_v2";
 const GAME_SETTINGS_KEY = "elfin_game_settings_v1";
 
-// 角度範圍設定：0°（上端） ~ 75°（下端）
-const MIN_ANGLE = 0;
+// 角度範圍設定：起始 14°（對齊 0% / English） ~ 終點 75°（對齊 100% / 中文）
+const MIN_ANGLE = 14;
 const MAX_ANGLE = 75;
+const ANGLE_SPAN = MAX_ANGLE - MIN_ANGLE;
+const MID_ANGLE = MIN_ANGLE + ANGLE_SPAN / 2;
 
 function loadAllSettings() {
   let audio = { bgmVolume: 0.5, sfxVolume: 0.7 };
   let game = {
     narrationVolume: 0.8,
     bgmVolume: 0.5,
-    narrationLang: "en", // "en" (0°) 或 "zh" (75°)
-    textLang: "en"       // "en" (0°) 或 "zh" (75°)
+    narrationLang: "en",
+    textLang: "en"
   };
 
   try {
@@ -44,6 +46,7 @@ const moonStarLayer = document.getElementById("moonStarLayer");
 const dialLabelTop = document.getElementById("dialLabelTop");
 const dialLabelBottom = document.getElementById("dialLabelBottom");
 
+const btnBackHome = document.getElementById("btnBackHome");
 const btnCatMusic = document.getElementById("btnCatMusic");
 const btnCatGlobe = document.getElementById("btnCatGlobe");
 const subOptions = document.getElementById("subOptions");
@@ -57,10 +60,10 @@ settingsBgm.volume = currentSettings.bgmVolume;
 sfxHover.volume = audioSettings.sfxVolume;
 sfxClick.volume = audioSettings.sfxVolume;
 
-/* ================= 3. 目前編輯狀態（預設開啟 Music -> narration） ================= */
-let activeCategory = "music"; // "music" | "globe"
-let activeSubItem = "narration"; // music: "narration" | "bgm"；globe: "narration" | "text"
-let currentAngle = 0;
+/* ================= 3. 目前編輯狀態 ================= */
+let activeCategory = "music";
+let activeSubItem = "narration";
+let currentAngle = MIN_ANGLE;
 let isDragging = false;
 
 /* ================= 4. 音效工具 ================= */
@@ -81,13 +84,12 @@ function clampAngle(deg) {
   return Math.max(MIN_ANGLE, Math.min(MAX_ANGLE, deg));
 }
 
-// 取得目前正在編輯項目的目標角度
 function getAngleFromCurrentSetting() {
   if (activeCategory === "music") {
     const vol = activeSubItem === "narration"
       ? currentSettings.narrationVolume
       : currentSettings.bgmVolume;
-    return Math.round(vol * MAX_ANGLE);
+    return Math.round(MIN_ANGLE + vol * ANGLE_SPAN);
   } else {
     const lang = activeSubItem === "narration"
       ? currentSettings.narrationLang
@@ -96,12 +98,11 @@ function getAngleFromCurrentSetting() {
   }
 }
 
-// 根據角度即時寫入暫存狀態並更新畫面
 function applyAngleToSetting(deg, shouldSnapLang = false) {
   let finalAngle = clampAngle(deg);
 
   if (activeCategory === "music") {
-    const ratio = finalAngle / MAX_ANGLE;
+    const ratio = (finalAngle - MIN_ANGLE) / ANGLE_SPAN;
     if (activeSubItem === "narration") {
       currentSettings.narrationVolume = Number(ratio.toFixed(2));
     } else {
@@ -109,11 +110,10 @@ function applyAngleToSetting(deg, shouldSnapLang = false) {
       settingsBgm.volume = currentSettings.bgmVolume;
     }
   } else {
-    // 語言模式：靠近哪一端（以 37.5° 為中線）就自動吸附
     if (shouldSnapLang) {
-      finalAngle = finalAngle >= MAX_ANGLE / 2 ? MAX_ANGLE : MIN_ANGLE;
+      finalAngle = finalAngle >= MID_ANGLE ? MAX_ANGLE : MIN_ANGLE;
     }
-    const lang = finalAngle >= MAX_ANGLE / 2 ? "zh" : "en";
+    const lang = finalAngle >= MID_ANGLE ? "zh" : "en";
     if (activeSubItem === "narration") {
       currentSettings.narrationLang = lang;
     } else {
@@ -126,19 +126,18 @@ function applyAngleToSetting(deg, shouldSnapLang = false) {
   updateDialLabels();
 }
 
-// 更新月亮右側的端點文字與高亮狀態
 function updateDialLabels() {
   dialLabelTop.classList.remove("is-highlighted");
   dialLabelBottom.classList.remove("is-highlighted");
 
   if (activeCategory === "music") {
-    const percent = Math.round((currentAngle / MAX_ANGLE) * 100);
+    const percent = Math.round(((currentAngle - MIN_ANGLE) / ANGLE_SPAN) * 100);
     dialLabelTop.textContent = "0%";
     dialLabelBottom.textContent = `100% (${percent}%)`;
   } else {
     dialLabelTop.textContent = "English";
     dialLabelBottom.textContent = "中文";
-    if (currentAngle >= MAX_ANGLE / 2) {
+    if (currentAngle >= MID_ANGLE) {
       dialLabelBottom.classList.add("is-highlighted");
     } else {
       dialLabelTop.classList.add("is-highlighted");
@@ -146,7 +145,15 @@ function updateDialLabels() {
   }
 }
 
-/* ================= 6. 類別與子選項切換 ================= */
+/* ================= 6. 返回鍵與類別／子選項切換 ================= */
+btnBackHome.addEventListener("mouseenter", playHoverSound);
+btnBackHome.addEventListener("click", () => {
+  playClickSound();
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 150);
+});
+
 function switchCategory(category) {
   if (activeCategory === category) return;
   activeCategory = category;
@@ -157,7 +164,6 @@ function switchCategory(category) {
   btnCatGlobe.classList.toggle("is-active", category === "globe");
   btnCatGlobe.setAttribute("aria-selected", String(category === "globe"));
 
-  // 子選項平滑淡出換字再淡入
   subOptions.classList.add("is-switching");
   setTimeout(() => {
     if (category === "music") {
@@ -172,7 +178,6 @@ function switchCategory(category) {
       subBtnSecond.dataset.sub = "text";
     }
 
-    // 切換主類別時預設選第一個子項目
     selectSubItem("narration");
     subOptions.classList.remove("is-switching");
   }, 150);
@@ -183,7 +188,6 @@ function selectSubItem(subKey) {
   subBtnFirst.classList.toggle("is-active", subBtnFirst.dataset.sub === subKey);
   subBtnSecond.classList.toggle("is-active", subBtnSecond.dataset.sub === subKey);
 
-  // 將月亮星星轉到該項目目前的數值角度
   currentAngle = getAngleFromCurrentSetting();
   moonStarLayer.style.transform = `rotate(${currentAngle}deg)`;
   updateDialLabels();
@@ -208,15 +212,14 @@ btnCatGlobe.addEventListener("click", () => {
   });
 });
 
-/* ================= 7. 月亮＋星星拖曳計算（0° ~ 75°） ================= */
+/* ================= 7. 月亮＋星星拖曳計算（14° ~ 75°） ================= */
 function calculateAngleFromPointer(clientX, clientY) {
   const rect = moonDialZone.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
 
-  // 計算滑鼠相對於月亮圓心的角度（將右上方 0° 起始點對齊到 0° ~ 75° 區間）
   const rad = Math.atan2(clientY - centerY, clientX - centerX);
-  let deg = (rad * 180) / Math.PI + 45; // +45° 偏移，讓右上方起點對應 0°
+  let deg = (rad * 180) / Math.PI + 45;
   if (deg < -180) deg += 360;
   return clampAngle(deg);
 }
@@ -242,7 +245,6 @@ function endDialDrag(e) {
   if (e && moonDialZone.hasPointerCapture(e.pointerId)) {
     moonDialZone.releasePointerCapture(e.pointerId);
   }
-  // 放開時，若為語言模式則自動吸附到 0° 或 75°
   applyAngleToSetting(currentAngle, true);
   playClickSound();
 }
@@ -256,7 +258,6 @@ btnSaveSettings.addEventListener("click", () => {
   playClickSound();
   try {
     localStorage.setItem(GAME_SETTINGS_KEY, JSON.stringify(currentSettings));
-    // 同步更新封面共用的音量設定
     const updatedAudio = {
       ...audioSettings,
       bgmVolume: currentSettings.bgmVolume
