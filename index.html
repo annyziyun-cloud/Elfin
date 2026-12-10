@@ -59,6 +59,20 @@
       </button>
     </div>
 
+    <!-- ================= 開始新遊戲確認視窗 ================= -->
+    <div class="modal-overlay" id="startModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
+        <h2 class="modal-title" id="startModalTitle">Start a New Game?</h2>
+        <p class="modal-hint">
+          Already have a story in progress?<br>
+          You can load it from <strong>Saves</strong> anytime.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn modal-btn-cancel" id="btnCancelStart">Cancel</button>
+          <button type="button" class="modal-btn modal-btn-confirm" id="btnConfirmStart">Start</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- 音訊資源：BGM 與 SFX 分開 -->
