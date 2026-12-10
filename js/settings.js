@@ -133,8 +133,8 @@ function updateDialLabels() {
 
   if (activeCategory === "music") {
     const percent = Math.round((currentAngle / MAX_ANGLE) * 100);
-    dialLabelTop.textContent = `0% (${percent}%)`;
-    dialLabelBottom.textContent = "100%";
+    dialLabelTop.textContent = "0%";
+    dialLabelBottom.textContent = `100% (${percent}%)`;
   } else {
     dialLabelTop.textContent = "English";
     dialLabelBottom.textContent = "中文";
