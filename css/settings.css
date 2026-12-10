@@ -51,8 +51,8 @@ body {
 .moon-dial-zone {
   position: absolute;
   top: 37%;                          /* 往上微調，貼合底圖光弧 */
-  left: 15%;                         /* 往左微調，貼合底圖左緣 */
-  width: min(114vh, 72vw);           /* 放大尺寸，與底圖月亮更契合 */
+  left: 20%;                         /* 往左微調，貼合底圖左緣 */
+  width: min(150vh, 72vw);           /* 放大尺寸，與底圖月亮更契合 */
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
