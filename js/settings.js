@@ -150,8 +150,12 @@ btnBackHome.addEventListener("mouseenter", playHoverSound);
 btnBackHome.addEventListener("click", () => {
   playClickSound();
   setTimeout(() => {
-    window.location.href = "index.html";
-  }, 150);
+    if (window.ElfinTransition) {
+      window.ElfinTransition.go("index.html");
+    } else {
+      window.location.href = "index.html";
+    }
+  }, 140);
 });
 
 function switchCategory(category) {
