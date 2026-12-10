@@ -100,7 +100,8 @@ menuButtons.forEach((btn) => {
         } else {
           window.location.href = "settings.html";
         }
-      }, 220);
+      }
+    }, 220);
   });
 });
 
