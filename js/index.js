@@ -88,11 +88,14 @@ menuButtons.forEach((btn) => {
     playClickSound();
     btn.classList.add("is-unlocking");
 
-    // 等待鑰匙向右戳完（220ms）再彈出視窗
+    // 等待鑰匙向右戳完（220ms）再執行對應動作
     setTimeout(() => {
       btn.classList.remove("is-unlocking");
+
       if (btn.id === "btnStart") {
         openStartModal();
+      } else if (btn.id === "btnSettings") {
+        window.location.href = "settings.html";
       }
     }, 220);
   });
