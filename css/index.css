@@ -202,7 +202,7 @@ body {
   opacity: 0.55;
 }
 
-/* ================= 8. 開始新遊戲確認視窗 ================= */
+/* ================= 8. 統一遊戲提示視窗（上下分區＋滿版 50/50 選項） ================= */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -218,19 +218,20 @@ body {
   transition: opacity 0.25s ease;
 }
 
-/* 視窗開啟狀態 */
 .modal-overlay.is-open {
   opacity: 1;
   pointer-events: auto;
 }
 
+/* 視窗外框：padding 歸零，讓下方按鈕貼齊邊緣 */
 .modal-card {
-  width: min(90vw, 400px);
-  padding: 32px 28px 26px;
-  border-radius: 18px;
-  background: rgba(255, 252, 248, 0.94);
-  border: 1px solid rgba(150, 134, 124, 0.3);
-  box-shadow: 0 14px 36px rgba(92, 76, 68, 0.14);
+  width: min(90vw, 420px);
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;                         /* 讓下方滿版按鈕貼合圓角 */
+  background: rgba(255, 252, 248, 0.92);
+  border: 1px solid rgba(150, 134, 124, 0.38);
+  box-shadow: 0 16px 38px rgba(82, 68, 60, 0.16);
   text-align: center;
   color: var(--text-muted);
   font-family: Georgia, "Noto Serif TC", serif;
@@ -242,60 +243,72 @@ body {
   transform: translateY(0) scale(1);
 }
 
+/* 上半部：文字內容區 */
+.modal-body {
+  padding: 34px 30px 28px;
+}
+
 .modal-title {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 600;
   color: #5c4e55;
   margin-bottom: 12px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .modal-hint {
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: #7d6f75;
-  margin-bottom: 26px;
 }
 
+/* 下半部：滿版選項列 */
 .modal-actions {
   display: flex;
-  justify-content: center;
-  gap: 14px;
+  width: 100%;
+  border-top: 1px solid rgba(150, 134, 124, 0.28); /* 上下分區的細分隔線 */
 }
 
+/* 選項按鈕：各占 1/2，平常透明無色 */
 .modal-btn {
-  min-width: 110px;
-  padding: 9px 20px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 14px;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.18s ease;
-}
-
-.modal-btn:active {
-  transform: scale(0.97);
-}
-
-/* 取消按鈕 */
-.modal-btn-cancel {
+  flex: 1;
+  padding: 15px 12px;
+  border: none;
+  border-radius: 0;
   background: transparent;
-  border: 1px solid rgba(130, 118, 125, 0.4);
-  color: #7d6f75;
+  color: #6b5e66;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
-.modal-btn-cancel:hover {
-  background: rgba(130, 118, 125, 0.1);
+.modal-btn:focus-visible {
+  outline: none;
 }
 
-/* 確認開始按鈕 */
-.modal-btn-confirm {
-  background: #8c7a6b;
-  border: 1px solid #8c7a6b;
-  color: #fffcf8;
+/* 左右選項中間的細分隔線 */
+.modal-btn + .modal-btn {
+  border-left: 1px solid rgba(150, 134, 124, 0.28);
 }
 
-.modal-btn-confirm:hover {
-  background: #776658;
+/* 滑鼠移入「取消」：浮現柔霧灰粉色 */
+.modal-btn-cancel:hover,
+.modal-btn-cancel:focus-visible {
+  background-color: rgba(145, 132, 138, 0.16);
+  color: #4f4248;
+}
+
+/* 滑鼠移入「確認」：浮現暖棕金色 */
+.modal-btn-confirm:hover,
+.modal-btn-confirm:focus-visible {
+  background-color: rgba(162, 138, 110, 0.26);
+  color: #4a3a2c;
+}
+
+/* 點擊瞬間微加深 */
+.modal-btn:active {
+  filter: brightness(0.95);
 }
