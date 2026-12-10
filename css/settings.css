@@ -52,7 +52,7 @@ body {
   position: absolute;
   top: 32%;                          /* 往上微調，貼合底圖光弧 */
   left: 13%;                         /* 往左微調，貼合底圖左緣 */
-  width: min(111vh, 72vw);           /* 放大尺寸，與底圖月亮更契合 */
+  width: min(108vh, 72vw);           /* 放大尺寸，與底圖月亮更契合 */
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
