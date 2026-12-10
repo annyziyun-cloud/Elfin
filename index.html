@@ -3,27 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elfin</title>
+  <title>My Elfin</title>
 
-  <!-- 載入封面樣式表 -->
   <link rel="stylesheet" href="css/index.css">
-
-  <!-- 載入封面互動腳本（defer 確保畫面載入完才執行） -->
   <script src="js/index.js" defer></script>
 </head>
 <body>
-  <!-- ================= 封面主舞台 ================= -->
-  <main class="title-stage" aria-label="Elfin 遊戲封面">
+  <main class="title-stage" aria-label="My Elfin 遊戲封面">
 
-    <!-- 封面底圖 -->
+    <!-- 封面底圖（含 My Elfin 標題） -->
     <img
       class="cover-bg"
       src="assets/images/cover.png"
-      alt="Elfin 封面"
+      alt="My Elfin 封面"
       draggable="false"
     >
 
-    <!-- 右上角：背景音樂開關按鈕 -->
+    <!-- 右上角：BGM 開關按鈕 -->
     <button
       type="button"
       id="bgmToggleBtn"
@@ -35,32 +31,37 @@
       <span class="bgm-label" id="bgmLabel">BGM: OFF</span>
     </button>
 
-    <!-- 中下方：主選單三顆對話框按鈕 + 底部雙圖標 -->
+    <!-- 右側：主選單三選項（各自內含一把移入顯示的鑰匙） -->
     <nav class="menu-nav" aria-label="主選單選項">
       <button class="menu-btn" id="btnStart" type="button" aria-label="START">
-        <img src="assets/images/btn-start.png" alt="START" draggable="false">
-      </button>
-      <button class="menu-btn" id="btnSettings" type="button" aria-label="SETTINGS">
-        <img src="assets/images/btn-settings.png" alt="SETTINGS" draggable="false">
-      </button>
-      <button class="menu-btn" id="btnSaves" type="button" aria-label="SAVES">
-        <img src="assets/images/btn-saves.png" alt="SAVES" draggable="false">
+        <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
+        <img class="menu-text" src="assets/images/btn-start.png" alt="START" draggable="false">
       </button>
 
-      <!-- 底部並排圖標：Gallery 與 Notice -->
-      <div class="menu-icons">
-        <button class="menu-btn icon-btn" id="btnGallery" type="button" aria-label="GALLERY">
-          <img src="assets/images/icon-gallery.png" alt="GALLERY" draggable="false">
-        </button>
-        <button class="menu-btn icon-btn" id="btnNotice" type="button" aria-label="NOTICE">
-          <img src="assets/images/icon-notice.png" alt="NOTICE" draggable="false">
-        </button>
-      </div>
+      <button class="menu-btn" id="btnSettings" type="button" aria-label="SETTINGS">
+        <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
+        <img class="menu-text" src="assets/images/btn-settings.png" alt="SETTINGS" draggable="false">
+      </button>
+
+      <button class="menu-btn" id="btnSaves" type="button" aria-label="SAVES">
+        <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
+        <img class="menu-text" src="assets/images/btn-saves.png" alt="SAVES" draggable="false">
+      </button>
     </nav>
+
+    <!-- 右下角：公告與圖鑑雙圖標 -->
+    <div class="bottom-icons" aria-label="功能圖標">
+      <button class="icon-btn" id="btnNotice" type="button" aria-label="NOTICE">
+        <img src="assets/images/icon-notice.png" alt="NOTICE" draggable="false">
+      </button>
+      <button class="icon-btn" id="btnGallery" type="button" aria-label="GALLERY">
+        <img src="assets/images/icon-gallery.png" alt="GALLERY" draggable="false">
+      </button>
+    </div>
 
   </main>
 
-  <!-- ================= 音訊檔案（BGM 與 SFX 分開） ================= -->
+  <!-- 音訊資源：BGM 與 SFX 分開 -->
   <audio id="titleBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
   <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
   <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
