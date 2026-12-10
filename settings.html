@@ -23,7 +23,7 @@
       draggable="false"
     >
 
-    <!-- 左側：可拖曳旋轉的月亮＋星星圖層（1080x1080，角度 0° ~ 75°） -->
+    <!-- 左側：可拖曳旋轉的月亮＋星星圖層（1080x1080，角度 14° ~ 75°） -->
     <div class="moon-dial-zone" id="moonDialZone" aria-label="滑動調整設定值">
       <img
         class="moon-star-layer"
@@ -40,7 +40,12 @@
       <span class="dial-label dial-label-bottom" id="dialLabelBottom">100%</span>
     </div>
 
-    <!-- 右上角：主類別雙圖標（Music / Globe） -->
+    <!-- 最右上角：返回主畫面按鈕（230x230） -->
+    <button type="button" class="back-btn" id="btnBackHome" aria-label="返回主畫面">
+      <img src="assets/images/icon-back.png" alt="Back" draggable="false">
+    </button>
+
+    <!-- 右上角：主類別雙圖標（Music / Globe，往下微調） -->
     <div class="category-icons" role="tablist" aria-label="設定類別">
       <button
         type="button"
@@ -75,7 +80,7 @@
       </button>
     </div>
 
-    <!-- 右下角：Save Settings 圖標按鈕 -->
+    <!-- 下方：Save Settings 圖標按鈕（往左移避開人物） -->
     <div class="save-area">
       <span class="save-toast" id="saveToast" role="status" aria-live="polite">Saved!</span>
       <button type="button" class="save-btn" id="btnSaveSettings" aria-label="Save Settings">
