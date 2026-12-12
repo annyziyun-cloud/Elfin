@@ -1,13 +1,12 @@
-/* ================= 1. 全域顏色變數 ================= */
+/* ================= 1. 全域變數與歸零設定 ================= */
 :root {
-  --bg-fallback: #fbf2ea;
-  --text-muted: #6b5e66;
-  --glass-bg: rgba(255, 252, 248, 0.55);
-  --glass-bg-hover: rgba(255, 252, 248, 0.85);
-  --glass-border: rgba(130, 118, 125, 0.35);
+  --bg-fallback: #fbf4ee;
+  --ink-primary: #635147;
+  --ink-muted: #8a786e;
+  --pill-bg: rgba(255, 251, 247, 0.78);
+  --pill-border: rgba(138, 120, 110, 0.28);
 }
 
-/* ================= 2. 基礎歸零設定 ================= */
 *,
 *::before,
 *::after {
@@ -22,15 +21,19 @@ body {
   height: 100%;
   overflow: hidden;
   background-color: var(--bg-fallback);
+  font-family: "Quicksand", "jf open 粉圓體", "Noto Sans TC", sans-serif;
+  display: grid;
+  place-items: center;
 }
 
-/* ================= 3. 滿版封面容器與底圖 ================= */
+/* ================= 2. 自適應 16:9 遊戲舞台（防裁切核心） ================= */
 .title-stage {
   position: relative;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  container-type: inline-size;
   overflow: hidden;
+  background-color: var(--bg-fallback);
 }
 
 .cover-bg {
@@ -39,31 +42,65 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left center;
+  object-position: center;
   user-select: none;
   -webkit-user-drag: none;
   pointer-events: none;
 }
 
-/* ================= 4. 右側主選單位置 ================= */
-.menu-nav {
+/* ================= 3. 右上角 BGM 開關按鈕 ================= */
+.bgm-toggle-btn {
   position: absolute;
-  top: 41%;                         /* 上下位置：數字越大越往下 */
-  left: 77%;                        /* 左右位置：數字越大越往右 */
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
+  top: 3.6%;
+  right: 2.8%;
+  z-index: 4;
+  display: inline-flex;
   align-items: center;
-  gap: 18px;                        /* 三個選項之間的上下間距 */
-  z-index: 2;
+  gap: 0.5cqw;
+  padding: 0.55cqw 1.25cqw;
+  border-radius: 999px;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 1.05cqw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
-/* ================= 5. 選項按鈕與鑰匙動畫（350x160 統一比例） ================= */
+.bgm-toggle-btn:hover,
+.bgm-toggle-btn:focus-visible {
+  background: rgba(255, 252, 249, 0.94);
+  transform: scale(1.04);
+  outline: none;
+}
+
+.bgm-toggle-btn.is-muted {
+  color: var(--ink-muted);
+  opacity: 0.82;
+}
+
+/* ================= 4. 右側主選單三選項（START / SETTINGS / SAVES） ================= */
+.menu-nav {
+  position: absolute;
+  top: 47%;
+  left: 69%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.2cqw;
+}
+
 .menu-btn {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   background: transparent;
   border: none;
   padding: 0;
@@ -75,60 +112,54 @@ body {
   outline: none;
 }
 
-/* 選項文字圖檔 */
+.menu-key {
+  position: absolute;
+  right: calc(100% + 0.8cqw);
+  width: 3.2cqw;
+  height: auto;
+  opacity: 0;
+  transform: translateX(-0.6cqw);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .menu-text {
   display: block;
-  height: clamp(64px, 7.5vw, 108px); /* 統一控制選項大小 */
+  height: 3.1cqw;
   width: auto;
   user-select: none;
   -webkit-user-drag: none;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+.menu-btn:hover .menu-key,
+.menu-btn:focus-visible .menu-key {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .menu-btn:hover .menu-text,
 .menu-btn:focus-visible .menu-text {
-  transform: scale(1.06);
-  filter: brightness(1.04);
+  transform: translateX(0.35cqw) scale(1.03);
+  filter: drop-shadow(0 0.25cqw 0.5cqw rgba(99, 81, 71, 0.16));
 }
 
-/* 左側鑰匙圖標：平常隱藏 */
-.menu-key {
-  position: absolute;
-  top: 50%;
-  right: 130%;                       /* 鑰匙與文字的水平距離：數字越大越靠左 */
-  height: clamp(16px, 1.9vw, 27px); /* 與選項同高，保持 350x160 原比例 */
-  width: auto;
-  opacity: 0;
-  transform: translate(-14px, -50%);
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 滑鼠移入：鑰匙淡入並滑到定位 */
-.menu-btn:hover .menu-key,
-.menu-btn:focus-visible .menu-key {
-  opacity: 1;
-  transform: translate(0, -50%);
-}
-
-/* 點擊瞬間：鑰匙向右往前戳一下（開鎖動作） */
 .menu-btn.is-unlocking .menu-key {
   opacity: 1;
-  transform: translate(18px, -50%);
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(0.7cqw);
 }
 
-/* ================= 6. 右下角雙圖標（公告 / 圖鑑） ================= */
+/* ================= 5. 右下角公告與圖鑑雙圖標 ================= */
 .bottom-icons {
   position: absolute;
-  bottom: 28px;                     /* 距離底部高度 */
-  right: 36px;                      /* 距離右側寬度 */
+  bottom: 4%;
+  right: 3%;
+  z-index: 4;
   display: flex;
   align-items: center;
-  gap: 24px;                        /* 兩顆圖標之間的左右間距 */
-  z-index: 2;
+  gap: 1.5cqw;
 }
 
 .icon-btn {
@@ -137,7 +168,6 @@ body {
   border: none;
   padding: 0;
   cursor: pointer;
-  line-height: 0;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
 }
@@ -145,78 +175,31 @@ body {
 .icon-btn:hover,
 .icon-btn:focus-visible {
   transform: scale(1.08);
-  filter: brightness(1.04);
+  filter: drop-shadow(0 0.25cqw 0.5cqw rgba(99, 81, 71, 0.18));
   outline: none;
-}
-
-.icon-btn:active {
-  transform: scale(0.96);
 }
 
 .icon-btn img {
   display: block;
-  width: clamp(44px, 4vw, 62px);    /* 右下角圖標大小 */
+  width: 3.6cqw;
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* ================= 7. 右上角半透明 BGM 開關按鈕 ================= */
-.bgm-toggle-btn {
-  position: absolute;
-  top: 24px;
-  right: 28px;
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  color: var(--text-muted);
-  font-family: "Noto Serif TC", "Songti TC", serif;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  opacity: 0.85;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
-}
-
-.bgm-toggle-btn:hover,
-.bgm-toggle-btn:focus-visible {
-  background: var(--glass-bg-hover);
-  opacity: 1;
-  transform: translateY(-1px);
-  outline: none;
-}
-
-.bgm-toggle-btn:active {
-  transform: translateY(0);
-}
-
-.bgm-toggle-btn.is-muted {
-  opacity: 0.55;
-}
-
-/* ================= 8. 統一遊戲提示視窗（純 CSS 邊框＋圓角膠囊雙按鈕） ================= */
+/* ================= 6. 開始新遊戲確認視窗（共用遊戲視窗樣式） ================= */
 .modal-overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(74, 62, 58, 0.28);
+  display: grid;
+  place-items: center;
+  background: rgba(58, 47, 42, 0.38);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.24s ease;
 }
 
 .modal-overlay.is-open {
@@ -224,105 +207,91 @@ body {
   pointer-events: auto;
 }
 
-/* 視窗整體容器：依內容高度自然伸縮 */
 .modal-box {
-  width: min(92vw, 460px);
+  width: min(36cqw, 86%);
   display: flex;
   flex-direction: column;
-  gap: 16px;                                /* 提示框與下方膠囊按鈕的間距 */
-  font-family: "Quicksand", "jf open 粉圓體", "Noto Sans TC", sans-serif;
-  transform: translateY(10px) scale(0.97);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  align-items: center;
+  gap: 1.4cqw;
+  transform: translateY(1cqw) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-overlay.is-open .modal-box {
   transform: translateY(0) scale(1);
 }
 
-/* 上方文字主框：純 CSS 雙細框線＋淺米色底 */
 .modal-card {
-  position: relative;
-  padding: 30px 28px 26px;
-  border-radius: 16px;
-  background: rgba(252, 247, 238, 0.95);
-  border: 1px solid rgba(155, 134, 112, 0.45);
-  box-shadow:
-    inset 0 0 0 5px rgba(252, 247, 238, 0.9),
-    inset 0 0 0 6px rgba(155, 134, 112, 0.22),
-    0 14px 34px rgba(82, 68, 60, 0.14);
+  width: 100%;
+  padding: 2.2cqw 2.6cqw;
+  border-radius: 1.2cqw;
+  background: rgba(255, 251, 247, 0.96);
+  border: 1.5px solid rgba(138, 120, 110, 0.32);
+  box-shadow: 0 1cqw 2.8cqw rgba(66, 51, 44, 0.18);
   text-align: center;
-  color: #7c6756;
+  color: var(--ink-primary);
 }
 
 .modal-title {
-  font-size: 23px;
+  font-size: 1.8cqw;
   font-weight: 700;
-  color: #735e4e;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
 }
 
-/* 標題下方的細橫線分隔 */
 .modal-divider {
-  width: 78%;
-  height: 1px;
   border: none;
-  background: rgba(155, 134, 112, 0.35);
-  margin: 14px auto 16px;
+  height: 1px;
+  margin: 1.1cqw auto;
+  width: 72%;
+  background: linear-gradient(90deg, transparent, rgba(138, 120, 110, 0.38), transparent);
 }
 
 .modal-hint {
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.7;
-  color: #877261;
+  font-size: 1.15cqw;
+  line-height: 1.65;
+  color: var(--ink-muted);
 }
 
-.modal-hint strong {
-  font-weight: 700;
-  color: #6b5646;
-}
-
-/* 下方膠囊按鈕列：左右並排、中間留間隙 */
 .modal-actions {
   display: flex;
   align-items: center;
-  gap: 14px;                                /* 兩顆膠囊按鈕中間的空隙 */
-  width: 100%;
+  justify-content: center;
+  gap: 1.6cqw;
 }
 
 .modal-pill {
-  flex: 1;
-  padding: 13px 16px;
+  min-width: 9.5cqw;
+  padding: 0.7cqw 1.8cqw;
   border-radius: 999px;
-  border: 1px solid rgba(155, 134, 112, 0.45);
-  background: rgba(252, 247, 238, 0.85);
-  color: #7c6756;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 1.15cqw;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   cursor: pointer;
+  border: 1.5px solid transparent;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
-}
-
-.modal-pill:focus-visible {
-  outline: none;
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .modal-pill:hover,
 .modal-pill:focus-visible {
-  background: rgba(235, 222, 203, 0.96);
-  color: #5c493a;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(82, 68, 60, 0.1);
+  transform: translateY(-0.15cqw);
+  outline: none;
 }
 
-.modal-pill:active {
-  transform: translateY(0);
+.modal-btn-cancel {
+  background: rgba(255, 251, 247, 0.94);
+  border-color: rgba(138, 120, 110, 0.35);
+  color: var(--ink-muted);
 }
 
-/* ================= 頁面切換轉場遮罩 ================= */
+.modal-btn-confirm {
+  background: #8a7368;
+  color: #fffbf7;
+  box-shadow: 0 0.4cqw 1.1cqw rgba(99, 81, 71, 0.24);
+}
+
+/* ================= 7. 頁面切換轉場遮罩 ================= */
 .page-transition-overlay {
   position: fixed;
   inset: 0;
