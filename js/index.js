@@ -50,7 +50,6 @@ function saveBgmState() {
   if (!titleBgm) return;
   try {
     sessionStorage.setItem(BGM_TIME_KEY, String(titleBgm.currentTime || 0));
-    sessionStorage.setItem(BGM_PAUSED_KEY, String(titleBgm.paused));
   } catch (err) {}
 }
 
