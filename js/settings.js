@@ -95,6 +95,16 @@ function initBgm() {
   const isManuallyPaused = sessionStorage.getItem(BGM_PAUSED_KEY) === "true";
   const savedTime = Number(sessionStorage.getItem(BGM_TIME_KEY) || 0);
 
+  const resumeOnFirstTouch = () => {
+    if (sessionStorage.getItem(BGM_PAUSED_KEY) === "true") return;
+    if (Number.isFinite(savedTime) && savedTime > 0 && settingsBgm.currentTime === 0) {
+      try {
+        settingsBgm.currentTime = savedTime;
+      } catch (err) {}
+    }
+    settingsBgm.play().catch(() => {});
+  };
+
   const applyTimeAndPlay = () => {
     if (Number.isFinite(savedTime) && savedTime > 0) {
       try {
@@ -102,7 +112,10 @@ function initBgm() {
       } catch (err) {}
     }
     if (!isManuallyPaused) {
-      settingsBgm.play().catch(() => {});
+      settingsBgm.play().catch(() => {
+        window.addEventListener("pointerdown", resumeOnFirstTouch, { once: true });
+        window.addEventListener("touchstart", resumeOnFirstTouch, { once: true });
+      });
     }
   };
 
