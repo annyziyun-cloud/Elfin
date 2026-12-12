@@ -306,3 +306,21 @@ body {
   opacity: 1;
   pointer-events: auto;
 }
+
+/* ================= 平板與手機專屬：放大主選單字樣（不影響電腦版） ================= */
+@media (pointer: coarse), (max-width: 1024px) {
+  .menu-nav {
+    top: 44%;
+    left: 65%;
+    gap: 2.8cqw;
+  }
+
+  .menu-text {
+    height: 4.8cqw;
+  }
+
+  .menu-key {
+    width: 4.6cqw;
+    right: calc(100% + 1cqw);
+  }
+}
