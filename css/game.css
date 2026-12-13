@@ -1,4 +1,4 @@
-/* ================= 1. 基礎重置與全屏設定 ================= */
+/* ================= 1. 基礎重置 ================= */
 * {
   margin: 0;
   padding: 0;
@@ -14,50 +14,53 @@ body {
   font-family: "Quicksand", "Noto Sans TC", "PingFang TC", sans-serif;
 }
 
-/* 全屏舞台：佔滿整個視窗，並以 cqw 保持按鈕比例一致 */
 .game-stage {
   position: relative;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
   container-type: inline-size;
-  background-color: #000;
+  background-color: #0e0c0b;
 }
 
-/* ================= 2. 序章全屏影片層 ================= */
-.prologue-layer {
+/* ================= 2. 影片層（序章 & 第一章開場） ================= */
+.video-layer {
   position: absolute;
   inset: 0;
-  z-index: 10;
+  z-index: 20;
   background-color: #000;
   opacity: 1;
   transition: opacity 0.6s ease;
 }
 
-.prologue-layer.is-fading-out {
+.video-layer[hidden] {
+  display: none;
+}
+
+.video-layer.is-fading-out {
   opacity: 0;
   pointer-events: none;
 }
 
-.prologue-video {
+.fullscreen-video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* 若希望完整顯示不裁切邊緣，可改成 contain */
+  object-fit: cover;
   display: block;
 }
 
-/* ================= 3. 左上 Skip 與右上 BGM 共用膠囊按鈕 ================= */
+/* ================= 3. 共用膠囊按鈕（Skip / BGM） ================= */
 .hud-pill {
   position: absolute;
   top: 2.2cqw;
-  z-index: 20;
+  z-index: 50;
   display: inline-flex;
   align-items: center;
   gap: 0.55cqw;
   padding: 0.6cqw 1.3cqw;
   border-radius: 999px;
   border: 1px solid rgba(255, 251, 247, 0.35);
-  background: rgba(34, 28, 25, 0.48);
+  background: rgba(34, 28, 25, 0.52);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fffbf7;
@@ -67,24 +70,18 @@ body {
   letter-spacing: 0.05em;
   cursor: pointer;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.2s ease, transform 0.18s ease, opacity 0.2s ease;
 }
 
 .hud-pill:hover,
 .hud-pill:focus-visible {
-  background: rgba(34, 28, 25, 0.72);
+  background: rgba(34, 28, 25, 0.78);
   transform: translateY(-0.12cqw);
   outline: none;
 }
 
-.skip-btn {
+.skip-top-btn {
   left: 2.4cqw;
-}
-
-.skip-arrow {
-  font-size: 1.25cqw;
-  line-height: 1;
 }
 
 .bgm-toggle-btn {
@@ -95,11 +92,10 @@ body {
   opacity: 0.68;
 }
 
-/* ================= 4. 瀏覽器擋住自動播放時的點擊遮罩 ================= */
 .video-play-overlay {
   position: absolute;
   inset: 0;
-  z-index: 15;
+  z-index: 30;
   border: none;
   background: rgba(14, 12, 11, 0.45);
   display: grid;
@@ -115,32 +111,381 @@ body {
   padding: 1cqw 2.2cqw;
   border-radius: 999px;
   border: 1px solid rgba(255, 251, 247, 0.5);
-  background: rgba(34, 28, 25, 0.72);
+  background: rgba(34, 28, 25, 0.76);
   color: #fffbf7;
-  font-family: inherit;
   font-size: 1.25cqw;
   font-weight: 600;
-  letter-spacing: 0.06em;
 }
 
-/* ================= 5. 遊戲主畫面層（暫時佔位） ================= */
-.main-game-layer {
+/* ================= 4. 視覺小說主舞台（VN Layer） ================= */
+.vn-layer {
   position: absolute;
   inset: 0;
-  z-index: 5;
-  background: #f8f2ec;
-  color: #4f4139;
+  z-index: 10;
+  opacity: 1;
+  transition: opacity 0.6s ease;
 }
 
-.main-game-layer[hidden] {
+.vn-layer[hidden] {
   display: none;
 }
 
-.placeholder-stage {
-  width: 100%;
-  height: 100%;
+/* 雙層背景淡入淡出 + 立繪出現時調暗微模糊 */
+.vn-bg-wrap {
+  position: absolute;
+  inset: -12px; /* 預留微模糊邊緣不露白邊 */
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+.vn-bg-wrap.is-dimmed {
+  filter: brightness(0.76) blur(2.5px);
+}
+
+.vn-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.vn-bg.is-active {
+  opacity: 1;
+}
+
+/* ================= 5. 左側角色立繪 ================= */
+.vn-portrait-wrap {
+  position: absolute;
+  left: 3cqw;
+  bottom: 0;
+  z-index: 15;
+  height: 82%;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  transform: translateY(1.2cqw);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.vn-portrait-wrap.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vn-portrait {
+  max-height: 100%;
+  max-width: 38cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 0.8cqw 1.8cqw rgba(20, 14, 10, 0.32));
+}
+
+/* ================= 6. 規則方框對話框 ================= */
+.vn-dialogue-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2cqw;
+  transform: translateX(-50%);
+  width: 78cqw;
+  z-index: 25;
+  transition: opacity 0.25s ease;
+}
+
+.vn-dialogue-wrap.has-portrait {
+  left: 57%;
+  width: 66cqw;
+}
+
+.vn-dialogue-wrap.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vn-name-tag {
+  position: absolute;
+  top: -2.2cqw;
+  right: 2.2cqw;
+  z-index: 2;
+  min-width: 9cqw;
+  padding: 0.45cqw 1.6cqw;
+  text-align: center;
+  background: #fffdf9;
+  border: 2px solid #4a3f38;
+  border-radius: 0.5cqw;
+  box-shadow: 0 0.35cqw 0 rgba(58, 46, 38, 0.28);
+  color: #3a302a;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.vn-name-tag[hidden] {
+  display: none;
+}
+
+.vn-dialogue-box {
+  position: relative;
+  min-height: 12.5cqw;
+  padding: 2.2cqw 3cqw 2cqw;
+  background: rgba(250, 244, 234, 0.94);
+  border: 2px solid #4a3f38;
+  border-radius: 1.2cqw;
+  box-shadow: 0 0.65cqw 0 rgba(46, 37, 31, 0.38);
+  color: #382f29;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+.vn-dialogue-box:focus-visible {
+  outline: 2px solid #d4a373;
+  outline-offset: 2px;
+}
+
+.vn-dialogue-text {
+  font-size: 1.38cqw;
+  line-height: 1.75;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.vn-next-indicator {
+  position: absolute;
+  right: 1.6cqw;
+  bottom: 0.9cqw;
+  font-size: 1.3cqw;
+  color: #7c6758;
+  animation: bounceNext 1.1s infinite ease-in-out;
+}
+
+@keyframes bounceNext {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(0.3cqw); }
+}
+
+/* ================= 7. 右下角 Skip ▷▷ ================= */
+.vn-skip-btn {
+  position: absolute;
+  right: 2.2cqw;
+  bottom: 1.8cqw;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45cqw;
+  padding: 0.45cqw 1cqw;
+  background: rgba(34, 28, 25, 0.52);
+  border: 1px solid rgba(255, 251, 247, 0.35);
+  border-radius: 999px;
+  color: #fffbf7;
+  font-family: inherit;
+  font-size: 1cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.vn-skip-btn:hover {
+  background: rgba(34, 28, 25, 0.8);
+  transform: translateY(-0.1cqw);
+}
+
+/* ================= 8. 選項清單（支援 3～5 個選項與已讀變淡） ================= */
+.vn-choices-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: rgba(20, 16, 14, 0.26);
   display: grid;
   place-items: center;
-  font-size: 1.8cqw;
+  padding: 4cqw;
+}
+
+.vn-choices-layer[hidden] {
+  display: none;
+}
+
+.vn-choices-list {
+  width: 64cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15cqw;
+}
+
+.vn-choice-btn {
+  width: 100%;
+  padding: 1.25cqw 2.2cqw;
+  background: rgba(255, 252, 247, 0.95);
+  border: 2px solid #4a3f38;
+  border-radius: 0.85cqw;
+  box-shadow: 0 0.4cqw 0 rgba(46, 37, 31, 0.35);
+  color: #382f29;
+  font-family: inherit;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.vn-choice-btn:hover,
+.vn-choice-btn:focus-visible {
+  background: #f5ead8;
+  transform: translateY(-0.18cqw);
+  outline: none;
+}
+
+.vn-choice-btn.is-visited {
+  opacity: 0.56;
+  background: rgba(240, 234, 224, 0.88);
+}
+
+/* ================= 9. 能量球發光圓圈互動 ================= */
+.sphere-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 32;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sphere-hotspot-layer[hidden] {
+  display: none;
+}
+
+.sphere-glow-btn {
+  position: relative;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sphere-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.3cqw solid rgba(255, 245, 214, 0.88);
+  box-shadow: 0 0 2cqw rgba(255, 232, 175, 0.9), inset 0 0 1.4cqw rgba(255, 232, 175, 0.6);
+  animation: pulseRing 1.8s infinite ease-in-out;
+}
+
+.sphere-core {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 236, 180, 0.85) 55%, transparent 100%);
+  box-shadow: 0 0 1.8cqw rgba(255, 240, 195, 0.95);
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.sphere-hint-pill {
+  margin-top: 2cqw;
+  padding: 0.75cqw 1.8cqw;
+  border-radius: 999px;
+  background: rgba(34, 28, 25, 0.72);
+  border: 1px solid rgba(255, 251, 247, 0.45);
+  color: #fffbf7;
+  font-size: 1.15cqw;
   font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ================= 10. 命名彈窗 & 章節結束畫面 ================= */
+.modal-backdrop,
+.ch-end-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: rgba(20, 16, 14, 0.62);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+}
+
+.modal-backdrop[hidden],
+.ch-end-overlay[hidden] {
+  display: none;
+}
+
+.modal-card,
+.ch-end-card {
+  width: 38cqw;
+  padding: 2.6cqw 3cqw;
+  background: #faf4ea;
+  border: 2px solid #4a3f38;
+  border-radius: 1.2cqw;
+  box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.35);
+  text-align: center;
+  color: #382f29;
+}
+
+.modal-title,
+.ch-end-label {
+  font-size: 1.8cqw;
+  font-weight: 700;
+  margin-bottom: 0.6cqw;
+}
+
+.modal-subtitle,
+.ch-end-sub {
+  font-size: 1.1cqw;
+  color: #6b5b50;
+  margin-bottom: 1.6cqw;
+}
+
+.name-input {
+  width: 100%;
+  padding: 0.9cqw 1.2cqw;
+  border: 2px solid #8c7a6b;
+  border-radius: 0.65cqw;
+  background: #fffdf9;
+  font-family: inherit;
+  font-size: 1.3cqw;
+  font-weight: 600;
+  color: #382f29;
+  text-align: center;
+  margin-bottom: 0.8cqw;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: #4a3f38;
+}
+
+.name-error {
+  color: #b84a39;
+  font-size: 1cqw;
+  font-weight: 600;
+  margin-bottom: 1cqw;
+}
+
+.modal-confirm-btn {
+  margin-top: 0.6cqw;
+  padding: 0.8cqw 2.6cqw;
+  background: #4a3f38;
+  color: #fffbf7;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1.15cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.modal-confirm-btn:hover {
+  background: #63544b;
+  transform: translateY(-0.1cqw);
 }
