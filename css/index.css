@@ -330,6 +330,230 @@ body.lang-zh .menu-zh-label {
   pointer-events: auto;
 }
 
+/* ================= 8. 存檔管理懸浮視窗（Saves Modal） ================= */
+.saves-box {
+  width: min(52cqw, 90%);
+  padding: 2cqw 2.4cqw 2.2cqw;
+  border-radius: 1.4cqw;
+  background: rgba(255, 251, 247, 0.96);
+  border: 1.5px solid rgba(138, 120, 110, 0.34);
+  box-shadow: 0 1.2cqw 3.2cqw rgba(66, 51, 44, 0.22);
+  color: var(--ink-primary);
+  transform: translateY(1cqw) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-overlay.is-open .saves-box {
+  transform: translateY(0) scale(1);
+}
+
+.saves-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1cqw;
+  margin-bottom: 1.2cqw;
+  border-bottom: 1px solid rgba(138, 120, 110, 0.24);
+}
+
+.saves-title {
+  font-size: 1.75cqw;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.saves-close-btn {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  border: 1px solid rgba(138, 120, 110, 0.28);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-muted);
+  font-size: 1.15cqw;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.saves-close-btn:hover,
+.saves-close-btn:focus-visible {
+  background: rgba(138, 115, 104, 0.14);
+  color: var(--ink-primary);
+  transform: scale(1.06);
+  outline: none;
+}
+
+.saves-full-notice {
+  margin-bottom: 1.1cqw;
+  padding: 0.65cqw 1cqw;
+  border-radius: 0.6cqw;
+  background: rgba(196, 116, 104, 0.12);
+  border: 1px solid rgba(196, 116, 104, 0.32);
+  color: #9e4b40;
+  font-size: 1.05cqw;
+  font-weight: 600;
+  text-align: center;
+}
+
+.saves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+}
+
+/* 單筆存檔卡片（有資料） */
+.save-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2cqw;
+  min-height: 5.2cqw;
+  padding: 0.9cqw 1.3cqw;
+  border-radius: 0.85cqw;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(138, 120, 110, 0.28);
+  box-shadow: 0 0.25cqw 0.8cqw rgba(99, 81, 71, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.save-slot:hover {
+  border-color: rgba(138, 115, 104, 0.55);
+}
+
+/* 空白存檔卡片（淡色虛線框） */
+.save-slot.is-empty {
+  justify-content: center;
+  background: rgba(250, 245, 240, 0.48);
+  border: 1.5px dashed rgba(138, 120, 110, 0.32);
+  box-shadow: none;
+}
+
+.save-empty-text {
+  font-size: 1.15cqw;
+  color: rgba(138, 120, 110, 0.65);
+  letter-spacing: 0.06em;
+  user-select: none;
+}
+
+/* 存檔資訊區 */
+.save-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25cqw;
+  min-width: 0;
+}
+
+.save-main-text {
+  font-size: 1.28cqw;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.save-time-text {
+  font-size: 0.95cqw;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+/* 操作區（讀取 / 垃圾桶 / 原地刪除確認） */
+.save-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  flex-shrink: 0;
+}
+
+.save-btn-load {
+  padding: 0.48cqw 1.25cqw;
+  border-radius: 999px;
+  border: none;
+  background: #8a7368;
+  color: #fffbf7;
+  font-family: inherit;
+  font-size: 1.05cqw;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+.save-btn-load:hover,
+.save-btn-load:focus-visible {
+  background: #735e54;
+  transform: translateY(-0.1cqw);
+  outline: none;
+}
+
+.save-btn-trash {
+  width: 2.35cqw;
+  height: 2.35cqw;
+  border-radius: 0.55cqw;
+  border: 1px solid rgba(138, 120, 110, 0.28);
+  background: rgba(255, 251, 247, 0.9);
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.save-btn-trash svg {
+  width: 1.2cqw;
+  height: 1.2cqw;
+}
+
+.save-btn-trash:hover,
+.save-btn-trash:focus-visible {
+  color: #b54d40;
+  border-color: rgba(181, 77, 64, 0.45);
+  background: rgba(181, 77, 64, 0.08);
+  outline: none;
+}
+
+/* 原地二次刪除確認列 */
+.save-confirm-label {
+  font-size: 1.02cqw;
+  font-weight: 700;
+  color: #a6493d;
+  margin-right: 0.2cqw;
+}
+
+.save-btn-confirm-del,
+.save-btn-cancel-del {
+  padding: 0.4cqw 0.95cqw;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.98cqw;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, opacity 0.18s ease;
+}
+
+.save-btn-confirm-del {
+  background: #b54d40;
+  color: #fffbf7;
+}
+
+.save-btn-cancel-del {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(138, 120, 110, 0.35);
+  color: var(--ink-muted);
+}
+
+.save-btn-confirm-del:hover,
+.save-btn-cancel-del:hover {
+  transform: translateY(-0.1cqw);
+}
+
 /* ================= 平板與手機專屬：放大主選單字樣（不影響電腦版） ================= */
 @media (pointer: coarse), (max-width: 1024px) {
   .menu-nav {
