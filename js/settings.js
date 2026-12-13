@@ -176,14 +176,15 @@ function applyAngleToSetting(deg, shouldSnapLang = false) {
     }
     const lang = finalAngle >= MID_ANGLE ? "zh" : "en";
     if (activeSubItem === "narration") {
-  currentSettings.narrationLang = lang;
-} else {
-  currentSettings.textLang = lang;
-  if (window.ElfinLang) {
-    window.ElfinLang.apply(lang);
-    updateSubButtonLabels(lang);
+      currentSettings.narrationLang = lang;
+    } else if (currentSettings.textLang !== lang) {
+      currentSettings.textLang = lang;
+      if (window.ElfinLang) {
+        window.ElfinLang.apply(lang);
+        updateSubButtonLabels(lang);
+      }
+    }
   }
-}
 
   currentAngle = finalAngle;
   if (moonStarLayer) {
@@ -264,6 +265,7 @@ function switchCategory(category) {
       subBtnSecond.dataset.sub = secondItem.key;
     }
 
+    updateSubButtonLabels();
     selectSubItem(firstItem.key);
     if (subOptions) subOptions.classList.remove("is-switching");
   }, 150);
@@ -357,5 +359,6 @@ if (btnSaveSettings) {
 }
 
 /* ================= 9. 初始化畫面 ================= */
+updateSubButtonLabels();
 selectSubItem("narration");
 initBgm();
