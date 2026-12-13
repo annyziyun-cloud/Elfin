@@ -4,7 +4,6 @@ const BGM_PAUSED_KEY = "bgmPaused";
 
 function getCurrentLang() {
   try {
-    // 1. 優先檢查常見的語言 key
     const candidateKeys = [
       "elfin_lang",
       "elfin_language",
@@ -21,7 +20,6 @@ function getCurrentLang() {
       }
     }
 
-    // 2. 若 Settings 是存成物件或使用其他包含 lang 的 key，自動掃描
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k) continue;
@@ -31,7 +29,6 @@ function getCurrentLang() {
       }
     }
 
-    // 3. 最後檢查 HTML lang 屬性
     const htmlLang = document.documentElement.lang || "";
     if (htmlLang.toLowerCase().startsWith("zh")) return "zh";
   } catch (err) {}
@@ -253,6 +250,20 @@ let isAwaitingQA = false;
 let activeBgSlot = "A";
 let currentBgUrl = "";
 
+// 暫存本輪第一章的遊玩資料，待第一章完成時統一寫入 Saves
+const ch1SessionData = {
+  name: "",
+  age: 5,
+  chapter: 1,
+  cakeChoice: null,
+  ch1Completed: false,
+  targetPage: "game.html"
+};
+
+function saveProgress(patch) {
+  Object.assign(ch1SessionData, patch);
+}
+
 function setBackground(url) {
   if (!url || url === currentBgUrl) return;
   currentBgUrl = url;
@@ -293,13 +304,8 @@ function formatDialogueHTML(raw) {
   const safeText = escapeHtml(raw);
   const safeName = escapeHtml(playerName || uiText.me);
 
-  // 1. 括號內的動作／心理旁白加上 .vn-action（自動換行＋淺色）
   let html = safeText.replace(/(（[^）]+）|\([^)]+\))/g, '<span class="vn-action">$1</span>');
-
-  // 2. 將 {player} 替換成粗體彩色玩家名
   html = html.replaceAll("{player}", `<span class="vn-player-name">${safeName}</span>`);
-
-  // 3. 保留原本換行
   html = html.replaceAll("\n", "<br>");
   return html;
 }
@@ -391,7 +397,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ================= 6. 選項處理（已修正跳句問題） ================= */
+/* ================= 6. 選項處理 ================= */
 function showChoices(node) {
   setPortrait(null);
   vnDialogueWrap.classList.add("is-hidden");
@@ -414,7 +420,6 @@ function showChoices(node) {
       vnChoicesLayer.hidden = true;
 
       if (node.type === "choice") {
-        // 播完 subQueue 後，下一次點擊才會自動 nodeIndex += 1，不會跳過媽媽介紹球
         subQueue = [...opt.reply];
         renderCurrentNode();
       } else if (node.type === "qa_choice") {
@@ -439,7 +444,7 @@ function showChoices(node) {
   });
 }
 
-/* ================= 7. 命名彈窗與存檔 ================= */
+/* ================= 7. 命名彈窗 ================= */
 function openNameModal() {
   setPortrait(null);
   vnDialogueWrap.classList.add("is-hidden");
@@ -469,19 +474,6 @@ btnConfirmName.addEventListener("click", submitPlayerName);
 playerNameInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") submitPlayerName();
 });
-
-function saveProgress(patch) {
-  try {
-    const key = "elfin_current_save_data";
-    const prev = JSON.parse(localStorage.getItem(key) || "{}");
-    const updated = { ...prev, ...patch, updatedAt: Date.now() };
-    localStorage.setItem(key, JSON.stringify(updated));
-
-    if (window.ElfinSaves && typeof window.ElfinSaves.saveCurrent === "function") {
-      window.ElfinSaves.saveCurrent(updated);
-    }
-  } catch (err) {}
-}
 
 /* ================= 8. 能量球發光圓圈互動 ================= */
 function openSphereHotspot(node) {
@@ -520,11 +512,22 @@ btnVnSkip.addEventListener("click", () => {
   }
 });
 
-/* ================= 10. 第一章結束 ================= */
+/* ================= 10. 第一章結束：正式寫入 Saves ================= */
 function showChapterEnd() {
   setPortrait(null);
   vnDialogueWrap.classList.add("is-hidden");
-  saveProgress({ chapter: 1, ch1Completed: true });
+
+  saveProgress({
+    name: playerName || uiText.me,
+    age: 5,
+    chapter: 1,
+    ch1Completed: true
+  });
+
+  if (window.ElfinSaves && typeof window.ElfinSaves.saveCurrent === "function") {
+    window.ElfinSaves.saveCurrent(ch1SessionData);
+  }
+
   chEndOverlay.hidden = false;
 }
 
