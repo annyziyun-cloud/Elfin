@@ -32,6 +32,11 @@ const startModal = document.getElementById("startModal");
 const btnConfirmStart = document.getElementById("btnConfirmStart");
 const btnCancelStart = document.getElementById("btnCancelStart");
 
+const savesModal = document.getElementById("savesModal");
+const btnCloseSaves = document.getElementById("btnCloseSaves");
+const savesList = document.getElementById("savesList");
+const savesFullNotice = document.getElementById("savesFullNotice");
+
 if (titleBgm) titleBgm.volume = audioSettings.bgmVolume;
 if (sfxHover) sfxHover.volume = audioSettings.sfxVolume;
 if (sfxClick) sfxClick.volume = audioSettings.sfxVolume;
@@ -60,6 +65,10 @@ function goToPage(url) {
   } else {
     window.location.href = url;
   }
+}
+
+function t(key) {
+  return window.ElfinLang ? window.ElfinLang.t(key) : key;
 }
 
 /* ================= 4. BGM 開關同步與接續播放 ================= */
@@ -145,21 +154,152 @@ if (startModal) {
   });
 }
 
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && startModal?.classList.contains("is-open")) {
-    closeStartModal();
-  }
-});
-
 if (btnConfirmStart) {
   btnConfirmStart.addEventListener("click", () => {
     playClickSound();
     closeStartModal();
-    // 下一步：在這裡加上「檢查存檔是否已滿」與跳轉頁面的邏輯
+
+    if (window.ElfinSaves && window.ElfinSaves.isFull()) {
+      openSavesModal({ showFullNotice: true });
+      return;
+    }
+
+    // 下一步：建立新存檔並跳轉至序章頁面（例如 prologue.html）
+    // const emptyIndex = window.ElfinSaves.getFirstEmpty();
+    // window.ElfinSaves.setActiveSlot(emptyIndex);
+    // goToPage("prologue.html");
   });
 }
 
-/* ================= 6. 主選單與右下角圖標互動 ================= */
+/* ================= 6. 存檔管理懸浮視窗（Saves Modal） ================= */
+const TRASH_ICON_SVG = `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="3 6 5 6 21 6"></polyline>
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+    <path d="M10 11v6"></path>
+    <path d="M14 11v6"></path>
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+  </svg>
+`;
+
+let confirmingDeleteIndex = null;
+
+function renderSaveSlots() {
+  if (!savesList || !window.ElfinSaves) return;
+  const slots = window.ElfinSaves.getAll();
+  savesList.innerHTML = "";
+
+  slots.forEach((slot, index) => {
+    const card = document.createElement("div");
+
+    if (!slot) {
+      card.className = "save-slot is-empty";
+      card.innerHTML = `<span class="save-empty-text">${t("savesEmpty")}</span>`;
+      savesList.appendChild(card);
+      return;
+    }
+
+    card.className = "save-slot";
+    const ageDisplay = `${t("savesAgePrefix")}${slot.age}${t("savesAgeSuffix")}`;
+
+    const infoHtml = `
+      <div class="save-info">
+        <div class="save-main-text">${ageDisplay}・${slot.name}</div>
+        <div class="save-time-text">${slot.savedAt}</div>
+      </div>
+    `;
+
+    const isConfirming = confirmingDeleteIndex === index;
+    const actionsHtml = isConfirming
+      ? `
+        <div class="save-actions">
+          <span class="save-confirm-label">${t("savesDeleteConfirm")}</span>
+          <button type="button" class="save-btn-confirm-del" data-action="confirm-delete" data-index="${index}">${t("savesYes")}</button>
+          <button type="button" class="save-btn-cancel-del" data-action="cancel-delete" data-index="${index}">${t("savesCancel")}</button>
+        </div>
+      `
+      : `
+        <div class="save-actions">
+          <button type="button" class="save-btn-load" data-action="load" data-index="${index}">${t("savesLoad")}</button>
+          <button type="button" class="save-btn-trash" data-action="ask-delete" data-index="${index}" aria-label="Delete">
+            ${TRASH_ICON_SVG}
+          </button>
+        </div>
+      `;
+
+    card.innerHTML = infoHtml + actionsHtml;
+    savesList.appendChild(card);
+  });
+}
+
+function openSavesModal({ showFullNotice = false } = {}) {
+  if (!savesModal) return;
+  confirmingDeleteIndex = null;
+  if (savesFullNotice) {
+    savesFullNotice.hidden = !showFullNotice;
+  }
+  renderSaveSlots();
+  savesModal.classList.add("is-open");
+  savesModal.setAttribute("aria-hidden", "false");
+}
+
+function closeSavesModal() {
+  if (!savesModal) return;
+  confirmingDeleteIndex = null;
+  savesModal.classList.remove("is-open");
+  savesModal.setAttribute("aria-hidden", "true");
+}
+
+if (btnCloseSaves) {
+  btnCloseSaves.addEventListener("mouseenter", playHoverSound);
+  btnCloseSaves.addEventListener("click", () => {
+    playClickSound();
+    closeSavesModal();
+  });
+}
+
+if (savesModal) {
+  savesModal.addEventListener("click", (e) => {
+    if (e.target === savesModal) closeSavesModal();
+  });
+}
+
+if (savesList) {
+  savesList.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn || !window.ElfinSaves) return;
+
+    const action = btn.dataset.action;
+    const index = Number(btn.dataset.index);
+    playClickSound();
+
+    if (action === "load") {
+      const slots = window.ElfinSaves.getAll();
+      const target = slots[index];
+      if (!target) return;
+      window.ElfinSaves.setActiveSlot(index);
+      closeSavesModal();
+      // 之後接上 game.html 時打開下面這行即可跳轉：
+      // goToPage(target.targetPage || "game.html");
+      console.log("準備讀取存檔：", index, target);
+    } else if (action === "ask-delete") {
+      confirmingDeleteIndex = index;
+      renderSaveSlots();
+    } else if (action === "cancel-delete") {
+      confirmingDeleteIndex = null;
+      renderSaveSlots();
+    } else if (action === "confirm-delete") {
+      window.ElfinSaves.remove(index);
+      confirmingDeleteIndex = null;
+      if (savesFullNotice && !window.ElfinSaves.isFull()) {
+        savesFullNotice.hidden = true;
+      }
+      renderSaveSlots();
+    }
+  });
+}
+
+/* ================= 7. 主選單與右下角圖標互動 ================= */
 menuButtons.forEach((btn) => {
   btn.addEventListener("mouseenter", playHoverSound);
 
@@ -174,6 +314,8 @@ menuButtons.forEach((btn) => {
         openStartModal();
       } else if (btn.id === "btnSettings") {
         goToPage("settings.html");
+      } else if (btn.id === "btnSaves") {
+        openSavesModal();
       }
     }, 220);
   });
@@ -184,5 +326,5 @@ iconButtons.forEach((btn) => {
   btn.addEventListener("click", playClickSound);
 });
 
-/* ================= 7. 初始化 ================= */
+/* ================= 8. 初始化 ================= */
 initBgm();
