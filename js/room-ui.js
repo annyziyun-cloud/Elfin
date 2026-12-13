@@ -1,3 +1,4 @@
+(() => {
 /* ================= 1. 語言與音訊設定讀取 ================= */
 const AUDIO_SETTINGS_KEY = "elfin_audio_settings_v2";
 const BGM_PAUSED_KEY = "bgmPaused";
@@ -492,3 +493,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initRoomBgm();
   runLoadingTransition();
 });
+})();
