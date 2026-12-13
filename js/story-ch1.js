@@ -3,7 +3,8 @@ window.STORY_CH1 = {
     en: {
       skip: "Skip",
       tapToPlay: "Click anywhere to start",
-      sphereHint: "Click the glowing circle to touch the orb",
+      interludeText: "Kingdom of Aurelia, Year 502 — The Aptitude Ceremony",
+      sphereHint: "Click the glowing motes to gather your magic",
       nameTitle: "What is your name?",
       nameSubtitle: "Enter your name to save your journey.",
       namePlaceholder: "Enter your name...",
@@ -22,7 +23,8 @@ window.STORY_CH1 = {
     zh: {
       skip: "略過劇情",
       tapToPlay: "點擊畫面開始播放",
-      sphereHint: "點擊畫面中發光圓圈來觸碰能量球",
+      interludeText: "奧蕾莉亞王國建國 502 年 — 學童魔力測驗禮",
+      sphereHint: "點擊周圍漂浮的光點，凝聚心裡的魔力",
       nameTitle: "請問你的名字是？",
       nameSubtitle: "輸入名字後將自動建立存檔。",
       namePlaceholder: "請輸入名字……",
@@ -33,7 +35,7 @@ window.STORY_CH1 = {
       backToTitle: "返回主畫面",
       me: "我",
       speakers: {
-        vael: "XXX",
+        vael: "???",
         dad: "爸爸",
         mom: "媽媽"
       }
