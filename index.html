@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
-  
+
+  <script src="js/lang.js" defer></script>
   <script src="js/lang.js" defer></script>
   <script src="js/transition.js" defer></script>
   <script src="js/index.js" defer></script>
@@ -66,6 +67,20 @@
       <button class="icon-btn" id="btnGallery" type="button" aria-label="GALLERY">
         <img src="assets/images/icon-gallery.png" alt="GALLERY" draggable="false">
       </button>
+    </div>
+
+    <!-- 存檔管理懸浮視窗（Saves） -->
+    <div class="modal-overlay" id="savesModal" aria-hidden="true">
+      <div class="saves-box" role="dialog" aria-modal="true" aria-labelledby="savesModalTitle">
+        <div class="saves-header">
+          <h2 class="saves-title" id="savesModalTitle" data-i18n="savesTitle">Saves</h2>
+          <button type="button" class="saves-close-btn" id="btnCloseSaves" aria-label="Close">✕</button>
+        </div>
+
+        <p class="saves-full-notice" id="savesFullNotice" data-i18n="savesFullNotice" hidden></p>
+
+        <div class="saves-list" id="savesList"></div>
+      </div>
     </div>
 
     <!-- ================= 開始新遊戲確認視窗（共用遊戲視窗樣式） ================= -->
