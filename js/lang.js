@@ -29,9 +29,41 @@ const ELFIN_DICT = {
     savesAgePrefix: "Age ",
     savesAgeSuffix: "",
 
-    // Prologue頁面：
+    // Prologue 頁面
     btnSkip: "Skip",
-    tapToPlayVideo: "Click anywhere to start the prologue"
+    tapToPlayVideo: "Click anywhere to start the prologue",
+
+    // 第二章：房間大廳（room.html）
+    roomLoadingTitle: "Loading...",
+    roomLoadingSub: "Preparing your room",
+    roomDefaultName: "Player",
+    roomAgeWeekFormat: "{age}y-W{week}",
+    roomBtnStatus: "Status",
+    roomBtnTalents: "Talents",
+    roomBtnFriends: "Friends",
+    roomIconBag: "Backpack",
+    roomIconPiggy: "Allowance",
+    roomIconWardrobe: "Wardrobe",
+    roomBtnSchedule: "Schedule",
+    roomBtnDiary: "Diary",
+    roomBtnMailbox: "Mailbox",
+    roomBtnOuting: "Outing",
+    roomBtnSettings: "Settings",
+    roomBtnSaves: "Saves",
+    roomToggleLeftCollapse: "Collapse status panel",
+    roomToggleLeftExpand: "Expand status panel",
+
+    // 房間大廳：Saves 存檔與滿格覆蓋流程
+    roomSaveConfirmTitle: "Confirm save?",
+    roomSaveConfirmDesc: "Save your current room progress to an available slot.",
+    roomSaveFullTitle: "No empty save slots available. Overwrite an existing save?",
+    roomSaveFullDesc: "All 4 save slots are currently in use.",
+    roomSaveSelectTitle: "Choose a save slot to overwrite",
+    roomSaveBtnConfirm: "Confirm",
+    roomSaveBtnBack: "Back",
+    roomSaveSuccess: "Saved successfully!",
+    roomSaveSlotPrefix: "Slot ",
+    roomPlaceholderHint: "{name} (Coming soon)"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -62,9 +94,41 @@ const ELFIN_DICT = {
     savesAgePrefix: "",
     savesAgeSuffix: "歲",
 
-    // Prologue頁面：
+    // Prologue 頁面
     btnSkip: "略過劇情",
-    tapToPlayVideo: "點擊畫面開始播放序章"
+    tapToPlayVideo: "點擊畫面開始播放序章",
+
+    // 第二章：房間大廳（room.html）
+    roomLoadingTitle: "載入中……",
+    roomLoadingSub: "正在整理你的房間",
+    roomDefaultName: "玩家",
+    roomAgeWeekFormat: "{age}歲-W{week}",
+    roomBtnStatus: "資料",
+    roomBtnTalents: "數值",
+    roomBtnFriends: "社交",
+    roomIconBag: "背包",
+    roomIconPiggy: "要零用金",
+    roomIconWardrobe: "衣櫃",
+    roomBtnSchedule: "安排日程",
+    roomBtnDiary: "成長日記",
+    roomBtnMailbox: "信箱",
+    roomBtnOuting: "外出",
+    roomBtnSettings: "設定",
+    roomBtnSaves: "存檔",
+    roomToggleLeftCollapse: "收合狀態面板",
+    roomToggleLeftExpand: "展開狀態面板",
+
+    // 房間大廳：Saves 存檔與滿格覆蓋流程
+    roomSaveConfirmTitle: "確認存檔嗎？",
+    roomSaveConfirmDesc: "將目前房間進度存入空白存檔格。",
+    roomSaveFullTitle: "目前無存檔空格，是否覆蓋檔案？",
+    roomSaveFullDesc: "4 個存檔空間皆已使用。",
+    roomSaveSelectTitle: "請選擇要覆蓋的存檔",
+    roomSaveBtnConfirm: "確認",
+    roomSaveBtnBack: "返回",
+    roomSaveSuccess: "已成功存檔！",
+    roomSaveSlotPrefix: "存檔 ",
+    roomPlaceholderHint: "「{name}」功能預留中"
   }
 };
 
@@ -97,16 +161,21 @@ function applyLanguage(lang = getCurrentLang()) {
   document.body.classList.toggle("lang-zh", safeLang === "zh");
   document.body.classList.toggle("lang-en", safeLang === "en");
 
-  // 純文字替換
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     el.textContent = t(key, safeLang);
   });
 
-  // 含 HTML 標籤的文字替換（如 <br>、<strong>）
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.dataset.i18nHtml;
     el.innerHTML = t(key, safeLang);
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const key = el.dataset.i18nTitle;
+    const translated = t(key, safeLang);
+    el.setAttribute("title", translated);
+    el.setAttribute("aria-label", translated);
   });
 }
 
