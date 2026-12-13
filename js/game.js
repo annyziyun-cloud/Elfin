@@ -109,7 +109,7 @@ function playSfx(audioEl) {
 const playHoverSound = () => playSfx(sfxHover);
 const playClickSound = () => playSfx(sfxClick);
 
-// 柔和打字機音效（免外部音檔，自動跟隨 sfxVolume）
+// 柔和打字機音效（調低音高並拉長衰減，聲響更沉穩不急促）
 let audioCtx = null;
 function playTypewriterTick() {
   if (audioSettings.sfxVolume <= 0) return;
@@ -126,17 +126,17 @@ function playTypewriterTick() {
     const gain = audioCtx.createGain();
 
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
-    osc.frequency.exponentialRampToValueAtTime(180, now + 0.025);
+    osc.frequency.setValueAtTime(340 + Math.random() * 80, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.055);
 
     const vol = Math.min(0.16, audioSettings.sfxVolume * 0.16);
     gain.gain.setValueAtTime(vol, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.032);
+    osc.stop(now + 0.07);
   } catch (err) {}
 }
 
@@ -235,7 +235,7 @@ function startInterlude() {
   isTypingFinished = false;
 
   const fullText = uiText.interludeText;
-  const speed = currentLang === "zh" ? 95 : 50;
+  const speed = currentLang === "zh" ? 155 : 85; // 放慢出字速度（原本為 95 / 50）
   let charIdx = 0;
 
   setTimeout(() => {
@@ -249,7 +249,7 @@ function startInterlude() {
         completeInterludeTyping();
       }
     }, speed);
-  }, 450);
+  }, 500);
 }
 
 function completeInterludeTyping() {
@@ -259,7 +259,7 @@ function completeInterludeTyping() {
 
   autoNextTimer = setTimeout(() => {
     finishInterlude();
-  }, 1800);
+  }, 2200);
 }
 
 function finishInterlude() {
