@@ -53,7 +53,7 @@ body {
 /* ================= 3. 左側月亮＋星星旋轉控制區（鎖定 16:9 比例不跑位） ================= */
 .moon-dial-zone {
   position: absolute;
-  top: 37%;
+  top: 33%;
   left: 15%;
   width: 66.4%;
   aspect-ratio: 1 / 1;
