@@ -2,35 +2,19 @@
 const AUDIO_SETTINGS_KEY = "elfin_audio_settings_v2";
 const BGM_PAUSED_KEY = "bgmPaused";
 
-function getCurrentLang() {
+function readGameTextLang() {
+  // 直接讀取 lang.js 已經解析好的 textLang
+  if (window.ElfinLang && typeof window.ElfinLang.get === "function") {
+    return window.ElfinLang.get();
+  }
   try {
-    const candidateKeys = [
-      "elfin_lang",
-      "elfin_language",
-      "elfin_text_lang",
-      "elfinLang",
-      "textLang",
-      "language",
-      "lang"
-    ];
-    for (const key of candidateKeys) {
-      const val = localStorage.getItem(key);
-      if (val) {
-        return val.toLowerCase().includes("zh") ? "zh" : "en";
+    const saved = localStorage.getItem("elfin_game_settings_v1");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.textLang === "zh" || parsed.textLang === "en") {
+        return parsed.textLang;
       }
     }
-
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k) continue;
-      if (k.toLowerCase().includes("lang") || k.toLowerCase().includes("setting")) {
-        const val = localStorage.getItem(k) || "";
-        if (val.toLowerCase().includes("zh")) return "zh";
-      }
-    }
-
-    const htmlLang = document.documentElement.lang || "";
-    if (htmlLang.toLowerCase().startsWith("zh")) return "zh";
   } catch (err) {}
   return "en";
 }
@@ -45,7 +29,7 @@ function loadAudioSettings() {
   }
 }
 
-const currentLang = getCurrentLang();
+const currentLang = readGameTextLang();
 const audioSettings = loadAudioSettings();
 const storyData = window.STORY_CH1;
 const uiText = storyData.ui[currentLang];
