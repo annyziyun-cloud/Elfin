@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/game.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/saves.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <main class="game-stage" aria-label="My Elfin 遊戲畫面">
+
+    <!-- ================= 序章全屏影片層（Prologue） ================= -->
+    <section class="prologue-layer" id="prologueLayer" aria-label="序章劇情影片">
+      <video
+        id="prologueVideo"
+        class="prologue-video"
+        src="assets/video/prologue.mp4"
+        playsinline
+        preload="auto"
+      ></video>
+
+      <!-- 左上角：Skip 略過劇情 -->
+      <button
+        type="button"
+        id="btnSkipPrologue"
+        class="hud-pill skip-btn"
+        aria-label="略過劇情"
+      >
+        <span data-i18n="btnSkip">Skip</span>
+        <span class="skip-arrow" aria-hidden="true">»</span>
+      </button>
+
+      <!-- 右上角：BGM 開關按鈕（沿用大廳風格） -->
+      <button
+        type="button"
+        id="bgmToggleBtn"
+        class="hud-pill bgm-toggle-btn"
+        aria-label="切換背景音樂"
+        aria-pressed="true"
+      >
+        <span class="bgm-icon" id="bgmIcon">♪</span>
+        <span class="bgm-label" id="bgmLabel">BGM: ON</span>
+      </button>
+
+      <!-- 若瀏覽器擋住有聲自動播放時的柔和點擊遮罩 -->
+      <button
+        type="button"
+        id="videoPlayOverlay"
+        class="video-play-overlay"
+        hidden
+      >
+        <span class="play-overlay-pill" data-i18n="tapToPlayVideo">Click anywhere to start the prologue</span>
+      </button>
+    </section>
+
+    <!-- ================= 遊戲主畫面層（影片結束或略過後顯示） ================= -->
+    <section class="main-game-layer" id="mainGameLayer" hidden>
+      <!-- 下一步：這裡會放第一章對話／養成介面 -->
+      <div class="placeholder-stage">
+        <p>Chapter 1 準備中...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 若序章音樂是另外獨立的音檔，可啟用下方 audio（預設控制影片原音） -->
+  <!-- <audio id="prologueBgm" src="assets/audio/prologue-bgm.mp3" loop preload="auto"></audio> -->
+
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
