@@ -342,8 +342,8 @@ window.STORY_CH1 = {
       type: "line",
       speaker: "mom",
       portrait: "assets/images/ch1/mom-smile.png",
-      en: "(Immediately crouches down, wrapping you in a warm hug and brushing the hair from your forehead) Our {player} did so well! You walked right up there all by yourself without getting scared!",
-      zh: "（立刻蹲下身，溫柔地把你抱進懷裡，幫你理了理額前的頭髮）我們{player}真棒，一個人走上去一點都沒怯場呢！"
+      en: "(Immediately crouches down, wrapping you in a warm hug) Our {player} did so well! You walked right up there all by yourself!",
+      zh: "（立刻蹲下身，溫柔地把你抱進懷裡）我們{player}真棒，一個人走上去一點都沒怯場呢！"
     },
     {
       type: "line",
