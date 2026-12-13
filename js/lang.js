@@ -16,7 +16,18 @@ const ELFIN_DICT = {
     subNarration: "narration",
     subBgm: "bgm",
     subText: "text",
-    saveToast: "Saved!"
+    saveToast: "Saved!",
+
+    // 存檔頁：讀取資料與調整
+    savesTitle: "Saves",
+    savesFullNotice: "All 4 save slots are full. Please delete a save before starting a new game.",
+    savesEmpty: "Empty",
+    savesLoad: "Load",
+    savesDeleteConfirm: "Delete?",
+    savesYes: "Yes",
+    savesCancel: "Cancel",
+    savesAgePrefix: "Age ",
+    savesAgeSuffix: ""
   },
   zh: {
     // 封面頁主選單右側中文
@@ -34,7 +45,18 @@ const ELFIN_DICT = {
     subNarration: "旁白音量",
     subBgm: "背景音樂",
     subText: "介面文字",
-    saveToast: "已儲存設定！"
+    saveToast: "已儲存設定！",
+
+    // 存檔頁：讀取資料與調整
+    savesTitle: "讀取存檔",
+    savesFullNotice: "存檔空間已滿，需刪除一筆舊存檔再開始新遊戲。",
+    savesEmpty: "尚無存檔紀錄",
+    savesLoad: "讀取",
+    savesDeleteConfirm: "確定刪除？",
+    savesYes: "確定",
+    savesCancel: "取消",
+    savesAgePrefix: "",
+    savesAgeSuffix: "歲",
   }
 };
 
