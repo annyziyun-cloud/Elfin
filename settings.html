@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="css/settings.css">
+
+  <script src="js/lang.js" defer></script>
   <script src="js/settings.js" defer></script>
   <script src="js/transition.js" defer></script>
 </head>
@@ -83,7 +84,7 @@
 
     <!-- 下方：Save Settings 圖標按鈕（往左移避開人物） -->
     <div class="save-area">
-      <span class="save-toast" id="saveToast" role="status" aria-live="polite">Saved!</span>
+      <span class="save-toast" id="saveToast" data-i18n="saveToast">Saved!</span>
       <button type="button" class="save-btn" id="btnSaveSettings" aria-label="Save Settings">
         <img src="assets/images/icon-saves.png" alt="Save Settings" draggable="false">
       </button>
