@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
   
+  <script src="js/lang.js" defer></script>
   <script src="js/transition.js" defer></script>
   <script src="js/index.js" defer></script>
 </head>
@@ -41,16 +42,19 @@
       <button class="menu-btn" id="btnStart" type="button" aria-label="START">
         <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
         <img class="menu-text" src="assets/images/btn-start.png" alt="START" draggable="false">
+        <span class="menu-zh-label" data-i18n="menuStart"></span>
       </button>
 
       <button class="menu-btn" id="btnSettings" type="button" aria-label="SETTINGS">
         <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
         <img class="menu-text" src="assets/images/btn-settings.png" alt="SETTINGS" draggable="false">
+        <span class="menu-zh-label" data-i18n="menuSettings"></span>
       </button>
 
       <button class="menu-btn" id="btnSaves" type="button" aria-label="SAVES">
         <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
         <img class="menu-text" src="assets/images/btn-saves.png" alt="SAVES" draggable="false">
+        <span class="menu-zh-label" data-i18n="menuSaves"></span>
       </button>
     </nav>
 
@@ -69,18 +73,17 @@
       <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
         <!-- 視窗本體：純 CSS 邊框與彈性高度 -->
         <div class="modal-card">
-          <h2 class="modal-title" id="startModalTitle">Start a new game?</h2>
+          <h2 class="modal-title" id="startModalTitle" data-i18n="modalStartTitle">Start a new game?</h2>
           <hr class="modal-divider" aria-hidden="true">
-          <p class="modal-hint">
+          <p class="modal-hint" data-i18n-html="modalStartHint">
             Already have a story in progress?<br>
             You can load it from <strong>Saves</strong> anytime.
           </p>
         </div>
 
-        <!-- 下方：分開的圓角膠囊雙按鈕（左右並排、中間留間隙） -->
         <div class="modal-actions">
-          <button type="button" class="modal-pill modal-btn-cancel" id="btnCancelStart">Cancel</button>
-          <button type="button" class="modal-pill modal-btn-confirm" id="btnConfirmStart">Start</button>
+          <button type="button" class="modal-pill modal-btn-cancel" id="btnCancelStart" data-i18n="modalCancel">Cancel</button>
+          <button type="button" class="modal-pill modal-btn-confirm" id="btnConfirmStart" data-i18n="modalConfirm">Start</button>
         </div>
       </div>
     </div>
