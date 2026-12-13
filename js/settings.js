@@ -176,11 +176,14 @@ function applyAngleToSetting(deg, shouldSnapLang = false) {
     }
     const lang = finalAngle >= MID_ANGLE ? "zh" : "en";
     if (activeSubItem === "narration") {
-      currentSettings.narrationLang = lang;
-    } else {
-      currentSettings.textLang = lang;
-    }
+  currentSettings.narrationLang = lang;
+} else {
+  currentSettings.textLang = lang;
+  if (window.ElfinLang) {
+    window.ElfinLang.apply(lang);
+    updateSubButtonLabels(lang);
   }
+}
 
   currentAngle = finalAngle;
   if (moonStarLayer) {
@@ -190,6 +193,20 @@ function applyAngleToSetting(deg, shouldSnapLang = false) {
 }
 
 /* ================= 6. 返回鍵與類別／子選項切換 ================= */
+function updateSubButtonLabels(lang = currentSettings.textLang) {
+  if (!window.ElfinLang) return;
+  const keyMap = {
+    narration: "subNarration",
+    bgm: "subBgm",
+    text: "subText"
+  };
+  [subBtnFirst, subBtnSecond].forEach((btn) => {
+    if (btn && keyMap[btn.dataset.sub]) {
+      btn.textContent = window.ElfinLang.t(keyMap[btn.dataset.sub], lang);
+    }
+  });
+}
+
 if (btnBackHome) {
   btnBackHome.addEventListener("mouseenter", playHoverSound);
   btnBackHome.addEventListener("click", () => {
