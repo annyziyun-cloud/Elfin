@@ -3,7 +3,6 @@ const AUDIO_SETTINGS_KEY = "elfin_audio_settings_v2";
 const BGM_PAUSED_KEY = "bgmPaused";
 
 function readGameTextLang() {
-  // 直接讀取 lang.js 已經解析好的 textLang
   if (window.ElfinLang && typeof window.ElfinLang.get === "function") {
     return window.ElfinLang.get();
   }
@@ -40,6 +39,10 @@ const prologueVideo = document.getElementById("prologueVideo");
 const btnSkipPrologue = document.getElementById("btnSkipPrologue");
 const videoPlayOverlay = document.getElementById("videoPlayOverlay");
 
+const interludeLayer = document.getElementById("interludeLayer");
+const interludeTyped = document.getElementById("interludeTyped");
+const interludeCursor = document.getElementById("interludeCursor");
+
 const ch1VideoLayer = document.getElementById("ch1VideoLayer");
 const ch1Video = document.getElementById("ch1Video");
 const btnSkipCh1Video = document.getElementById("btnSkipCh1Video");
@@ -60,7 +63,9 @@ const vnChoicesLayer = document.getElementById("vnChoicesLayer");
 const vnChoicesList = document.getElementById("vnChoicesList");
 
 const sphereHotspotLayer = document.getElementById("sphereHotspotLayer");
-const sphereGlowBtn = document.getElementById("sphereGlowBtn");
+const sphereCenterGlow = document.getElementById("sphereCenterGlow");
+const sphereMotesStage = document.getElementById("sphereMotesStage");
+const sphereHintText = document.getElementById("sphereHintText");
 
 const nameModal = document.getElementById("nameModal");
 const playerNameInput = document.getElementById("playerNameInput");
@@ -83,7 +88,7 @@ document.getElementById("skipPrologueText").textContent = uiText.skip;
 document.getElementById("skipCh1VideoText").textContent = uiText.skip;
 document.getElementById("vnSkipText").textContent = uiText.skip;
 document.getElementById("tapToPlayText").textContent = uiText.tapToPlay;
-document.getElementById("sphereHintText").textContent = uiText.sphereHint;
+sphereHintText.textContent = uiText.sphereHint;
 document.getElementById("nameModalTitle").textContent = uiText.nameTitle;
 document.getElementById("nameModalSubtitle").textContent = uiText.nameSubtitle;
 playerNameInput.placeholder = uiText.namePlaceholder;
@@ -92,7 +97,7 @@ document.getElementById("chEndTitle").textContent = uiText.chEndTitle;
 document.getElementById("chEndSub").textContent = uiText.chEndSub;
 btnBackToTitle.textContent = uiText.backToTitle;
 
-/* ================= 3. 音效與 BGM 控制 ================= */
+/* ================= 3. 音效、打字機合成音與 BGM 控制 ================= */
 if (sfxHover) sfxHover.volume = audioSettings.sfxVolume;
 if (sfxClick) sfxClick.volume = audioSettings.sfxVolume;
 
@@ -104,8 +109,39 @@ function playSfx(audioEl) {
 const playHoverSound = () => playSfx(sfxHover);
 const playClickSound = () => playSfx(sfxClick);
 
+// 柔和打字機音效（免外部音檔，自動跟隨 sfxVolume）
+let audioCtx = null;
+function playTypewriterTick() {
+  if (audioSettings.sfxVolume <= 0) return;
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
+    osc.frequency.exponentialRampToValueAtTime(180, now + 0.025);
+
+    const vol = Math.min(0.16, audioSettings.sfxVolume * 0.16);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.032);
+  } catch (err) {}
+}
+
 let isBgmOn = sessionStorage.getItem(BGM_PAUSED_KEY) !== "true";
-let currentStage = "prologue"; // prologue | ch1_video | vn
+let currentStage = "prologue"; // prologue | interlude | ch1_video | vn
 
 function syncBgmState() {
   if (prologueVideo) {
@@ -113,12 +149,12 @@ function syncBgmState() {
     prologueVideo.muted = !isBgmOn;
   }
   if (ch1Video) {
-    ch1Video.muted = true; // 第一章影片永遠靜音，避免與 ch1-bgm 打架
+    ch1Video.muted = true;
   }
   if (ch1Bgm) {
     ch1Bgm.volume = audioSettings.bgmVolume;
     ch1Bgm.muted = !isBgmOn;
-    if (currentStage !== "prologue" && isBgmOn && ch1Bgm.paused) {
+    if ((currentStage === "ch1_video" || currentStage === "vn") && isBgmOn && ch1Bgm.paused) {
       ch1Bgm.play().catch(() => {});
     }
   }
@@ -139,8 +175,9 @@ bgmToggleBtn.addEventListener("click", () => {
   syncBgmState();
 });
 
-/* ================= 4. 階段切換：序章 → 第一章影片 → 視覺小說 ================= */
+/* ================= 4. 階段切換：序章 → 黑屏打字機 → 第一章影片 → 視覺小說 ================= */
 let prologueDone = false;
+let interludeDone = false;
 let ch1VideoDone = false;
 
 function startPrologue() {
@@ -170,7 +207,7 @@ function finishPrologue() {
   } catch (err) {}
 
   prologueVideo.pause();
-  startCh1Video();
+  startInterlude();
 
   prologueLayer.classList.add("is-fading-out");
   setTimeout(() => {
@@ -185,6 +222,68 @@ btnSkipPrologue.addEventListener("click", () => {
 });
 prologueVideo.addEventListener("ended", finishPrologue);
 
+/* --- 黑屏打字機過場 --- */
+let typeTimer = null;
+let autoNextTimer = null;
+let isTypingFinished = false;
+
+function startInterlude() {
+  currentStage = "interlude";
+  interludeLayer.hidden = false;
+  interludeTyped.textContent = "";
+  interludeCursor.style.display = "inline-block";
+  isTypingFinished = false;
+
+  const fullText = uiText.interludeText;
+  const speed = currentLang === "zh" ? 95 : 50;
+  let charIdx = 0;
+
+  setTimeout(() => {
+    typeTimer = setInterval(() => {
+      if (charIdx < fullText.length) {
+        const ch = fullText[charIdx];
+        interludeTyped.textContent += ch;
+        if (ch.trim()) playTypewriterTick();
+        charIdx += 1;
+      } else {
+        completeInterludeTyping();
+      }
+    }, speed);
+  }, 450);
+}
+
+function completeInterludeTyping() {
+  if (typeTimer) clearInterval(typeTimer);
+  interludeTyped.textContent = uiText.interludeText;
+  isTypingFinished = true;
+
+  autoNextTimer = setTimeout(() => {
+    finishInterlude();
+  }, 1800);
+}
+
+function finishInterlude() {
+  if (interludeDone) return;
+  interludeDone = true;
+  if (typeTimer) clearInterval(typeTimer);
+  if (autoNextTimer) clearTimeout(autoNextTimer);
+
+  startCh1Video();
+  interludeLayer.classList.add("is-fading-out");
+  setTimeout(() => {
+    interludeLayer.hidden = true;
+  }, 800);
+}
+
+interludeLayer.addEventListener("click", () => {
+  if (!isTypingFinished) {
+    completeInterludeTyping();
+  } else {
+    finishInterlude();
+  }
+});
+
+/* --- 第一章開場影片 --- */
 function startCh1Video() {
   currentStage = "ch1_video";
   ch1VideoLayer.hidden = false;
@@ -234,7 +333,6 @@ let isAwaitingQA = false;
 let activeBgSlot = "A";
 let currentBgUrl = "";
 
-// 暫存本輪第一章的遊玩資料，待第一章完成時統一寫入 Saves
 const ch1SessionData = {
   name: "",
   age: 5,
@@ -283,7 +381,6 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-// 將動作括號拆段上色，並將玩家名稱加粗上色
 function formatDialogueHTML(raw) {
   const safeText = escapeHtml(raw);
   const safeName = escapeHtml(playerName || uiText.me);
@@ -459,19 +556,61 @@ playerNameInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") submitPlayerName();
 });
 
-/* ================= 8. 能量球發光圓圈互動 ================= */
+/* ================= 8. 能量球光點蒐集互動（4 顆光點飛向球心） ================= */
 function openSphereHotspot(node) {
   setPortrait(null);
   vnDialogueWrap.classList.add("is-hidden");
+  sphereMotesStage.innerHTML = "";
   sphereHotspotLayer.hidden = false;
 
-  sphereGlowBtn.onclick = () => {
-    playClickSound();
-    sphereHotspotLayer.hidden = true;
-    setBackground(node.nextBg);
-    nodeIndex += 1;
-    renderCurrentNode();
+  const motePositions = [
+    { left: "22%", top: "28%", delay: "0s" },
+    { left: "78%", top: "24%", delay: "0.4s" },
+    { left: "26%", top: "74%", delay: "0.8s" },
+    { left: "75%", top: "72%", delay: "1.2s" }
+  ];
+
+  let collected = 0;
+  const total = motePositions.length;
+
+  const updateCenterGlow = () => {
+    const ratio = collected / total;
+    sphereCenterGlow.style.opacity = String(0.25 + ratio * 0.75);
+    sphereCenterGlow.style.transform = `scale(${0.8 + ratio * 0.8})`;
+    sphereHintText.textContent = `${uiText.sphereHint} (${collected}/${total})`;
   };
+
+  updateCenterGlow();
+
+  motePositions.forEach((pos) => {
+    const mote = document.createElement("button");
+    mote.type = "button";
+    mote.className = "sphere-mote";
+    mote.style.left = pos.left;
+    mote.style.top = pos.top;
+    mote.style.animationDelay = pos.delay;
+    mote.setAttribute("aria-label", "Gather magic mote");
+
+    mote.addEventListener("mouseenter", playHoverSound);
+    mote.addEventListener("click", () => {
+      if (mote.classList.contains("is-collected")) return;
+      playClickSound();
+      mote.classList.add("is-collected");
+      collected += 1;
+      updateCenterGlow();
+
+      if (collected >= total) {
+        setTimeout(() => {
+          sphereHotspotLayer.hidden = true;
+          setBackground(node.nextBg);
+          nodeIndex += 1;
+          renderCurrentNode();
+        }, 550);
+      }
+    });
+
+    sphereMotesStage.appendChild(mote);
+  });
 }
 
 /* ================= 9. 右下角 Skip ▷▷：跳到下一個互動節點 ================= */
@@ -531,5 +670,5 @@ if (shouldPlayPrologue) {
   startPrologue();
 } else {
   prologueLayer.hidden = true;
-  startCh1Video();
+  startInterlude();
 }
