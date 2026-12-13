@@ -503,3 +503,118 @@ body {
   font-weight: 800;
   color: #a65d37;
 }
+
+/* ================= 12. 黑屏打字機過場 ================= */
+.interlude-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background-color: #0b0a09;
+  display: grid;
+  place-items: center;
+  padding: 6cqw;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.interlude-layer[hidden] {
+  display: none;
+}
+
+.interlude-layer.is-fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.interlude-text {
+  color: #f6efe6;
+  font-size: 2cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1.8;
+  user-select: none;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 0.15em;
+  color: #e6c79c;
+  animation: cursorBlink 0.75s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ================= 13. 能量球光點蒐集互動 ================= */
+.sphere-center-glow {
+  position: absolute;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 232, 0.9) 0%, rgba(255, 224, 150, 0.45) 45%, transparent 72%);
+  pointer-events: none;
+  opacity: 0.25;
+  transform: scale(0.8);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.sphere-motes-stage {
+  position: relative;
+  width: 54cqw;
+  height: 34cqw;
+}
+
+.sphere-mote {
+  position: absolute;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  transition: left 0.45s ease-in, top 0.45s ease-in, opacity 0.45s ease, transform 0.45s ease;
+  animation: moteFloat 2.6s ease-in-out infinite;
+}
+
+.sphere-mote::before {
+  content: "";
+  position: absolute;
+  inset: 0.5cqw;
+  border-radius: 50%;
+  border: 0.22cqw solid rgba(255, 245, 214, 0.85);
+  box-shadow: 0 0 1.4cqw rgba(255, 232, 175, 0.85);
+}
+
+.sphere-mote::after {
+  content: "";
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 236, 180, 0.9) 60%, transparent 100%);
+  box-shadow: 0 0 1.2cqw rgba(255, 244, 210, 1);
+}
+
+.sphere-mote:hover {
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.sphere-mote.is-collected {
+  left: 50% !important;
+  top: 50% !important;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  pointer-events: none;
+  animation: none;
+}
+
+@keyframes moteFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -0.9cqw; }
+}
