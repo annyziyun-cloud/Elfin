@@ -4,16 +4,38 @@ const BGM_PAUSED_KEY = "bgmPaused";
 
 function getCurrentLang() {
   try {
-    const saved =
-      localStorage.getItem("elfin_lang") ||
-      localStorage.getItem("language") ||
-      localStorage.getItem("lang") ||
-      document.documentElement.lang ||
-      "en";
-    return saved.toLowerCase().startsWith("zh") ? "zh" : "en";
-  } catch (err) {
-    return "en";
-  }
+    // 1. 優先檢查常見的語言 key
+    const candidateKeys = [
+      "elfin_lang",
+      "elfin_language",
+      "elfin_text_lang",
+      "elfinLang",
+      "textLang",
+      "language",
+      "lang"
+    ];
+    for (const key of candidateKeys) {
+      const val = localStorage.getItem(key);
+      if (val) {
+        return val.toLowerCase().includes("zh") ? "zh" : "en";
+      }
+    }
+
+    // 2. 若 Settings 是存成物件或使用其他包含 lang 的 key，自動掃描
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (k.toLowerCase().includes("lang") || k.toLowerCase().includes("setting")) {
+        const val = localStorage.getItem(k) || "";
+        if (val.toLowerCase().includes("zh")) return "zh";
+      }
+    }
+
+    // 3. 最後檢查 HTML lang 屬性
+    const htmlLang = document.documentElement.lang || "";
+    if (htmlLang.toLowerCase().startsWith("zh")) return "zh";
+  } catch (err) {}
+  return "en";
 }
 
 function loadAudioSettings() {
@@ -187,7 +209,6 @@ function startCh1Video() {
   ch1VideoLayer.hidden = false;
   ch1Video.muted = true;
 
-  // 進入第一章即啟動 ch1-bgm
   if (ch1Bgm) {
     ch1Bgm.currentTime = 0;
     ch1Bgm.volume = audioSettings.bgmVolume;
@@ -226,7 +247,7 @@ ch1Video.addEventListener("ended", finishCh1Video);
 /* ================= 5. 第一章視覺小說引擎 ================= */
 let playerName = "";
 let nodeIndex = 0;
-let subQueue = []; // 存放選項後的短回應
+let subQueue = [];
 let visitedQaIds = new Set();
 let isAwaitingQA = false;
 let activeBgSlot = "A";
@@ -251,7 +272,7 @@ function setPortrait(portraitPath) {
     vnPortrait.src = portraitPath;
     vnPortraitWrap.classList.add("is-visible");
     vnDialogueWrap.classList.add("has-portrait");
-    vnBgWrap.classList.add("is-dimmed"); // 有立繪時背景調暗微模糊
+    vnBgWrap.classList.add("is-dimmed");
   } else {
     vnPortraitWrap.classList.remove("is-visible");
     vnDialogueWrap.classList.remove("has-portrait");
@@ -259,9 +280,28 @@ function setPortrait(portraitPath) {
   }
 }
 
-function formatText(raw) {
-  const displayName = playerName || uiText.me;
-  return raw.replaceAll("{player}", displayName);
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+// 將動作括號拆段上色，並將玩家名稱加粗上色
+function formatDialogueHTML(raw) {
+  const safeText = escapeHtml(raw);
+  const safeName = escapeHtml(playerName || uiText.me);
+
+  // 1. 括號內的動作／心理旁白加上 .vn-action（自動換行＋淺色）
+  let html = safeText.replace(/(（[^）]+）|\([^)]+\))/g, '<span class="vn-action">$1</span>');
+
+  // 2. 將 {player} 替換成粗體彩色玩家名
+  html = html.replaceAll("{player}", `<span class="vn-player-name">${safeName}</span>`);
+
+  // 3. 保留原本換行
+  html = html.replaceAll("\n", "<br>");
+  return html;
 }
 
 function resolveSpeakerName(speakerKey) {
@@ -284,7 +324,7 @@ function renderLine(lineObj) {
     vnNameTag.hidden = true;
   }
 
-  vnDialogueText.textContent = formatText(lineObj[currentLang]);
+  vnDialogueText.innerHTML = formatDialogueHTML(lineObj[currentLang]);
 }
 
 function startChapter1VN() {
@@ -297,14 +337,12 @@ function startChapter1VN() {
 }
 
 function renderCurrentNode() {
-  // 若有選項後的短回應佇列，先播完
   if (subQueue.length > 0) {
     const nextLine = subQueue.shift();
     renderLine(nextLine);
     return;
   }
 
-  // 若剛播完多選 Q&A 的回覆，回到同一個 Q&A 選單
   if (isAwaitingQA) {
     isAwaitingQA = false;
     showChoices(storyData.nodes[nodeIndex]);
@@ -328,7 +366,6 @@ function renderCurrentNode() {
 }
 
 function advanceDialogue() {
-  // 正在顯示選項、命名、能量球或結束畫面時，不觸發點擊下一句
   if (!vnChoicesLayer.hidden || !nameModal.hidden || !sphereHotspotLayer.hidden || !chEndOverlay.hidden) {
     return;
   }
@@ -354,7 +391,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ================= 6. 選項處理（單選 / 可重複多選 / 蛋糕偏好） ================= */
+/* ================= 6. 選項處理（已修正跳句問題） ================= */
 function showChoices(node) {
   setPortrait(null);
   vnDialogueWrap.classList.add("is-hidden");
@@ -377,8 +414,8 @@ function showChoices(node) {
       vnChoicesLayer.hidden = true;
 
       if (node.type === "choice") {
+        // 播完 subQueue 後，下一次點擊才會自動 nodeIndex += 1，不會跳過媽媽介紹球
         subQueue = [...opt.reply];
-        nodeIndex += 1;
         renderCurrentNode();
       } else if (node.type === "qa_choice") {
         if (opt.isExit) {
@@ -394,7 +431,6 @@ function showChoices(node) {
         saveProgress({ cakeChoice: opt.value });
         const replyLine = opt.value === "none" ? node.replyNone : node.replyCake;
         subQueue = [replyLine];
-        nodeIndex += 1;
         renderCurrentNode();
       }
     });
@@ -441,7 +477,6 @@ function saveProgress(patch) {
     const updated = { ...prev, ...patch, updatedAt: Date.now() };
     localStorage.setItem(key, JSON.stringify(updated));
 
-    // 若 saves.js 有提供存檔方法，同步寫入目前啟用的存檔槽
     if (window.ElfinSaves && typeof window.ElfinSaves.saveCurrent === "function") {
       window.ElfinSaves.saveCurrent(updated);
     }
@@ -474,7 +509,6 @@ btnVnSkip.addEventListener("click", () => {
   subQueue = [];
   isAwaitingQA = false;
 
-  // 往後尋找最近的互動節點，同時同步沿途的背景切換
   for (let i = nodeIndex + 1; i < storyData.nodes.length; i++) {
     const n = storyData.nodes[i];
     if (n.bg) setBackground(n.bg);
