@@ -151,6 +151,29 @@ body {
   transform: translateX(0.7cqw);
 }
 
+/* 英文圖片右側的中文輔助文字（英文模式自動隱藏） */
+.menu-zh-label {
+  display: none;
+  margin-left: 1.1cqw;
+  font-size: 1.35cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+}
+
+body.lang-zh .menu-zh-label {
+  display: inline-block;
+}
+
+.menu-btn:hover .menu-zh-label,
+.menu-btn:focus-visible .menu-zh-label {
+  color: var(--ink-primary);
+  transform: translateX(0.35cqw);
+}
+
 /* ================= 5. 右下角公告與圖鑑雙圖標 ================= */
 .bottom-icons {
   position: absolute;
