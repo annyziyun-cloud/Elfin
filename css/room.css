@@ -1,0 +1,687 @@
+/* ================= 1. 基礎設定與 16:9 響應式舞台 ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink-dark: #4a3525;
+  --ink-soft: #755943;
+  --cream-bg: #f6ebd9;
+  --cream-light: #fcf6ea;
+  --panel-border: #8c6d52;
+  --btn-fill: #e3d3b8;
+  --btn-hover: #efe2ca;
+  --gold-start: #fbf3e4;
+  --gold-end: #e5c47a;
+  --shadow-warm: rgba(68, 44, 24, 0.22);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1d1713;
+  display: grid;
+  place-items: center;
+  font-family: "Quicksand", "Noto Sans TC", sans-serif;
+  color: var(--ink-dark);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.room-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #e8d9c5;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ================= 2. 背景圖與全幅對齊角色圖層 ================= */
+.room-bg-img,
+.room-chara-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.room-bg-img {
+  z-index: 1;
+}
+
+.room-chara-img {
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+
+/* ================= 3. 底圖內建框線的動態文字疊加 ================= */
+/* 左上角吊牌（對位至固定 MON 左側空白處） */
+.hud-date-slot {
+  position: absolute;
+  left: 5.4%;
+  top: 8.6%;
+  width: 5.8%;
+  height: 8.2%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hud-date-text {
+  font-family: "Cormorant Garamond", "Quicksand", serif;
+  font-size: 2.35cqw;
+  font-weight: 700;
+  color: #46311f;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* 右上角金幣膠囊框（底圖已有 $ 與圓角框） */
+.hud-gold-slot {
+  position: absolute;
+  left: 63.5%;
+  top: 2.7%;
+  width: 15.8%;
+  height: 7.2%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* 右上角體力愛心膠囊框（底圖已有愛心與圓角框） */
+.hud-stamina-slot {
+  position: absolute;
+  left: 87.3%;
+  top: 2.7%;
+  width: 9.3%;
+  height: 7.2%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hud-stat-value {
+  font-family: "Cormorant Garamond", "Quicksand", serif;
+  font-size: 1.95cqw;
+  font-weight: 700;
+  color: #4d3826;
+  letter-spacing: 0.04em;
+}
+
+/* ================= 4. 左側「靜態養成與狀態管理」可收合面板 ================= */
+.left-panel-wrap {
+  position: absolute;
+  left: 2.8%;
+  top: 25.5%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.left-panel-wrap.is-collapsed {
+  transform: translateX(calc(-100% + 2.8cqw));
+}
+
+.left-panel-card {
+  width: 22.8cqw;
+  padding: 2.2cqw 1.8cqw 1.9cqw;
+  background: linear-gradient(180deg, rgba(252, 245, 232, 0.96) 0%, rgba(243, 230, 209, 0.96) 100%);
+  border: 0.24cqw solid var(--panel-border);
+  border-radius: 2.2cqw;
+  box-shadow:
+    0 0.8cqw 2cqw var(--shadow-warm),
+    inset 0 0 0 0.32cqw rgba(255, 252, 244, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 1.45cqw;
+}
+
+.player-identity {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55cqw;
+  padding-bottom: 0.3cqw;
+  border-bottom: 0.12cqw dashed rgba(140, 109, 82, 0.4);
+}
+
+.player-name {
+  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+  font-size: 1.95cqw;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.player-age-week {
+  font-size: 1.28cqw;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.left-text-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95cqw;
+}
+
+.left-menu-btn {
+  width: 100%;
+  padding: 0.68cqw 1cqw;
+  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+  font-size: 1.55cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark);
+  background: linear-gradient(180deg, #eadbc1 0%, var(--btn-fill) 100%);
+  border: 0.18cqw solid #6e523a;
+  border-radius: 0.7cqw;
+  box-shadow: 0 0.25cqw 0 rgba(105, 76, 51, 0.35);
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.left-menu-btn:hover {
+  background: linear-gradient(180deg, #f4e8d2 0%, var(--btn-hover) 100%);
+  transform: translateY(-0.12cqw);
+  box-shadow: 0 0.36cqw 0.5cqw rgba(105, 76, 51, 0.28);
+}
+
+.left-menu-btn:active {
+  transform: translateY(0.08cqw);
+}
+
+.left-icon-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75cqw;
+  padding-top: 0.35cqw;
+}
+
+.left-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28cqw;
+  padding: 0.55cqw 0.3cqw 0.45cqw;
+  background: rgba(255, 252, 245, 0.88);
+  border: 0.15cqw solid rgba(140, 109, 82, 0.45);
+  border-radius: 0.95cqw;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.left-icon-btn img {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.left-icon-caption {
+  font-size: 0.86cqw;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.left-icon-btn:hover {
+  background: #ffffff;
+  border-color: var(--panel-border);
+  transform: translateY(-0.18cqw);
+}
+
+.left-icon-btn:active {
+  transform: scale(0.96);
+}
+
+/* 左側收合拉柄 */
+.left-collapse-handle {
+  width: 3cqw;
+  height: 5.6cqw;
+  margin-left: -0.2cqw;
+  background: linear-gradient(180deg, #b89977 0%, #9b7d5e 100%);
+  border: 0.18cqw solid #6d523a;
+  border-left: none;
+  border-radius: 0 1cqw 1cqw 0;
+  color: #fff8ee;
+  font-size: 1.2cqw;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0.35cqw 0.35cqw 0.9cqw rgba(68, 44, 24, 0.25);
+  transition: filter 0.16s ease, transform 0.16s ease;
+}
+
+.left-collapse-handle:hover {
+  filter: brightness(1.08);
+}
+
+.handle-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.left-panel-wrap.is-collapsed .handle-arrow {
+  transform: rotate(180deg);
+}
+
+/* ================= 5. 右側「動態活動與日程決策」預設收合抽屜 ================= */
+.right-drawer-nav {
+  position: absolute;
+  right: 0;
+  top: 20%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.35cqw;
+}
+
+.right-drawer-btn {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  height: 6.4cqw;
+  width: 8.8cqw; /* 預設收合：只露圖示 */
+  padding: 0 1.4cqw 0 1.5cqw;
+  background: rgba(251, 244, 232, 0.95);
+  border: 0.2cqw solid #765940;
+  border-right: none;
+  border-radius: 3.2cqw 0 0 3.2cqw;
+  box-shadow: -0.35cqw 0.45cqw 1.1cqw var(--shadow-warm);
+  color: var(--ink-dark);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    transform 0.16s ease;
+}
+
+.right-drawer-btn:hover {
+  background: #fff9ef;
+}
+
+.right-drawer-btn.is-expanded {
+  width: 21.5cqw; /* 展開後拉出完整標題 */
+  background: linear-gradient(90deg, var(--gold-start) 0%, var(--gold-end) 100%);
+  box-shadow: -0.5cqw 0.6cqw 1.5cqw rgba(68, 44, 24, 0.3);
+}
+
+.right-icon-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  display: grid;
+  place-items: center;
+}
+
+.right-icon-wrap img {
+  width: 4.3cqw;
+  height: 4.3cqw;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.right-drawer-label {
+  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+  font-size: 1.85cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(0.8cqw);
+  transition: opacity 0.22s ease 0.08s, transform 0.24s ease 0.06s;
+}
+
+.right-drawer-btn.is-expanded .right-drawer-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 信封未讀小紅點 */
+.mail-unread-dot {
+  position: absolute;
+  top: 0.15cqw;
+  right: 0.1cqw;
+  width: 1.05cqw;
+  height: 1.05cqw;
+  border-radius: 50%;
+  background: #e24646;
+  border: 0.18cqw solid #fff9f0;
+  box-shadow: 0 0 0.55cqw rgba(226, 70, 70, 0.75);
+  animation: dotPulse 1.8s ease-in-out infinite;
+}
+
+.mail-unread-dot[hidden] {
+  display: none;
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* ================= 6. 右下角純代碼生成系統按鈕（Settings / Saves） ================= */
+.bottom-system-bar {
+  position: absolute;
+  right: 2.4%;
+  bottom: 3.4%;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+
+/* 齒輪按鈕 */
+.sys-gear-btn {
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s ease;
+}
+
+.sys-gear-svg {
+  width: 100%;
+  height: 100%;
+  fill: #7f94a6;
+  stroke: #3f3026;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0.25cqw 0.45cqw rgba(45, 30, 18, 0.28));
+}
+
+.sys-gear-svg .gear-hole {
+  fill: #e8ded1;
+}
+
+.sys-gear-btn:hover {
+  transform: rotate(35deg) scale(1.06);
+}
+
+.sys-gear-btn:active {
+  transform: rotate(35deg) scale(0.95);
+}
+
+/* 雲朵 Saves 按鈕 */
+.sys-saves-btn {
+  position: relative;
+  width: 11.2cqw;
+  height: 5.5cqw;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease;
+}
+
+.sys-cloud-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #fff9f0;
+  stroke: #463222;
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0.3cqw 0.55cqw rgba(58, 38, 22, 0.26));
+}
+
+.sys-saves-label {
+  position: relative;
+  z-index: 1;
+  padding-top: 0.7cqw;
+  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+  font-size: 1.65cqw;
+  font-weight: 700;
+  color: var(--ink-dark);
+  letter-spacing: 0.05em;
+}
+
+.sys-saves-btn:hover {
+  transform: translateY(-0.2cqw) scale(1.03);
+}
+
+.sys-saves-btn:active {
+  transform: scale(0.96);
+}
+
+/* ================= 7. 提示 Toast ================= */
+.room-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 0.75cqw 2cqw;
+  border-radius: 999px;
+  background: rgba(58, 42, 30, 0.9);
+  color: #fdf6ea;
+  font-size: 1.35cqw;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0.5cqw 1.4cqw rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.room-toast[hidden] {
+  display: none;
+}
+
+/* ================= 8. Saves 存檔／滿格覆蓋彈窗 ================= */
+.room-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(28, 20, 14, 0.52);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 4cqw;
+}
+
+.room-modal-backdrop[hidden] {
+  display: none;
+}
+
+.room-modal-card {
+  width: min(44cqw, 90%);
+  padding: 2.6cqw 2.8cqw;
+  background: linear-gradient(180deg, #fcf6eb 0%, #f3e5cf 100%);
+  border: 0.24cqw solid var(--panel-border);
+  border-radius: 1.8cqw;
+  box-shadow: 0 1.4cqw 3.2cqw rgba(24, 15, 8, 0.42);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3cqw;
+}
+
+.room-modal-title {
+  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+  font-size: 2.05cqw;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.4;
+}
+
+.room-modal-desc {
+  font-size: 1.25cqw;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.room-modal-desc:empty {
+  display: none;
+}
+
+.overwrite-slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  margin-top: 0.2cqw;
+}
+
+.overwrite-slots-list[hidden] {
+  display: none;
+}
+
+.overwrite-slot-btn {
+  width: 100%;
+  padding: 0.9cqw 1.3cqw;
+  border-radius: 0.95cqw;
+  border: 0.16cqw solid rgba(140, 109, 82, 0.55);
+  background: rgba(255, 252, 245, 0.9);
+  color: var(--ink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  font-family: inherit;
+  font-size: 1.22cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.overwrite-slot-btn:hover {
+  background: #fff4df;
+  border-color: #9e6c3b;
+  transform: translateX(0.25cqw);
+}
+
+.overwrite-slot-meta {
+  font-size: 1.05cqw;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.room-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.2cqw;
+  margin-top: 0.4cqw;
+}
+
+.modal-btn {
+  min-width: 10.5cqw;
+  padding: 0.72cqw 1.6cqw;
+  border-radius: 0.9cqw;
+  font-family: inherit;
+  font-size: 1.32cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.modal-btn.is-primary {
+  background: linear-gradient(180deg, #b88c5c 0%, #9b7042 100%);
+  border: 0.16cqw solid #6d4b29;
+  color: #fffaf2;
+}
+
+.modal-btn.is-secondary {
+  background: #eee3d1;
+  border: 0.16cqw solid #9b8168;
+  color: var(--ink-dark);
+}
+
+.modal-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-0.1cqw);
+}
+
+/* ================= 9. 純代碼文字 Loading 過場 ================= */
+.room-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: linear-gradient(160deg, #f8efe0 0%, #eadac2 100%);
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.room-loading-overlay.is-fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.room-loading-overlay[hidden] {
+  display: none;
+}
+
+.loading-box {
+  width: 34cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9cqw;
+  text-align: center;
+}
+
+.loading-title {
+  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+  font-size: 2.8cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-dark);
+}
+
+.loading-sub {
+  font-size: 1.22cqw;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 0.85cqw;
+  margin-top: 0.5cqw;
+  border-radius: 999px;
+  background: rgba(140, 109, 82, 0.22);
+  border: 0.12cqw solid rgba(140, 109, 82, 0.45);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d7b177 0%, #a97b49 100%);
+  transition: width 0.14s linear;
+}
+
+.loading-percent {
+  font-size: 1.15cqw;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
