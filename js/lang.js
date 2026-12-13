@@ -27,7 +27,11 @@ const ELFIN_DICT = {
     savesYes: "Yes",
     savesCancel: "Cancel",
     savesAgePrefix: "Age ",
-    savesAgeSuffix: ""
+    savesAgeSuffix: "",
+
+    // Prologue頁面：
+    btnSkip: "Skip",
+    tapToPlayVideo: "Click anywhere to start the prologue"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -57,6 +61,10 @@ const ELFIN_DICT = {
     savesCancel: "取消",
     savesAgePrefix: "",
     savesAgeSuffix: "歲",
+
+    // Prologue頁面：
+    btnSkip: "略過劇情",
+    tapToPlayVideo: "點擊畫面開始播放序章"
   }
 };
 
