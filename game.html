@@ -51,6 +51,13 @@
       </button>
     </section>
 
+    <!-- ================= 層級 1.5：黑屏打字機過場 ================= -->
+    <section class="interlude-layer" id="interludeLayer" hidden aria-label="Chapter Interlude">
+      <p class="interlude-text">
+        <span id="interludeTyped"></span><span class="typewriter-cursor" id="interludeCursor">|</span>
+      </p>
+    </section>
+
     <!-- ================= 層級 2：第一章開場影片（靜音，搭配 ch1-bgm） ================= -->
     <section class="video-layer" id="ch1VideoLayer" hidden aria-label="Chapter 1 Intro Video">
       <video
@@ -71,7 +78,7 @@
     <!-- ================= 層級 3：第一章視覺小說主畫面 ================= -->
     <section class="vn-layer" id="vnLayer" hidden aria-label="Chapter 1 Story">
 
-      <!-- 雙層背景：用來做無縫淡入淡出，有立繪時加上 .is-dimmed -->
+      <!-- 雙層背景：無縫淡入淡出，有立繪時加上 .is-dimmed -->
       <div class="vn-bg-wrap" id="vnBgWrap">
         <div class="vn-bg is-active" id="vnBgA"></div>
         <div class="vn-bg" id="vnBgB"></div>
@@ -82,13 +89,11 @@
         <img id="vnPortrait" class="vn-portrait" src="" alt="">
       </div>
 
-      <!-- 能量球互動發光圓圈（僅在觸碰能量球節點顯示） -->
+      <!-- 能量球光點蒐集互動層 -->
       <div class="sphere-hotspot-layer" id="sphereHotspotLayer" hidden>
-        <button type="button" class="sphere-glow-btn" id="sphereGlowBtn" aria-label="Touch the orb">
-          <span class="sphere-ring"></span>
-          <span class="sphere-core"></span>
-        </button>
-        <div class="sphere-hint-pill" id="sphereHintText">Click the glowing circle to touch the orb</div>
+        <div class="sphere-center-glow" id="sphereCenterGlow"></div>
+        <div class="sphere-motes-stage" id="sphereMotesStage"></div>
+        <div class="sphere-hint-pill" id="sphereHintText">Click the glowing motes to gather your magic</div>
       </div>
 
       <!-- 選項遮罩層 -->
