@@ -55,7 +55,7 @@ window.STORY_CH1 = {
       type: "line",
       speaker: "vael",
       portrait: "assets/images/ch1/Vael.png",
-      en: "All children and parents here for the aptitude test, please gather this way.",
+      en: "All students here for the aptitude test, please gather this way.",
       zh: "要參加測驗的學童與家長，請往這邊集合準備。"
     },
     {
@@ -83,7 +83,7 @@ window.STORY_CH1 = {
       type: "line",
       speaker: "mom",
       portrait: "assets/images/ch1/mom-smile.png",
-      en: "(Bending down to straighten your crooked collar) Slow down, sweetie! Your sleeves are practically dragging on the floor.",
+      en: "(Bending down to straighten your crooked collar) Slow down, sweetie! Your sleeves are dragging on the floor.",
       zh: "（低頭幫你拉好歪掉的衣領）慢點走喔！袖子都快拖到地上了。"
     },
     {
@@ -130,7 +130,7 @@ window.STORY_CH1 = {
             {
               speaker: "dad",
               portrait: "assets/images/ch1/dad-smile.png",
-              en: "Heh, it'll be your turn to go up and try it in just a minute!",
+              en: "Heh, it'll be your turn to go up and try it soon!",
               zh: "嘿嘿，等一下就輪到你上去試試看囉！"
             }
           ]
@@ -148,8 +148,8 @@ window.STORY_CH1 = {
             {
               speaker: "mom",
               portrait: "assets/images/ch1/mom-smile.png",
-              en: "(Gently squeezes your little hand) Don't be afraid. Mom and Dad will be right here watching over you, okay?",
-              zh: "（輕輕握住你的小手）別怕，爸爸跟媽媽都會在這邊看著你喔！"
+              en: "(Gently squeezes your little hand) Don't be afraid. Mom and Dad will be right here watching over you, okay?\n(Her gentle voice puts you right at ease.)",
+              zh: "（輕輕握住你的小手）別怕，爸爸跟媽媽都會在這邊看著你喔！\n(媽媽溫柔的語氣讓你安心了不少。)"
             }
           ]
         }
@@ -161,8 +161,8 @@ window.STORY_CH1 = {
       type: "line",
       speaker: "mom",
       portrait: "assets/images/ch1/mom-talk.png",
-      en: "(Following your gaze toward the center of the hall, speaking softly) See that? If the orb glows a warm color, it means Element magic; a cool color means Barrier magic. That's how Mom and Dad found out our powers, too. If anything confuses you, just ask Mom, sweetheart.\n(Her gentle voice puts you right at ease.)",
-      zh: "（順著你的視線望向大廳中央，語氣輕柔）看見了嗎？球球如果亮起暖暖的顏色，代表是元素力量；冷冷的顏色，就是結界力量。爸爸媽媽以前也都是用這個測出自己能力的喔。所以要是有哪裡搞不懂，儘管問媽媽吧，我的寶貝。\n（媽媽溫柔的語氣讓你安心了不少。）"
+      en: "(Following your gaze toward the center of the hall, speaking softly) See that? If the orb glows a warm color, it means Element magic; a cool color means Barrier magic. That's how Mom and Dad found out our powers, too. If anything confuses you, just ask Mom, sweetheart.",
+      zh: "（順著你的視線望向大廳中央，語氣輕柔）看見了嗎？球球如果亮起暖暖的顏色，代表是元素力量；冷冷的顏色，就是結界力量。爸爸媽媽以前也都是用這個測出自己能力的喔。所以要是有哪裡搞不懂，儘管問媽媽吧，我的寶貝。"
     },
 
     // --- 互動節點 2：可重複詢問多選（A~D 變淡，選 E 結束） ---
@@ -236,7 +236,7 @@ window.STORY_CH1 = {
       type: "line",
       speaker: null,
       portrait: null,
-      en: "Before long, it's your turn. Taking a deep breath, you let go of Mom and Dad's hands and shuffle up to the front in your oversized robe.",
+      en: "Soon after, it's your turn. Taking a deep breath, you let go of Mom and Dad's hands and shuffle up to the front in your oversized robe.",
       zh: "很快地，輪到你測試了。你深吸了一口氣，鬆開爸爸媽媽的手，拖著略大的袍子走向台前。"
     },
     {
