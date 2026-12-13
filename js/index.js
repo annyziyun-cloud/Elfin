@@ -164,10 +164,17 @@ if (btnConfirmStart) {
       return;
     }
 
-    // 下一步：建立新存檔並跳轉至序章頁面（例如 prologue.html）
-    // const emptyIndex = window.ElfinSaves.getFirstEmpty();
-    // window.ElfinSaves.setActiveSlot(emptyIndex);
-    // goToPage("prologue.html");
+    if (window.ElfinSaves) {
+      const emptyIndex = window.ElfinSaves.getFirstEmpty();
+      window.ElfinSaves.setActiveSlot(emptyIndex);
+    }
+
+    // 標記為新遊戲，進入 game.html 時自動播放序章影片
+    try {
+      sessionStorage.setItem("elfin_play_prologue", "true");
+    } catch (err) {}
+
+    goToPage("game.html");
   });
 }
 
