@@ -41,7 +41,6 @@ function getSaveSlots() {
     console.warn("讀取存檔失敗，重置為空槽");
   }
 
-  // 若尚未有任何存檔紀錄，且開啟測試模式，則寫入 2 筆假資料
   if (ENABLE_MOCK_SAVES) {
     saveAllSlots(MOCK_SAVE_DATA);
     return [...MOCK_SAVE_DATA];
@@ -62,7 +61,7 @@ function writeSaveSlot(index, data) {
   const slots = getSaveSlots();
   slots[index] = {
     ...data,
-    savedAt: data.savedAt || formatNowTimestamp()
+    savedAt: formatNowTimestamp()
   };
   saveAllSlots(slots);
   return true;
@@ -92,13 +91,46 @@ function setActiveSlot(index) {
   } catch (err) {}
 }
 
+function getActiveSlot() {
+  try {
+    const raw = sessionStorage.getItem(ACTIVE_SLOT_KEY);
+    if (raw !== null) {
+      const idx = Number(raw);
+      if (Number.isInteger(idx) && idx >= 0 && idx < MAX_SAVE_SLOTS) {
+        return idx;
+      }
+    }
+  } catch (err) {}
+  return -1;
+}
+
+// 寫入目前啟用的存檔槽（若直接開 game.html 測試，會自動找第一個空槽）
+function saveCurrentSlot(data) {
+  let index = getActiveSlot();
+  if (index === -1) {
+    index = getFirstEmptySlotIndex();
+  }
+  if (index === -1) return false;
+
+  const slots = getSaveSlots();
+  const prev = slots[index] || {};
+  const merged = {
+    targetPage: "game.html",
+    ...prev,
+    ...data
+  };
+
+  setActiveSlot(index);
+  return writeSaveSlot(index, merged);
+}
+
 function formatNowTimestamp() {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   return `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 
-/* ================= 3. 掛載到全域供 index.js 與未來 game.js 共用 ================= */
+/* ================= 3. 掛載到全域供 index.js 與 game.js 共用 ================= */
 window.ElfinSaves = {
   MAX_SLOTS: MAX_SAVE_SLOTS,
   getAll: getSaveSlots,
@@ -106,5 +138,7 @@ window.ElfinSaves = {
   remove: deleteSaveSlot,
   isFull: isSavesFull,
   getFirstEmpty: getFirstEmptySlotIndex,
-  setActiveSlot
+  setActiveSlot,
+  getActiveSlot,
+  saveCurrent: saveCurrentSlot
 };
