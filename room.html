@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin — Room</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/room.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/saves.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <script src="js/room-ui.js" defer></script>
+</head>
+<body>
+  <main class="room-stage" id="roomStage" aria-label="My Elfin Room">
+
+    <!-- ================= 層級 1：背景底圖與全幅對齊角色 ================= -->
+    <img
+      src="assets/images/room/bg-room-day.jpg"
+      alt=""
+      class="room-bg-img"
+      draggable="false"
+    >
+    <img
+      id="roomCharaImg"
+      src="assets/images/room/5y/outfit1.png"
+      alt="Character"
+      class="room-chara-img"
+      draggable="false"
+    >
+
+    <!-- ================= 層級 2：底圖內建框線的動態數值疊加 ================= -->
+    <!-- 左上角吊牌：對位至既有 MON 字樣左側 -->
+    <div class="hud-date-slot" aria-label="Date">
+      <span id="roomDateText" class="hud-date-text">1/4</span>
+    </div>
+
+    <!-- 右上角金幣框（底圖已有 $ 與圓角框，預設顯示 0） -->
+    <div class="hud-gold-slot" aria-label="Gold">
+      <span id="roomGoldText" class="hud-stat-value">0</span>
+    </div>
+
+    <!-- 右上角體力愛心框（底圖已有愛心與圓角框，預設顯示 0） -->
+    <div class="hud-stamina-slot" aria-label="Stamina">
+      <span id="roomStaminaText" class="hud-stat-value">0</span>
+    </div>
+
+    <!-- ================= 層級 3：左側「靜態養成與狀態管理」可收合面板 ================= -->
+    <aside class="left-panel-wrap" id="leftPanelWrap" aria-label="Status Panel">
+      <div class="left-panel-card">
+        <header class="player-identity">
+          <span id="roomPlayerName" class="player-name">Anny</span>
+          <span id="roomPlayerAgeWeek" class="player-age-week">(5y-W1)</span>
+        </header>
+
+        <nav class="left-text-menu" aria-label="Character Info">
+          <button type="button" class="left-menu-btn" data-action="status" data-i18n="roomBtnStatus">
+            Status
+          </button>
+          <button type="button" class="left-menu-btn" data-action="talents" data-i18n="roomBtnTalents">
+            Talents
+          </button>
+          <button type="button" class="left-menu-btn" data-action="friends" data-i18n="roomBtnFriends">
+            Friends
+          </button>
+        </nav>
+
+        <div class="left-icon-row" aria-label="Quick Tools">
+          <button
+            type="button"
+            class="left-icon-btn"
+            data-action="bag"
+            data-i18n-title="roomIconBag"
+          >
+            <img src="assets/images/room/icon-bag.png" alt="" draggable="false">
+            <span class="left-icon-caption" data-i18n="roomIconBag">Backpack</span>
+          </button>
+
+          <button
+            type="button"
+            class="left-icon-btn"
+            data-action="allowance"
+            data-i18n-title="roomIconPiggy"
+          >
+            <img src="assets/images/room/icon-piggy.png" alt="" draggable="false">
+            <span class="left-icon-caption" data-i18n="roomIconPiggy">Allowance</span>
+          </button>
+
+          <button
+            type="button"
+            class="left-icon-btn"
+            data-action="wardrobe"
+            data-i18n-title="roomIconWardrobe"
+          >
+            <img src="assets/images/room/icon-wardrobe.png" alt="" draggable="false">
+            <span class="left-icon-caption" data-i18n="roomIconWardrobe">Wardrobe</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 左側收合／展開拉柄 -->
+      <button
+        type="button"
+        id="btnToggleLeftPanel"
+        class="left-collapse-handle"
+        aria-expanded="true"
+        data-i18n-title="roomToggleLeftCollapse"
+      >
+        <span class="handle-arrow" aria-hidden="true">◀</span>
+      </button>
+    </aside>
+
+    <!-- ================= 層級 4：右側「動態活動與日程決策」預設收合抽屜 ================= -->
+    <nav class="right-drawer-nav" id="rightDrawerNav" aria-label="Activities">
+      <button type="button" class="right-drawer-btn" data-action="schedule" aria-expanded="false">
+        <span class="right-icon-wrap">
+          <img src="assets/images/room/icon-schedule.png" alt="" draggable="false">
+        </span>
+        <span class="right-drawer-label" data-i18n="roomBtnSchedule">Schedule</span>
+      </button>
+
+      <button type="button" class="right-drawer-btn" data-action="diary" aria-expanded="false">
+        <span class="right-icon-wrap">
+          <img src="assets/images/room/icon-diary.png" alt="" draggable="false">
+        </span>
+        <span class="right-drawer-label" data-i18n="roomBtnDiary">Diary</span>
+      </button>
+
+      <button type="button" class="right-drawer-btn" data-action="mailbox" aria-expanded="false">
+        <span class="right-icon-wrap">
+          <img src="assets/images/room/icon-mailbox.png" alt="" draggable="false">
+          <span id="mailUnreadDot" class="mail-unread-dot" aria-hidden="true"></span>
+        </span>
+        <span class="right-drawer-label" data-i18n="roomBtnMailbox">Mailbox</span>
+      </button>
+
+      <button type="button" class="right-drawer-btn" data-action="outing" aria-expanded="false">
+        <span class="right-icon-wrap">
+          <img src="assets/images/room/icon-outing.png" alt="" draggable="false">
+        </span>
+        <span class="right-drawer-label" data-i18n="roomBtnOuting">Outing</span>
+      </button>
+    </nav>
+
+    <!-- ================= 層級 5：右下角純代碼生成系統按鈕（Settings / Saves） ================= -->
+    <div class="bottom-system-bar">
+      <!-- 設定齒輪 -->
+      <button
+        type="button"
+        id="btnRoomSettings"
+        class="sys-gear-btn"
+        data-i18n-title="roomBtnSettings"
+      >
+        <svg class="sys-gear-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M27.4 6h9.2l1.6 7.1a20.8 20.8 0 0 1 5.4 2.2l6.2-3.9 6.5 6.5-3.9 6.2a20.8 20.8 0 0 1 2.2 5.4l7.1 1.6v9.2l-7.1 1.6a20.8 20.8 0 0 1-2.2 5.4l3.9 6.2-6.5 6.5-6.2-3.9a20.8 20.8 0 0 1-5.4 2.2L36.6 58h-9.2l-1.6-7.1a20.8 20.8 0 0 1-5.4-2.2l-6.2 3.9-6.5-6.5 3.9-6.2a20.8 20.8 0 0 1-2.2-5.4L2.3 36.6v-9.2l7.1-1.6a20.8 20.8 0 0 1 2.2-5.4l-3.9-6.2 6.5-6.5 6.2 3.9a20.8 20.8 0 0 1 5.4-2.2L27.4 6z"/>
+          <circle cx="32" cy="32" r="10.5" class="gear-hole"/>
+        </svg>
+      </button>
+
+      <!-- 存檔雲朵 -->
+      <button type="button" id="btnRoomSaves" class="sys-saves-btn">
+        <svg class="sys-cloud-svg" viewBox="0 0 160 88" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M36 78 C16 78, 8 65, 11 52 C14 40, 25 36, 35 37 C40 20, 56 10, 75 11 C91 12, 102 21, 107 32 C113 28, 124 27, 132 33 C140 39, 141 47, 140 50 C149 53, 154 62, 150 70 C146 77, 137 78, 126 78 Z"/>
+        </svg>
+        <span class="sys-saves-label" data-i18n="roomBtnSaves">Saves</span>
+      </button>
+    </div>
+
+    <!-- ================= 層級 6：提示 Toast ================= -->
+    <div id="roomToast" class="room-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- ================= 層級 7：Saves 存檔／滿格覆蓋彈窗 ================= -->
+    <div class="room-modal-backdrop" id="roomSaveModal" hidden>
+      <div class="room-modal-card" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+        <h2 class="room-modal-title" id="saveModalTitle">Confirm save?</h2>
+        <p class="room-modal-desc" id="saveModalDesc"></p>
+
+        <!-- 選擇覆蓋存檔槽清單（滿格確認後才顯示） -->
+        <div class="overwrite-slots-list" id="overwriteSlotsList" hidden></div>
+
+        <div class="room-modal-actions" id="saveModalActions">
+          <button type="button" id="btnSaveModalBack" class="modal-btn is-secondary" data-i18n="roomSaveBtnBack">
+            Back
+          </button>
+          <button type="button" id="btnSaveModalConfirm" class="modal-btn is-primary" data-i18n="roomSaveBtnConfirm">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 層級 8：純代碼文字 Loading 過場 ================= -->
+    <section class="room-loading-overlay" id="roomLoadingOverlay" aria-label="Loading">
+      <div class="loading-box">
+        <p class="loading-title" data-i18n="roomLoadingTitle">Loading...</p>
+        <p class="loading-sub" data-i18n="roomLoadingSub">Preparing your room</p>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loadingBarFill"></div>
+        </div>
+        <span class="loading-percent" id="loadingPercent">0%</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 音訊資源：直接沿用 title-bgm.mp3 與共用按鈕音效 -->
+  <audio id="roomBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
