@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,68 +13,136 @@
   <script src="js/lang.js" defer></script>
   <script src="js/saves.js" defer></script>
   <script src="js/transition.js" defer></script>
+  <script src="js/story-ch1.js" defer></script>
   <script src="js/game.js" defer></script>
 </head>
 <body>
-  <main class="game-stage" aria-label="My Elfin 遊戲畫面">
+  <main class="game-stage" aria-label="My Elfin">
 
-    <!-- ================= 序章全屏影片層（Prologue） ================= -->
-    <section class="prologue-layer" id="prologueLayer" aria-label="序章劇情影片">
+    <!-- ================= 右上角共用：BGM 開關 ================= -->
+    <button
+      type="button"
+      id="bgmToggleBtn"
+      class="hud-pill bgm-toggle-btn"
+      aria-label="Toggle BGM"
+      aria-pressed="true"
+    >
+      <span class="bgm-icon" id="bgmIcon">♪</span>
+      <span class="bgm-label" id="bgmLabel">BGM: ON</span>
+    </button>
+
+    <!-- ================= 層級 1：序章全屏影片（Prologue） ================= -->
+    <section class="video-layer" id="prologueLayer" aria-label="Prologue Video">
       <video
         id="prologueVideo"
-        class="prologue-video"
+        class="fullscreen-video"
         src="assets/video/prologue.mp4"
         playsinline
         preload="auto"
       ></video>
 
-      <!-- 左上角：Skip 略過劇情 -->
-      <button
-        type="button"
-        id="btnSkipPrologue"
-        class="hud-pill skip-btn"
-        aria-label="略過劇情"
-      >
-        <span data-i18n="btnSkip">Skip</span>
+      <button type="button" id="btnSkipPrologue" class="hud-pill skip-top-btn">
+        <span id="skipPrologueText">Skip</span>
         <span class="skip-arrow" aria-hidden="true">»</span>
       </button>
 
-      <!-- 右上角：BGM 開關按鈕（沿用大廳風格） -->
-      <button
-        type="button"
-        id="bgmToggleBtn"
-        class="hud-pill bgm-toggle-btn"
-        aria-label="切換背景音樂"
-        aria-pressed="true"
-      >
-        <span class="bgm-icon" id="bgmIcon">♪</span>
-        <span class="bgm-label" id="bgmLabel">BGM: ON</span>
-      </button>
-
-      <!-- 若瀏覽器擋住有聲自動播放時的柔和點擊遮罩 -->
-      <button
-        type="button"
-        id="videoPlayOverlay"
-        class="video-play-overlay"
-        hidden
-      >
-        <span class="play-overlay-pill" data-i18n="tapToPlayVideo">Click anywhere to start the prologue</span>
+      <button type="button" id="videoPlayOverlay" class="video-play-overlay" hidden>
+        <span class="play-overlay-pill" id="tapToPlayText">Click anywhere to start</span>
       </button>
     </section>
 
-    <!-- ================= 遊戲主畫面層（影片結束或略過後顯示） ================= -->
-    <section class="main-game-layer" id="mainGameLayer" hidden>
-      <!-- 下一步：這裡會放第一章對話／養成介面 -->
-      <div class="placeholder-stage">
-        <p>Chapter 1 準備中...</p>
+    <!-- ================= 層級 2：第一章開場影片（靜音，搭配 ch1-bgm） ================= -->
+    <section class="video-layer" id="ch1VideoLayer" hidden aria-label="Chapter 1 Intro Video">
+      <video
+        id="ch1Video"
+        class="fullscreen-video"
+        src="assets/video/ch1.mp4"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+
+      <button type="button" id="btnSkipCh1Video" class="hud-pill skip-top-btn">
+        <span id="skipCh1VideoText">Skip</span>
+        <span class="skip-arrow" aria-hidden="true">»</span>
+      </button>
+    </section>
+
+    <!-- ================= 層級 3：第一章視覺小說主畫面 ================= -->
+    <section class="vn-layer" id="vnLayer" hidden aria-label="Chapter 1 Story">
+
+      <!-- 雙層背景：用來做無縫淡入淡出，有立繪時加上 .is-dimmed -->
+      <div class="vn-bg-wrap" id="vnBgWrap">
+        <div class="vn-bg is-active" id="vnBgA"></div>
+        <div class="vn-bg" id="vnBgB"></div>
       </div>
-    </section>
 
+      <!-- 左側角色立繪 -->
+      <div class="vn-portrait-wrap" id="vnPortraitWrap" aria-hidden="true">
+        <img id="vnPortrait" class="vn-portrait" src="" alt="">
+      </div>
+
+      <!-- 能量球互動發光圓圈（僅在觸碰能量球節點顯示） -->
+      <div class="sphere-hotspot-layer" id="sphereHotspotLayer" hidden>
+        <button type="button" class="sphere-glow-btn" id="sphereGlowBtn" aria-label="Touch the orb">
+          <span class="sphere-ring"></span>
+          <span class="sphere-core"></span>
+        </button>
+        <div class="sphere-hint-pill" id="sphereHintText">Click the glowing circle to touch the orb</div>
+      </div>
+
+      <!-- 選項遮罩層 -->
+      <div class="vn-choices-layer" id="vnChoicesLayer" hidden>
+        <div class="vn-choices-list" id="vnChoicesList"></div>
+      </div>
+
+      <!-- 下方規則方框對話框 -->
+      <div class="vn-dialogue-wrap" id="vnDialogueWrap">
+        <div class="vn-name-tag" id="vnNameTag" hidden></div>
+        <div class="vn-dialogue-box" id="vnDialogueBox" role="button" tabindex="0">
+          <p class="vn-dialogue-text" id="vnDialogueText"></p>
+          <span class="vn-next-indicator" id="vnNextIndicator" aria-hidden="true">▾</span>
+        </div>
+      </div>
+
+      <!-- 右下角：跳到下一個互動節點 -->
+      <button type="button" id="btnVnSkip" class="vn-skip-btn" aria-label="Skip to next choice">
+        <span id="vnSkipText">Skip</span>
+        <span aria-hidden="true">▷▷</span>
+      </button>
+
+      <!-- 玩家命名彈窗 -->
+      <div class="modal-backdrop" id="nameModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+          <h2 class="modal-title" id="nameModalTitle">What is your name?</h2>
+          <p class="modal-subtitle" id="nameModalSubtitle">Enter your name to begin your journey.</p>
+          <input
+            type="text"
+            id="playerNameInput"
+            class="name-input"
+            maxlength="16"
+            autocomplete="off"
+            placeholder="Your name..."
+          >
+          <p class="name-error" id="nameError" hidden></p>
+          <button type="button" id="btnConfirmName" class="modal-confirm-btn">Confirm</button>
+        </div>
+      </div>
+
+      <!-- 第一章結束畫面 -->
+      <div class="ch-end-overlay" id="chEndOverlay" hidden>
+        <div class="ch-end-card">
+          <p class="ch-end-label" id="chEndTitle">Chapter 1 Complete</p>
+          <p class="ch-end-sub" id="chEndSub">Progress has been saved.</p>
+          <button type="button" id="btnBackToTitle" class="modal-confirm-btn">Return to Title</button>
+        </div>
+      </div>
+
+    </section>
   </main>
 
-  <!-- 若序章音樂是另外獨立的音檔，可啟用下方 audio（預設控制影片原音） -->
-  <!-- <audio id="prologueBgm" src="assets/audio/prologue-bgm.mp3" loop preload="auto"></audio> -->
-
+  <!-- 音訊資源 -->
+  <audio id="ch1Bgm" src="assets/audio/ch1-bgm.mp3" loop preload="auto"></audio>
   <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
   <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
 </body>
