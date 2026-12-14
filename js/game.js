@@ -635,33 +635,42 @@ btnVnSkip.addEventListener("click", () => {
   }
 });
 
-/* ================= 10. 第一章結束：正式寫入 Saves ================= */
+/* ================= 10. 第一章結束：存檔並無縫跳轉至房間大廳 ================= */
 function showChapterEnd() {
   setPortrait(null);
   vnDialogueWrap.classList.add("is-hidden");
 
-  saveProgress({
-    name: playerName || uiText.me,
+  const finalName = (playerName && playerName.trim()) ? playerName.trim() : uiText.me;
+  const finalPayload = {
+    name: finalName,
     age: 5,
-    chapter: 1,
-    ch1Completed: true
-  });
+    week: 1,
+    dateText: "1/4",
+    gold: 0,
+    stamina: 0,
+    chapter: 2,
+    ch1Completed: true,
+    cakeChoice: ch1SessionData.cakeChoice,
+    targetPage: "room.html",
+    updatedAt: Date.now()
+  };
+
+  saveProgress(finalPayload);
+
+  try {
+    localStorage.setItem("elfin_current_save_data", JSON.stringify(finalPayload));
+  } catch (err) {}
 
   if (window.ElfinSaves && typeof window.ElfinSaves.saveCurrent === "function") {
-    window.ElfinSaves.saveCurrent(ch1SessionData);
+    window.ElfinSaves.saveCurrent(finalPayload);
   }
 
-  chEndOverlay.hidden = false;
-}
-
-btnBackToTitle.addEventListener("click", () => {
-  playClickSound();
   if (typeof goToPage === "function") {
-    goToPage("index.html");
+    goToPage("room.html");
   } else {
-    window.location.href = "index.html";
+    window.location.href = "room.html";
   }
-});
+}
 
 /* ================= 11. 啟動初始化 ================= */
 syncBgmState();
