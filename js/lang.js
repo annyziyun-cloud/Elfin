@@ -63,7 +63,13 @@ const ELFIN_DICT = {
     roomSaveBtnBack: "Back",
     roomSaveSuccess: "Saved successfully!",
     roomSaveSlotPrefix: "Slot ",
-    roomPlaceholderHint: "{name} (Coming soon)"
+    roomPlaceholderHint: "{name} (Coming soon)",
+    roomSettingsTitle: "Settings",
+    roomSettingsBgm: "BGM",
+    roomSettingsLang: "Language",
+    roomBgmOn: "ON",
+    roomBgmOff: "OFF",
+    roomModalClose: "Close"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -128,7 +134,13 @@ const ELFIN_DICT = {
     roomSaveBtnBack: "返回",
     roomSaveSuccess: "已成功存檔！",
     roomSaveSlotPrefix: "存檔 ",
-    roomPlaceholderHint: "「{name}」功能預留中"
+    roomPlaceholderHint: "「{name}」功能預留中",
+    roomSettingsTitle: "設定",
+    roomSettingsBgm: "背景音樂",
+    roomSettingsLang: "文字語言",
+    roomBgmOn: "開",
+    roomBgmOff: "關",
+    roomModalClose: "關閉"
   }
 };
 
