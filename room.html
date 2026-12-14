@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=LXGW+WenKai+TC:wght@500;700&family=Noto+Sans+TC:wght@500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/room.css">
 
   <script src="js/lang.js" defer></script>
@@ -223,16 +223,17 @@
       </div>
     </div>
 
-    <!-- ================= 層級 8：純代碼文字 Loading 過場 ================= -->
+    <!-- ================= 層級 8：手寫跳動字體 ＋ 隨機提示 Loading 過場 ================= -->
     <section class="room-loading-overlay" id="roomLoadingOverlay" aria-label="Loading">
-      <div class="loading-box">
-        <p class="loading-title" data-i18n="roomLoadingTitle">Loading...</p>
-        <p class="loading-sub" data-i18n="roomLoadingSub">Preparing your room</p>
+      <div class="loading-center-group">
+        <div class="loading-bounce-word" id="loadingBounceWord" aria-label="Loading"></div>
         <div class="loading-bar-track">
           <div class="loading-bar-fill" id="loadingBarFill"></div>
         </div>
         <span class="loading-percent" id="loadingPercent">0%</span>
       </div>
+
+      <p class="loading-bottom-tip" id="loadingBottomTip"></p>
     </section>
 
   </main>
