@@ -115,7 +115,7 @@ body.is-standalone {
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: repeat(3, 1fr);
   column-gap: 2.4cqw;
-  row-gap: 1.2cqw;
+  row-gap: 0.8cqw; /* 原本 1.2cqw，稍微縮小讓字往下移後不會太擠 */
   align-items: center;
   justify-items: center;
 }
@@ -125,7 +125,7 @@ body.is-standalone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45cqw;
+  gap: 0.9cqw; /* 原本 0.45cqw，調大即可讓物品名稱往下移動 */
 }
 
 .bag-slot-btn {
