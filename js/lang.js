@@ -88,7 +88,15 @@ const ELFIN_DICT = {
     wardrobeBtnChange: "Change Outfit",
     wardrobeLockedHint: "This outfit is not unlocked yet.",
     wardrobeChangedHint: "Outfit changed!",
-    wardrobeSameHint: "You are already wearing this outfit."
+    wardrobeSameHint: "You are already wearing this outfit.",
+
+    allowanceClose: "Close",
+    allowanceBtnAsk: "ASK FOR\nAN ALLOWANCE",
+    allowanceAlreadyAsked: "You’ve already asked your allowance for this week.",
+    allowanceResultTitle: "Allowance Result",
+    allowanceResultGain: "You received {amount} G!",
+    allowanceResultNone: "No allowance this time~",
+    allowanceBtnOk: "OK"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -178,7 +186,15 @@ const ELFIN_DICT = {
     wardrobeBtnChange: "更換造型",
     wardrobeLockedHint: "這個造型尚未解鎖喔！",
     wardrobeChangedHint: "已更換造型！",
-    wardrobeSameHint: "目前已經穿著這套造型囉！"
+    wardrobeSameHint: "目前已經穿著這套造型囉！",
+
+    allowanceClose: "關閉",
+    allowanceBtnAsk: "索取零用錢",
+    allowanceAlreadyAsked: "本周已要過零用金。",
+    allowanceResultTitle: "零用錢結果",
+    allowanceResultGain: "獲得 {amount} G！",
+    allowanceResultNone: "這次沒有拿到零用錢喔～",
+    allowanceBtnOk: "確定"
   }
 };
 
