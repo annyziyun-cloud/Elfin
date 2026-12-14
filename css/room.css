@@ -18,6 +18,7 @@
   --gold-start: #fbf3e4;
   --gold-end: #e5c47a;
   --shadow-warm: rgba(68, 44, 24, 0.22);
+  --font-hand: "Caveat", "LXGW WenKai TC", cursive, sans-serif;
 }
 
 html,
@@ -28,7 +29,7 @@ body {
   background-color: #1d1713;
   display: grid;
   place-items: center;
-  font-family: "Quicksand", "Noto Sans TC", sans-serif;
+  font-family: var(--font-hand);
   color: var(--ink-dark);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -926,4 +927,74 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
+}
+
+/* ================= 13. 大廳全區手寫字體統一 ================= */
+.room-stage,
+.room-stage button,
+.room-stage input,
+.hud-date-text,
+.hud-stat-value,
+.player-name,
+.player-age-week,
+.left-menu-btn,
+.right-drawer-label,
+.sys-saves-label,
+.room-toast,
+.room-modal-title,
+.room-modal-desc,
+.overwrite-slot-btn,
+.overwrite-slot-meta,
+.modal-btn,
+.settings-row-label,
+.settings-toggle-btn,
+.lang-option-btn,
+.loading-bounce-word,
+.loading-percent,
+.loading-bottom-tip {
+  font-family: var(--font-hand);
+}
+
+.hud-date-text {
+  font-size: 2.55cqw;
+}
+
+.hud-stat-value {
+  font-size: 2.15cqw;
+}
+
+.player-name {
+  font-size: 2.2cqw;
+}
+
+.player-age-week {
+  font-size: 1.45cqw;
+}
+
+.left-menu-btn {
+  font-size: 1.78cqw;
+  letter-spacing: 0.04em;
+}
+
+.right-drawer-label {
+  font-size: 2.08cqw;
+  letter-spacing: 0.04em;
+}
+
+.sys-saves-label {
+  font-size: 1.88cqw;
+}
+
+.room-modal-title {
+  font-size: 2.3cqw;
+}
+
+.room-modal-desc,
+.overwrite-slot-btn,
+.modal-btn,
+.settings-row-label,
+.settings-toggle-btn,
+.lang-option-btn,
+.room-toast {
+  font-size: 1.48cqw;
 }
