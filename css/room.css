@@ -685,3 +685,135 @@ body {
   font-weight: 700;
   color: var(--ink-soft);
 }
+
+/* ================= 10. 左側純圖示微調（移除文字後放大置中） ================= */
+.left-icon-btn {
+  aspect-ratio: 1 / 1;
+  padding: 0.6cqw;
+  gap: 0;
+}
+
+.left-icon-btn img {
+  width: 3.9cqw;
+  height: 3.9cqw;
+}
+
+/* ================= 11. 大廳快速設定小視窗 ================= */
+.room-settings-card {
+  width: min(36cqw, 88%);
+  padding: 2.1cqw 2.5cqw 2.4cqw;
+  gap: 1.6cqw;
+}
+
+.settings-modal-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.85cqw;
+  border-bottom: 0.14cqw dashed rgba(140, 109, 82, 0.4);
+}
+
+.modal-close-btn {
+  position: absolute;
+  right: -0.3cqw;
+  top: 50%;
+  transform: translateY(-60%);
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border-radius: 50%;
+  border: 0.15cqw solid rgba(140, 109, 82, 0.55);
+  background: #f5ead8;
+  color: var(--ink-dark);
+  font-size: 1.35cqw;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.modal-close-btn:hover {
+  background: #ebd8bc;
+  transform: translateY(-60%) scale(1.08);
+}
+
+.settings-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35cqw;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4cqw;
+  padding: 0.75cqw 1.1cqw;
+  border-radius: 1cqw;
+  background: rgba(255, 252, 245, 0.78);
+  border: 0.14cqw solid rgba(140, 109, 82, 0.32);
+}
+
+.settings-row-label {
+  font-size: 1.42cqw;
+  font-weight: 700;
+  color: var(--ink-dark);
+  letter-spacing: 0.04em;
+}
+
+.settings-toggle-btn {
+  min-width: 8.6cqw;
+  padding: 0.55cqw 1.3cqw;
+  border-radius: 999px;
+  border: 0.16cqw solid #6d4b29;
+  background: linear-gradient(180deg, #b88c5c 0%, #9b7042 100%);
+  color: #fffaf2;
+  font-family: inherit;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: filter 0.16s ease, transform 0.14s ease, background 0.2s ease;
+}
+
+.settings-toggle-btn.is-off {
+  background: #e2d6c5;
+  border-color: #9b8168;
+  color: var(--ink-soft);
+}
+
+.settings-toggle-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-0.08cqw);
+}
+
+.lang-segmented {
+  display: inline-flex;
+  padding: 0.22cqw;
+  border-radius: 999px;
+  background: #e9dcc7;
+  border: 0.14cqw solid rgba(140, 109, 82, 0.45);
+  gap: 0.25cqw;
+}
+
+.lang-option-btn {
+  min-width: 5.2cqw;
+  padding: 0.45cqw 0.95cqw;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 1.18cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-option-btn.is-active {
+  background: linear-gradient(180deg, #b88c5c 0%, #9b7042 100%);
+  color: #fffaf2;
+  box-shadow: 0 0.18cqw 0.4cqw rgba(68, 44, 24, 0.25);
+}
