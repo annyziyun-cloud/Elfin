@@ -195,6 +195,9 @@
     } else if (event.data.type === "WARDROBE_CHANGE_OUTFIT" && event.data.outfitPath) {
       roomState.outfitPath = event.data.outfitPath;
       renderRoomHUD();
+    } else if (event.data.type === "ALLOWANCE_ADD_GOLD" && typeof event.data.amount === "number") {
+      roomState.gold += event.data.amount;
+      renderRoomHUD();
     }
   });
 
@@ -496,7 +499,7 @@
     talents: placeholder("roomBtnTalents"),
     friends: placeholder("roomBtnFriends"),
     bag: () => openRoomModule("bag.html"),
-    allowance: placeholder("roomIconPiggy"),
+    allowance: () => openRoomModule("allowance.html"),
     wardrobe: () => openRoomModule("wardrobe.html"),
     schedule: placeholder("roomBtnSchedule"),
     diary: placeholder("roomBtnDiary"),
