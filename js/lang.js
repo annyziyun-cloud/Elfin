@@ -34,8 +34,15 @@ const ELFIN_DICT = {
     tapToPlayVideo: "Click anywhere to start the prologue",
 
     // 第二章：房間大廳（room.html）
-    roomLoadingTitle: "Loading...",
-    roomLoadingSub: "Preparing your room",
+    roomLoadingBounce: "Loading...",
+    roomLoadingHints: [
+      "You can change your character's outfit in the Wardrobe!",
+      "You can ask your parents for allowance once every week.",
+      "Tidying up the room...",
+      "Plan your weekly schedule carefully to grow your stats.",
+      "Keep an eye on your mailbox for letters and gifts.",
+      "Balance study with rest and outings so stamina stays healthy."
+    ],
     roomDefaultName: "Player",
     roomAgeWeekFormat: "{age}y-W{week}",
     roomBtnStatus: "Status",
@@ -105,8 +112,15 @@ const ELFIN_DICT = {
     tapToPlayVideo: "點擊畫面開始播放序章",
 
     // 第二章：房間大廳（room.html）
-    roomLoadingTitle: "載入中……",
-    roomLoadingSub: "正在整理你的房間",
+    roomLoadingBounce: "載入中...",
+    roomLoadingHints: [
+      "可用衣櫃內的服裝更換人物造型喔！",
+      "每週都可向父母索取一次零用錢。",
+      "房間正在整理中...",
+      "妥善安排日程以提升角色數值。",
+      "別忘了查看信箱，有時會有信件與禮物喔。",
+      "適度安排休息與外出，才能維持好體力。"
+    ],
     roomDefaultName: "玩家",
     roomAgeWeekFormat: "{age}歲-W{week}",
     roomBtnStatus: "資料",
