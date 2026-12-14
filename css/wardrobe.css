@@ -135,7 +135,7 @@ body.is-standalone {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 340%;
+  width: 320%;
   height: auto;
   transform: translateX(-50%);
   pointer-events: none;
