@@ -688,16 +688,48 @@ body {
   color: var(--ink-soft);
 }
 
-/* ================= 10. 左側純圖示微調（移除文字後放大置中） ================= */
+/* ================= 10. 左側無框放大圖示與緊湊內距 ================= */
+.left-panel-card {
+  padding: 1.75cqw 1.35cqw 1.45cqw;
+  gap: 1.15cqw;
+}
+
+.left-icon-row {
+  gap: 0.45cqw;
+  padding-top: 0.1cqw;
+}
+
 .left-icon-btn {
   aspect-ratio: 1 / 1;
-  padding: 0.6cqw;
+  padding: 0.15cqw;
   gap: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .left-icon-btn img {
-  width: 4.6cqw;
-  height: 4.6cqw;
+  width: 5.8cqw;
+  height: 5.8cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 0.18cqw 0.3cqw rgba(68, 44, 24, 0.16));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.left-icon-btn:hover {
+  background: transparent;
+  border: none;
+  transform: none;
+}
+
+.left-icon-btn:hover img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0.28cqw 0.45cqw rgba(68, 44, 24, 0.24));
+}
+
+.left-icon-btn:active img {
+  transform: scale(0.96);
 }
 
 /* ================= 11. 大廳快速設定小視窗 ================= */
