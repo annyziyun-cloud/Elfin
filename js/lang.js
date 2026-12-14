@@ -82,7 +82,13 @@ const ELFIN_DICT = {
     bagConfirmUse: "Are you sure you want to use it?",
     bagBtnYes: "Yes",
     bagBtnLater: "Later",
-    bagUsedTestHint: "Used {name}! (Kept for testing)"
+    bagUsedTestHint: "Used {name}! (Kept for testing)",
+
+    wardrobeClose: "Close",
+    wardrobeBtnChange: "Change Outfit",
+    wardrobeLockedHint: "This outfit is not unlocked yet.",
+    wardrobeChangedHint: "Outfit changed!",
+    wardrobeSameHint: "You are already wearing this outfit."
   },
   zh: {
     // 封面頁主選單右側中文
@@ -166,7 +172,13 @@ const ELFIN_DICT = {
     bagConfirmUse: "確定要使用這個物品嗎？",
     bagBtnYes: "使用",
     bagBtnLater: "稍後",
-    bagUsedTestHint: "已使用「{name}」！（測試階段保留物品）"
+    bagUsedTestHint: "已使用「{name}」！（測試階段保留物品）",
+
+    wardrobeClose: "關閉",
+    wardrobeBtnChange: "更換造型",
+    wardrobeLockedHint: "這個造型尚未解鎖喔！",
+    wardrobeChangedHint: "已更換造型！",
+    wardrobeSameHint: "目前已經穿著這套造型囉！"
   }
 };
 
