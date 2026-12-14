@@ -817,3 +817,112 @@ body {
   color: #fffaf2;
   box-shadow: 0 0.18cqw 0.4cqw rgba(68, 44, 24, 0.25);
 }
+
+/* ================= 12. 手寫跳動字體 ＋ 底部低調提示 Loading ================= */
+.room-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: linear-gradient(160deg, #faf2e4 0%, #ede0cb 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.room-loading-overlay.is-fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.room-loading-overlay[hidden] {
+  display: none;
+}
+
+.loading-center-group {
+  width: 34cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9cqw;
+  text-align: center;
+}
+
+.loading-bounce-word {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 4.2cqw;
+  font-family: "Caveat", "LXGW WenKai TC", cursive, sans-serif;
+  font-size: 3.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark);
+}
+
+.bounce-char {
+  display: inline-block;
+  animation: charHop 1.35s ease-in-out infinite;
+  animation-delay: calc(var(--char-index, 0) * 0.11s);
+}
+
+.bounce-char.is-space {
+  width: 0.6cqw;
+}
+
+@keyframes charHop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-0.68cqw);
+  }
+  70% {
+    transform: translateY(0.12cqw);
+  }
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 0.85cqw;
+  margin-top: 0.35cqw;
+  border-radius: 999px;
+  background: rgba(140, 109, 82, 0.22);
+  border: 0.12cqw solid rgba(140, 109, 82, 0.45);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d7b177 0%, #a97b49 100%);
+  transition: width 0.12s ease-out;
+}
+
+.loading-percent {
+  font-size: 1.12cqw;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* 畫面最下方：不明顯的低調提示字樣 */
+.loading-bottom-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2%;
+  transform: translateX(-50%);
+  max-width: 78%;
+  font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+  font-size: 1.05cqw;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(117, 89, 67, 0.52);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
