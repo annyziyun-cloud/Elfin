@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin — Backpack</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=LXGW+WenKai+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bag.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/bag.js" defer></script>
+</head>
+<body>
+  <main class="bag-stage" id="bagStage" aria-label="Backpack">
+    <section class="bag-card" id="bagCard" role="dialog" aria-modal="true" aria-label="Backpack">
+
+      <!-- 右上角純 SVG 關閉鈕 -->
+      <button type="button" id="btnCloseBag" class="bag-close-btn" data-i18n-title="bagClose">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 8 L24 24 M24 8 L8 24" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- 橫向 6 格 × 直向 3 排（共 18 格） -->
+      <div class="bag-grid" id="bagGrid"></div>
+
+      <!-- 點擊物品後出現的對話氣泡 -->
+      <div class="item-bubble" id="itemBubble" hidden>
+        <p class="bubble-desc" id="bubbleDesc"></p>
+        <div class="bubble-divider" aria-hidden="true"></div>
+        <p class="bubble-question" data-i18n="bagConfirmUse">Are you sure you want to use it?</p>
+        <div class="bubble-actions">
+          <button type="button" id="btnBubbleYes" class="bubble-action-btn is-yes">
+            <span class="action-icon icon-check" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                <path d="M9 14.5 L12.6 18 L19.2 10.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span data-i18n="bagBtnYes">Yes</span>
+          </button>
+
+          <button type="button" id="btnBubbleLater" class="bubble-action-btn is-later">
+            <span class="action-icon icon-cross" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path d="M7 7 L21 21 M21 7 L7 21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span data-i18n="bagBtnLater">Later</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 左下角裝飾圖示（沿用 icon-bag.png） -->
+      <img
+        src="assets/images/room/icon-bag.png"
+        alt=""
+        class="bag-corner-icon"
+        draggable="false"
+      >
+    </section>
+
+    <!-- 測試用使用提示 Toast -->
+    <div id="bagToast" class="bag-toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
