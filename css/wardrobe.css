@@ -130,12 +130,12 @@ body.is-standalone {
   transform: translateY(-0.35cqw);
 }
 
-/* 角色立繪定位（因 outfit 圖為 16:9 全幅對齊，這裡放大置中裁切出半身） */
+/* 角色立繪定位 */
 .arch-chara-img {
   position: absolute;
   left: 50%;
-  bottom: -6%;
-  width: 245%;
+  bottom: 0;
+  width: 355%;
   height: auto;
   transform: translateX(-50%);
   pointer-events: none;
