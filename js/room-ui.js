@@ -189,8 +189,12 @@
   }
 
   window.addEventListener("message", (event) => {
-    if (event.data && event.data.type === "CLOSE_ROOM_MODULE") {
+    if (!event.data) return;
+    if (event.data.type === "CLOSE_ROOM_MODULE") {
       closeRoomModule();
+    } else if (event.data.type === "WARDROBE_CHANGE_OUTFIT" && event.data.outfitPath) {
+      roomState.outfitPath = event.data.outfitPath;
+      renderRoomHUD();
     }
   });
 
@@ -493,7 +497,7 @@
     friends: placeholder("roomBtnFriends"),
     bag: () => openRoomModule("bag.html"),
     allowance: placeholder("roomIconPiggy"),
-    wardrobe: placeholder("roomIconWardrobe"),
+    wardrobe: () => openRoomModule("wardrobe.html"),
     schedule: placeholder("roomBtnSchedule"),
     diary: placeholder("roomBtnDiary"),
     mailbox: placeholder("roomBtnMailbox"),
