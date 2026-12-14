@@ -125,7 +125,7 @@ body.is-standalone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9cqw; /* 原本 0.45cqw，調大即可讓物品名稱往下移動 */
+  gap: 1.5cqw; /* 原本 0.45cqw，調大即可讓物品名稱往下移動 */
 }
 
 .bag-slot-btn {
