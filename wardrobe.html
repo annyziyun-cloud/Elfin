@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin — Wardrobe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=LXGW+WenKai+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/wardrobe.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/wardrobe.js" defer></script>
+</head>
+<body>
+  <main class="wardrobe-stage" id="wardrobeStage" aria-label="Wardrobe">
+    <section class="wardrobe-card" role="dialog" aria-modal="true" aria-label="Wardrobe">
+
+      <!-- 右上角純 SVG 關閉鈕 -->
+      <button type="button" id="btnCloseWardrobe" class="wardrobe-close-btn" data-i18n-title="wardrobeClose">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 8 L24 24 M24 8 L8 24" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- 當前階段的 4 張拱門造型卡 -->
+      <div class="wardrobe-arch-row" id="wardrobeArchRow"></div>
+
+      <!-- 底部更換造型按鈕 -->
+      <div class="wardrobe-footer">
+        <button type="button" id="btnChangeOutfit" class="change-outfit-btn" data-i18n="wardrobeBtnChange">
+          Change Outfit
+        </button>
+      </div>
+    </section>
+
+    <!-- 提示 Toast -->
+    <div id="wardrobeToast" class="wardrobe-toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
