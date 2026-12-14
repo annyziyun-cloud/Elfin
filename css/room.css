@@ -1030,3 +1030,26 @@ body {
 .room-toast {
   font-size: 1.48cqw;
 }
+
+/* ================= 14. 獨立子模組（bag.html 等）模糊背景遮罩 ================= */
+.room-module-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: rgba(34, 24, 16, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+}
+
+.room-module-overlay[hidden] {
+  display: none;
+}
+
+.room-module-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
