@@ -34,17 +34,14 @@
     >
 
     <!-- ================= 層級 2：底圖內建框線的動態數值疊加 ================= -->
-    <!-- 左上角吊牌：對位至既有 MON 字樣左側 -->
     <div class="hud-date-slot" aria-label="Date">
       <span id="roomDateText" class="hud-date-text">1/4</span>
     </div>
 
-    <!-- 右上角金幣框（底圖已有 $ 與圓角框，預設顯示 0） -->
     <div class="hud-gold-slot" aria-label="Gold">
       <span id="roomGoldText" class="hud-stat-value">0</span>
     </div>
 
-    <!-- 右上角體力愛心框（底圖已有愛心與圓角框，預設顯示 0） -->
     <div class="hud-stamina-slot" aria-label="Stamina">
       <span id="roomStaminaText" class="hud-stat-value">0</span>
     </div>
@@ -69,6 +66,7 @@
           </button>
         </nav>
 
+        <!-- 左側三顆純圖示（已移除下方文字，保留 hover 雙語提示） -->
         <div class="left-icon-row" aria-label="Quick Tools">
           <button
             type="button"
@@ -77,7 +75,6 @@
             data-i18n-title="roomIconBag"
           >
             <img src="assets/images/room/icon-bag.png" alt="" draggable="false">
-            <span class="left-icon-caption" data-i18n="roomIconBag">Backpack</span>
           </button>
 
           <button
@@ -87,7 +84,6 @@
             data-i18n-title="roomIconPiggy"
           >
             <img src="assets/images/room/icon-piggy.png" alt="" draggable="false">
-            <span class="left-icon-caption" data-i18n="roomIconPiggy">Allowance</span>
           </button>
 
           <button
@@ -97,7 +93,6 @@
             data-i18n-title="roomIconWardrobe"
           >
             <img src="assets/images/room/icon-wardrobe.png" alt="" draggable="false">
-            <span class="left-icon-caption" data-i18n="roomIconWardrobe">Wardrobe</span>
           </button>
         </div>
       </div>
@@ -148,7 +143,7 @@
 
     <!-- ================= 層級 5：右下角純代碼生成系統按鈕（Settings / Saves） ================= -->
     <div class="bottom-system-bar">
-      <!-- 設定齒輪 -->
+      <!-- 工整對稱 8 齒設定齒輪 -->
       <button
         type="button"
         id="btnRoomSettings"
@@ -156,8 +151,8 @@
         data-i18n-title="roomBtnSettings"
       >
         <svg class="sys-gear-svg" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M27.4 6h9.2l1.6 7.1a20.8 20.8 0 0 1 5.4 2.2l6.2-3.9 6.5 6.5-3.9 6.2a20.8 20.8 0 0 1 2.2 5.4l7.1 1.6v9.2l-7.1 1.6a20.8 20.8 0 0 1-2.2 5.4l3.9 6.2-6.5 6.5-6.2-3.9a20.8 20.8 0 0 1-5.4 2.2L36.6 58h-9.2l-1.6-7.1a20.8 20.8 0 0 1-5.4-2.2l-6.2 3.9-6.5-6.5 3.9-6.2a20.8 20.8 0 0 1-2.2-5.4L2.3 36.6v-9.2l7.1-1.6a20.8 20.8 0 0 1 2.2-5.4l-3.9-6.2 6.5-6.5 6.2 3.9a20.8 20.8 0 0 1 5.4-2.2L27.4 6z"/>
-          <circle cx="32" cy="32" r="10.5" class="gear-hole"/>
+          <path d="M 27.8 12.4 L 28.4 6.3 L 35.6 6.3 L 36.2 12.4 A 20 20 0 0 1 42.9 15.2 L 47.6 11.2 L 52.8 16.4 L 48.8 21.1 A 20 20 0 0 1 51.6 27.8 L 57.7 28.4 L 57.7 35.6 L 51.6 36.2 A 20 20 0 0 1 48.8 42.9 L 52.8 47.6 L 47.6 52.8 L 42.9 48.8 A 20 20 0 0 1 36.2 51.6 L 35.6 57.7 L 28.4 57.7 L 27.8 51.6 A 20 20 0 0 1 21.1 48.8 L 16.4 52.8 L 11.2 47.6 L 15.2 42.9 A 20 20 0 0 1 12.4 36.2 L 6.3 35.6 L 6.3 28.4 L 12.4 27.8 A 20 20 0 0 1 15.2 21.1 L 11.2 16.4 L 16.4 11.2 L 21.1 15.2 A 20 20 0 0 1 27.8 12.4 Z"/>
+          <circle cx="32" cy="32" r="9.5" class="gear-hole"/>
         </svg>
       </button>
 
@@ -173,13 +168,12 @@
     <!-- ================= 層級 6：提示 Toast ================= -->
     <div id="roomToast" class="room-toast" role="status" aria-live="polite" hidden></div>
 
-    <!-- ================= 層級 7：Saves 存檔／滿格覆蓋彈窗 ================= -->
+    <!-- ================= 層級 7A：Saves 存檔／滿格覆蓋彈窗 ================= -->
     <div class="room-modal-backdrop" id="roomSaveModal" hidden>
       <div class="room-modal-card" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
         <h2 class="room-modal-title" id="saveModalTitle">Confirm save?</h2>
         <p class="room-modal-desc" id="saveModalDesc"></p>
 
-        <!-- 選擇覆蓋存檔槽清單（滿格確認後才顯示） -->
         <div class="overwrite-slots-list" id="overwriteSlotsList" hidden></div>
 
         <div class="room-modal-actions" id="saveModalActions">
@@ -189,6 +183,42 @@
           <button type="button" id="btnSaveModalConfirm" class="modal-btn is-primary" data-i18n="roomSaveBtnConfirm">
             Confirm
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 層級 7B：大廳快速設定小視窗（BGM 開關 ＋ 文字語言） ================= -->
+    <div class="room-modal-backdrop" id="roomSettingsModal" hidden>
+      <div class="room-modal-card room-settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="settings-modal-header">
+          <h2 class="room-modal-title" id="settingsModalTitle" data-i18n="roomSettingsTitle">Settings</h2>
+          <button
+            type="button"
+            id="btnCloseSettingsModal"
+            class="modal-close-btn"
+            data-i18n-title="roomModalClose"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="settings-rows">
+          <!-- BGM 開關 -->
+          <div class="settings-row">
+            <span class="settings-row-label" data-i18n="roomSettingsBgm">BGM</span>
+            <button type="button" id="btnToggleRoomBgm" class="settings-toggle-btn" aria-pressed="true">
+              <span id="roomBgmStatusText">ON</span>
+            </button>
+          </div>
+
+          <!-- 文字語言（中／英） -->
+          <div class="settings-row">
+            <span class="settings-row-label" data-i18n="roomSettingsLang">Language</span>
+            <div class="lang-segmented" role="group" aria-label="Language">
+              <button type="button" class="lang-option-btn" data-lang="zh">中文</button>
+              <button type="button" class="lang-option-btn" data-lang="en">EN</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -207,7 +237,6 @@
 
   </main>
 
-  <!-- 音訊資源：直接沿用 title-bgm.mp3 與共用按鈕音效 -->
   <audio id="roomBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
   <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
   <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
