@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin — Allowance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=LXGW+WenKai+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/allowance.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/allowance.js" defer></script>
+</head>
+<body>
+  <main class="allowance-stage" id="allowanceStage" aria-label="Allowance">
+    <section class="allowance-card" role="dialog" aria-modal="true" aria-label="Allowance">
+
+      <!-- 右上角純 SVG 關閉鈕 -->
+      <button type="button" id="btnCloseAllowance" class="allowance-close-btn" data-i18n-title="allowanceClose">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 8 L24 24 M24 8 L8 24" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- 右上索取零用錢按鈕 -->
+      <button type="button" id="btnAskAllowance" class="ask-allowance-btn" data-i18n="allowanceBtnAsk">
+        ASK FOR<br>AN ALLOWANCE
+      </button>
+
+      <!-- 中央田園風木片轉盤（木片不動，黑色指針旋轉） -->
+      <div class="wheel-wrap" aria-label="Allowance Wheel">
+        <svg class="wood-wheel-svg" viewBox="0 0 400 400" aria-hidden="true">
+          <!-- 外層不規則深棕樹皮 -->
+          <path
+            class="wood-bark"
+            d="M 200 10 C 232 9, 260 19, 287 34 C 314 49, 342 66, 360 94 C 378 122, 386 154, 389 186 C 392 218, 385 251, 372 281 C 359 311, 338 338, 311 356 C 284 374, 250 385, 217 388 C 184 391, 151 384, 121 371 C 91 358, 63 338, 45 310 C 27 282, 16 249, 13 216 C 10 183, 17 149, 30 119 C 43 89, 64 62, 91 44 C 118 26, 168 11, 200 10 Z"
+          />
+          <!-- 內層淺木頭切面 -->
+          <path
+            class="wood-face"
+            d="M 200 28 C 228 27, 253 36, 277 49 C 301 62, 326 78, 342 103 C 358 128, 366 156, 369 186 C 372 216, 365 246, 353 273 C 341 300, 322 324, 298 340 C 274 356, 244 366, 214 369 C 184 372, 154 366, 127 354 C 100 342, 75 324, 59 299 C 43 274, 33 244, 31 214 C 29 184, 35 153, 47 126 C 59 99, 78 75, 102 59 C 126 43, 172 29, 200 28 Z"
+          />
+
+          <!-- 手繪感同心年輪 -->
+          <ellipse cx="200" cy="200" rx="146" ry="142" class="wood-ring ring-a"/>
+          <ellipse cx="202" cy="198" rx="122" ry="125" class="wood-ring ring-b"/>
+          <ellipse cx="198" cy="202" rx="96" ry="92" class="wood-ring ring-a"/>
+          <ellipse cx="201" cy="200" rx="68" ry="70" class="wood-ring ring-b"/>
+          <ellipse cx="200" cy="200" rx="40" ry="38" class="wood-ring ring-a"/>
+
+          <!-- 8 等分木色分隔線 -->
+          <g class="wood-spokes">
+            <line x1="200" y1="30" x2="200" y2="370"/>
+            <line x1="30" y1="200" x2="370" y2="200"/>
+            <line x1="80" y1="80" x2="320" y2="320"/>
+            <line x1="320" y1="80" x2="80" y2="320"/>
+          </g>
+
+          <!-- 8 格金額標籤（從 12 點鐘方向順時針排列） -->
+          <g class="wheel-labels">
+            <text x="243" y="99">30 G</text>
+            <text x="303" y="160">60 G</text>
+            <text x="303" y="246">25 G</text>
+            <text x="243" y="307">15 G</text>
+            <text x="157" y="307">50 G</text>
+            <text x="97" y="246">20 G</text>
+            <text x="97" y="160">40 G</text>
+            <text x="157" y="99">35 G</text>
+          </g>
+        </svg>
+
+        <!-- 中央旋轉黑色指針 -->
+        <div class="wheel-pointer-layer" id="wheelPointer">
+          <svg class="wheel-pointer-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <!-- 指針本體（預設朝 12 點鐘方向） -->
+            <path d="M 195 200 L 195 104 L 184 114 L 200 84 L 216 114 L 205 104 L 205 200 Z" fill="#18120e"/>
+            <!-- 中心星形軸心 -->
+            <circle cx="200" cy="200" r="12" fill="#18120e"/>
+            <circle cx="200" cy="200" r="4.5" fill="#d9b07c"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 兩側父母立繪 -->
+      <img
+        src="assets/images/ch1/mom-talk.png"
+        alt="Mom"
+        class="parent-portrait is-mom"
+        draggable="false"
+      >
+      <img
+        src="assets/images/ch1/dad-talk.png"
+        alt="Dad"
+        class="parent-portrait is-dad"
+        draggable="false"
+      >
+    </section>
+
+    <!-- 抽獎結果小對話框 -->
+    <div class="result-modal-backdrop" id="allowanceResultModal" hidden>
+      <div class="result-modal-card" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+        <h2 class="result-modal-title" id="resultModalTitle" data-i18n="allowanceResultTitle">Allowance Result</h2>
+        <p class="result-modal-desc" id="resultModalDesc"></p>
+        <button type="button" id="btnResultOk" class="result-ok-btn" data-i18n="allowanceBtnOk">OK</button>
+      </div>
+    </div>
+  </main>
+
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
