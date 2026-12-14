@@ -93,10 +93,13 @@ const ELFIN_DICT = {
     allowanceClose: "Close",
     allowanceBtnAsk: "ASK FOR\nAN ALLOWANCE",
     allowanceAlreadyAsked: "You’ve already asked your allowance for this week.",
-    allowanceResultTitle: "Allowance Result",
+    allowanceResultTitle: "Congrats!",
     allowanceResultGain: "You received {amount} G!",
     allowanceResultNone: "No allowance this time~",
-    allowanceBtnOk: "OK"
+    allowanceBtnOk: "OK",
+    allowanceNoteTitle: "Tutorial",
+    allowanceNoteRule1: "Ask your parents once a week.",
+    allowanceNoteRule2: "Spin the wheel to win random Gold!"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -191,10 +194,13 @@ const ELFIN_DICT = {
     allowanceClose: "關閉",
     allowanceBtnAsk: "索取零用錢",
     allowanceAlreadyAsked: "本周已要過零用金。",
-    allowanceResultTitle: "零用錢結果",
+    allowanceResultTitle: "恭喜!",
     allowanceResultGain: "獲得 {amount} G！",
     allowanceResultNone: "這次沒有拿到零用錢喔～",
-    allowanceBtnOk: "確定"
+    allowanceBtnOk: "確定",
+    allowanceNoteTitle: "提示",
+    allowanceNoteRule1: "每週可向爸媽索取一次零用錢。",
+    allowanceNoteRule2: "點擊按鈕轉動轉盤，隨機獲得金幣。"
   }
 };
 
