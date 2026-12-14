@@ -1,0 +1,208 @@
+/* ================= 1. 基礎與透明舞台（搭配 room.html 模糊背景） ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink-dark: #4a3525;
+  --card-bg: #f6eedf;
+  --arch-unlocked-bg: #cfd8e3;
+  --arch-locked-bg: #26292e;
+  --btn-brown: #876c58;
+  --btn-brown-hover: #997b64;
+  --font-hand: "Caveat", "LXGW WenKai TC", cursive, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hand);
+  color: var(--ink-dark);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-standalone {
+  background: radial-gradient(circle at center, #d9c7b0 0%, #8f7760 100%);
+}
+
+.wardrobe-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+}
+
+/* ================= 2. 置中米色大卡片 ================= */
+.wardrobe-card {
+  position: relative;
+  width: 84cqw;
+  height: 84%;
+  padding: 6.2cqw 3.8cqw 3.4cqw;
+  background: var(--card-bg);
+  border-radius: 3.4cqw;
+  box-shadow: 0 1.4cqw 3.4cqw rgba(42, 26, 14, 0.34);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.2cqw;
+}
+
+/* 右上角純 SVG 關閉鈕 */
+.wardrobe-close-btn {
+  position: absolute;
+  top: 2.1cqw;
+  right: 2.4cqw;
+  width: 3.6cqw;
+  height: 3.6cqw;
+  border: none;
+  background: transparent;
+  color: #544132;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 15;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.wardrobe-close-btn svg {
+  width: 2.8cqw;
+  height: 2.8cqw;
+  stroke: currentColor;
+  stroke-width: 4.2;
+}
+
+.wardrobe-close-btn:hover {
+  color: #2c1e14;
+  transform: scale(1.12);
+}
+
+.wardrobe-close-btn:active {
+  transform: scale(0.94);
+}
+
+/* ================= 3. 四張拱門造型卡 ================= */
+.wardrobe-arch-row {
+  width: 100%;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5cqw;
+  align-items: stretch;
+}
+
+.arch-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0.28cqw solid transparent;
+  border-radius: 12cqw 12cqw 0.4cqw 0.4cqw;
+  background: var(--arch-unlocked-bg);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+/* 已解鎖狀態互動 */
+.arch-card.is-unlocked:hover {
+  transform: translateY(-0.35cqw);
+  box-shadow: 0 0.7cqw 1.4cqw rgba(68, 44, 24, 0.2);
+}
+
+.arch-card.is-selected {
+  border-color: #9e754d;
+  box-shadow:
+    0 0 0 0.25cqw rgba(158, 117, 77, 0.35),
+    0 0.8cqw 1.6cqw rgba(68, 44, 24, 0.24);
+  transform: translateY(-0.35cqw);
+}
+
+/* 角色立繪定位（因 outfit 圖為 16:9 全幅對齊，這裡放大置中裁切出半身） */
+.arch-chara-img {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: 245%;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+/* 待解鎖：黑色霧面效果 */
+.arch-card.is-locked {
+  background: var(--arch-locked-bg);
+  cursor: not-allowed;
+}
+
+.arch-card.is-locked .arch-chara-img {
+  filter: brightness(0.18) contrast(1.08) saturate(0.15);
+  opacity: 0.78;
+}
+
+/* ================= 4. 底部更換造型按鈕 ================= */
+.wardrobe-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.change-outfit-btn {
+  min-width: 38cqw;
+  padding: 0.85cqw 3.2cqw;
+  border: none;
+  border-radius: 999px;
+  background: var(--btn-brown);
+  color: #fcf7ee;
+  font-family: var(--font-hand);
+  font-size: 2.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 0.4cqw 0.9cqw rgba(58, 38, 22, 0.22);
+  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.change-outfit-btn:hover {
+  background: var(--btn-brown-hover);
+  transform: translateY(-0.15cqw);
+  box-shadow: 0 0.55cqw 1.1cqw rgba(58, 38, 22, 0.28);
+}
+
+.change-outfit-btn:active {
+  transform: translateY(0.05cqw) scale(0.98);
+}
+
+/* ================= 5. 提示 Toast ================= */
+.wardrobe-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 2.6%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 0.65cqw 1.8cqw;
+  border-radius: 999px;
+  background: rgba(58, 42, 30, 0.92);
+  color: #fdf6ea;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.wardrobe-toast[hidden] {
+  display: none;
+}
