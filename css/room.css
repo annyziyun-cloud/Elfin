@@ -120,7 +120,8 @@ body {
   font-family: "Cormorant Garamond", "Quicksand", serif;
   font-size: 1.95cqw;
   font-weight: 700;
-  color: #4d3826;
+  color: #fcf5e8;
+  text-shadow: 0 0.12cqw 0.35cqw rgba(28, 16, 8, 0.55);
   letter-spacing: 0.04em;
 }
 
