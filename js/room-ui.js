@@ -73,8 +73,10 @@
   const langOptionBtns = Array.from(document.querySelectorAll(".lang-option-btn"));
 
   const roomLoadingOverlay = document.getElementById("roomLoadingOverlay");
+  const loadingBounceWord = document.getElementById("loadingBounceWord");
   const loadingBarFill = document.getElementById("loadingBarFill");
   const loadingPercent = document.getElementById("loadingPercent");
+  const loadingBottomTip = document.getElementById("loadingBottomTip");
 
   const roomBgm = document.getElementById("roomBgm");
   const sfxHover = document.getElementById("sfxHover");
@@ -199,24 +201,70 @@
     btnToggleRoomBgm.setAttribute("aria-pressed", String(isBgmOn));
   }
 
-  /* ================= 5. 純代碼文字 Loading 過場 ================= */
+  /* ================= 5. 手寫跳動文字 ＋ 隨機提示 Loading 過場 ================= */
+  function renderBouncingLoadingText() {
+    if (!loadingBounceWord) return;
+    const text = tRoom("roomLoadingBounce") || "Loading...";
+    loadingBounceWord.innerHTML = "";
+    loadingBounceWord.setAttribute("aria-label", text);
+
+    Array.from(text).forEach((ch, idx) => {
+      const span = document.createElement("span");
+      span.className = ch === " " ? "bounce-char is-space" : "bounce-char";
+      span.style.setProperty("--char-index", String(idx));
+      span.textContent = ch === " " ? "" : ch;
+      loadingBounceWord.appendChild(span);
+    });
+  }
+
+  function renderRandomLoadingTip() {
+    if (!loadingBottomTip) return;
+    const lang = getRoomLang();
+    const dict = typeof ELFIN_DICT !== "undefined" ? (ELFIN_DICT[lang] || ELFIN_DICT.en) : null;
+    const pool = Array.isArray(dict?.roomLoadingHints) && dict.roomLoadingHints.length > 0
+      ? dict.roomLoadingHints
+      : ["Tidying up the room..."];
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    loadingBottomTip.textContent = picked;
+  }
+
   function runLoadingTransition() {
-    let progress = 0;
-    const timer = setInterval(() => {
-      progress = Math.min(100, progress + Math.floor(14 + Math.random() * 18));
+    renderBouncingLoadingText();
+    renderRandomLoadingTip();
+
+    const durationMs = 2600; // 約 2.6 秒跑完（落在 2.2～3 秒區間）
+    const startTime = performance.now();
+    let finished = false;
+
+    function tick(now) {
+      if (finished) return;
+      const elapsed = now - startTime;
+      const ratio = Math.min(1, elapsed / durationMs);
+      // 略帶柔和緩動的進度曲線
+      const eased = 1 - Math.pow(1 - ratio, 1.25);
+      const progress = Math.min(100, Math.round(eased * 100));
+
       loadingBarFill.style.width = `${progress}%`;
       loadingPercent.textContent = `${progress}%`;
 
-      if (progress >= 100) {
-        clearInterval(timer);
+      if (ratio < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        finished = true;
+        loadingBarFill.style.width = "100%";
+        loadingPercent.textContent = "100%";
+
+        // 100% 稍微停頓約 0.55 秒後再淡出
         setTimeout(() => {
           roomLoadingOverlay.classList.add("is-fading-out");
           setTimeout(() => {
             roomLoadingOverlay.hidden = true;
-          }, 600);
-        }, 220);
+          }, 650);
+        }, 550);
       }
-    }, 110);
+    }
+
+    requestAnimationFrame(tick);
   }
 
   /* ================= 6. Toast 提示工具 ================= */
