@@ -76,7 +76,13 @@ const ELFIN_DICT = {
     roomSettingsLang: "Language",
     roomBgmOn: "ON",
     roomBgmOff: "OFF",
-    roomModalClose: "Close"
+    roomModalClose: "Close",
+
+    bagClose: "Close",
+    bagConfirmUse: "Are you sure you want to use it?",
+    bagBtnYes: "Yes",
+    bagBtnLater: "Later",
+    bagUsedTestHint: "Used {name}! (Kept for testing)"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -154,7 +160,13 @@ const ELFIN_DICT = {
     roomSettingsLang: "文字語言",
     roomBgmOn: "開",
     roomBgmOff: "關",
-    roomModalClose: "關閉"
+    roomModalClose: "關閉",
+
+    bagClose: "關閉",
+    bagConfirmUse: "確定要使用這個物品嗎？",
+    bagBtnYes: "使用",
+    bagBtnLater: "稍後",
+    bagUsedTestHint: "已使用「{name}」！（測試階段保留物品）"
   }
 };
 
