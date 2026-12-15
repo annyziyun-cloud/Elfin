@@ -129,13 +129,14 @@ body.is-standalone {
 /* ================= 4. 中央田園風木片轉盤 ================= */
 .wheel-wrap {
   position: relative;
-  width: 39cqw;
-  height: 39cqw;
+  width: 42cqw;
+  height: 42cqw;
   transform: translateX(-2.2cqw);
   z-index: 5;
   filter: drop-shadow(0 0.65cqw 1.2cqw rgba(64, 40, 20, 0.24));
 }
 
+.wheel-bg-img,
 .wood-wheel-svg,
 .wheel-pointer-layer,
 .wheel-pointer-svg {
@@ -145,39 +146,14 @@ body.is-standalone {
   height: 100%;
 }
 
-.wood-bark {
-  fill: #7f4d28;
-  stroke: #5b3418;
-  stroke-width: 4;
-}
-
-.wood-face {
-  fill: #e1b884;
-}
-
-.wood-ring {
-  fill: none;
-  stroke-width: 7;
-  opacity: 0.42;
-}
-
-.wood-ring.ring-a {
-  stroke: #c4915a;
-}
-
-.wood-ring.ring-b {
-  stroke: #eed2a8;
-}
-
-.wood-spokes line {
-  stroke: #9c6639;
-  stroke-width: 8;
-  stroke-linecap: round;
+.wheel-bg-img {
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .wheel-labels text {
   font-family: var(--font-hand);
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 700;
   fill: #3d2817;
   text-anchor: middle;
