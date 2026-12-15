@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin — Social</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=LXGW+WenKai+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/social.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/social.js" defer></script>
+</head>
+<body>
+  <main class="social-stage" id="socialStage" aria-label="Social">
+    <section class="social-card" role="dialog" aria-modal="true" aria-label="Social">
+
+      <!-- 右上角固定關閉鈕 -->
+      <button type="button" id="btnCloseSocial" class="social-close-btn" data-i18n-title="socialClose">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 8 L24 24 M24 8 L8 24" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- ================= 視圖 A：角色立繪總覽 ================= -->
+      <div class="social-view social-overview" id="socialOverview">
+        <header class="social-header">
+          <!-- 左上角手繪小星星 -->
+          <svg class="deco-stars" viewBox="0 0 64 56" aria-hidden="true">
+            <path d="M18 22 L21 30 L29 31 L22 36 L24 44 L17 39 L10 44 L12 36 L5 31 L13 30 Z" fill="none" stroke="#2c221b" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M36 8 L38.5 14.5 L45 17 L38.5 19.5 L36 26 L33.5 19.5 L27 17 L33.5 14.5 Z" fill="none" stroke="#2c221b" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="52" cy="24" r="3" fill="#2c221b"/>
+            <circle cx="48" cy="40" r="3.8" fill="none" stroke="#2c221b" stroke-width="2.2"/>
+          </svg>
+
+          <!-- 左側小藤蔓 -->
+          <svg class="deco-vine" viewBox="0 0 180 28" aria-hidden="true">
+            <path d="M4 16 Q 45 8, 90 15 T 176 14" fill="none" stroke="#7d9678" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="11" rx="7" ry="3.5" transform="rotate(-24 32 11)" fill="#9ab392"/>
+            <ellipse cx="74" cy="18" rx="7" ry="3.5" transform="rotate(20 74 18)" fill="#9ab392"/>
+            <ellipse cx="118" cy="11" rx="7" ry="3.5" transform="rotate(-18 118 11)" fill="#9ab392"/>
+            <ellipse cx="156" cy="17" rx="6.5" ry="3.2" transform="rotate(22 156 17)" fill="#9ab392"/>
+          </svg>
+
+          <h1 class="social-title" data-i18n="socialTitle">SOCIAL</h1>
+
+          <!-- 右側小藤蔓 -->
+          <svg class="deco-vine is-flipped" viewBox="0 0 180 28" aria-hidden="true">
+            <path d="M4 16 Q 45 8, 90 15 T 176 14" fill="none" stroke="#7d9678" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="11" rx="7" ry="3.5" transform="rotate(-24 32 11)" fill="#9ab392"/>
+            <ellipse cx="74" cy="18" rx="7" ry="3.5" transform="rotate(20 74 18)" fill="#9ab392"/>
+            <ellipse cx="118" cy="11" rx="7" ry="3.5" transform="rotate(-18 118 11)" fill="#9ab392"/>
+            <ellipse cx="156" cy="17" rx="6.5" ry="3.2" transform="rotate(22 156 17)" fill="#9ab392"/>
+          </svg>
+
+          <!-- 右側手繪紙飛機 -->
+          <svg class="deco-plane" viewBox="0 0 64 52" aria-hidden="true">
+            <path d="M10 24 L42 10 L32 36 L24 27 Z M42 10 L24 27" fill="none" stroke="#2c221b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M36 38 C 44 44, 56 40, 58 30" fill="none" stroke="#2c221b" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+          </svg>
+        </header>
+
+        <div class="social-carousel">
+          <button type="button" id="btnPrevPage" class="page-arrow-btn" aria-label="Previous page">
+            <svg viewBox="0 0 24 28" aria-hidden="true">
+              <path d="M19 3 L4 14 L19 25 Z" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <div class="portrait-grid" id="socialPortraitGrid"></div>
+
+          <button type="button" id="btnNextPage" class="page-arrow-btn" aria-label="Next page">
+            <svg viewBox="0 0 24 28" aria-hidden="true">
+              <path d="M5 3 L20 14 L5 25 Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 視圖 B：角色詳細檔案 ================= -->
+      <div class="social-view social-detail" id="socialDetail" hidden>
+        <!-- 左上角返回總覽按鈕 -->
+        <button type="button" id="btnSocialBack" class="social-back-btn" data-i18n-title="socialBack">
+          <svg viewBox="0 0 36 30" aria-hidden="true">
+            <path d="M15 6 L5 14 L15 22 V16.5 H24 C 27.5 16.5, 29.5 18.5, 29.5 22 V25 H33 V21.5 C 33 15.5, 29 12, 23.5 12 H15 Z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <div class="detail-layout">
+          <!-- 左側郵票相框立繪 -->
+          <div class="stamp-frame detail-stamp">
+            <div class="stamp-inner">
+              <img id="detailPortraitImg" class="stamp-portrait-img" src="" alt="" draggable="false">
+            </div>
+          </div>
+
+          <!-- 右側文字資訊區 -->
+          <div class="detail-info">
+            <h2 class="detail-name" id="detailName"></h2>
+            <p class="detail-desc" id="detailDesc"></p>
+
+            <div class="detail-stats">
+              <div class="stat-row">
+                <span class="stat-label" data-i18n="socialLabelAffinity">[Affinity]</span>
+                <div class="hearts-row" id="detailHearts" aria-label="Affinity"></div>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-label" data-i18n="socialLabelRelationship">[Relationship] -</span>
+                <span class="stat-pill" id="detailRelationship"></span>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-label" data-i18n="socialLabelFavorites">[Favorites] -</span>
+                <span class="stat-pill" id="detailFavorites"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
