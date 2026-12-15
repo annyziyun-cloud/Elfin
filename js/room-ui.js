@@ -500,7 +500,7 @@
   const RoomActions = {
     status: placeholder("roomBtnStatus"),
     talents: placeholder("roomBtnTalents"),
-    friends: placeholder("roomBtnFriends"),
+    friends: () => openRoomModule("social.html"),
     bag: () => openRoomModule("bag.html"),
     allowance: () => openRoomModule("allowance.html"),
     wardrobe: () => openRoomModule("wardrobe.html"),
