@@ -1,0 +1,378 @@
+/* ================= 1. 基礎與透明舞台（搭配 room.html 模糊背景） ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink-dark: #4a3525;
+  --ink-soft: #644b38;
+  --card-bg: #f6eedf;
+  --stamp-brown: #7a4f25;
+  --stamp-paper: #ebe7e0;
+  --heart-filled: #d64937;
+  --heart-empty: #5c4332;
+  --font-hand: "Caveat", "LXGW WenKai TC", cursive, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hand);
+  color: var(--ink-dark);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-standalone {
+  background: radial-gradient(circle at center, #d9c7b0 0%, #8f7760 100%);
+}
+
+.social-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+}
+
+/* ================= 2. 置中米色大卡片 ================= */
+.social-card {
+  position: relative;
+  width: 84cqw;
+  height: 84%;
+  padding: 2.6cqw 3.4cqw 3.2cqw;
+  background: var(--card-bg);
+  border-radius: 3.4cqw;
+  box-shadow: 0 1.4cqw 3.4cqw rgba(42, 26, 14, 0.34);
+  display: flex;
+  flex-direction: column;
+}
+
+.social-view {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.social-view[hidden] {
+  display: none;
+}
+
+/* 右上角關閉鈕 */
+.social-close-btn {
+  position: absolute;
+  top: 2cqw;
+  right: 2.3cqw;
+  width: 3.6cqw;
+  height: 3.6cqw;
+  border: none;
+  background: transparent;
+  color: #544132;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.social-close-btn svg {
+  width: 2.7cqw;
+  height: 2.7cqw;
+  stroke: currentColor;
+  stroke-width: 4.2;
+}
+
+.social-close-btn:hover {
+  color: #2c1e14;
+  transform: scale(1.12);
+}
+
+.social-close-btn:active {
+  transform: scale(0.94);
+}
+
+/* ================= 3. 視圖 A：標題裝飾與 3 格輪播 ================= */
+.social-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  padding: 0 3.2cqw 1.4cqw 0.4cqw;
+  flex-shrink: 0;
+}
+
+.deco-stars {
+  width: 4.2cqw;
+  height: 3.6cqw;
+  flex-shrink: 0;
+}
+
+.deco-vine {
+  width: 14cqw;
+  height: 2.2cqw;
+  flex-shrink: 0;
+}
+
+.deco-vine.is-flipped {
+  transform: scaleX(-1);
+}
+
+.deco-plane {
+  width: 4.4cqw;
+  height: 3.6cqw;
+  flex-shrink: 0;
+}
+
+.social-title {
+  font-size: 3.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #463324;
+  line-height: 1;
+}
+
+.social-carousel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4cqw;
+}
+
+.page-arrow-btn {
+  width: 2.8cqw;
+  height: 3.6cqw;
+  border: none;
+  background: transparent;
+  color: #9e816b;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, color 0.14s ease, opacity 0.16s ease;
+}
+
+.page-arrow-btn svg {
+  width: 2cqw;
+  height: 2.4cqw;
+}
+
+.page-arrow-btn:hover:not(:disabled) {
+  color: #6b4b32;
+  transform: scale(1.14);
+}
+
+.page-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.portrait-grid {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2cqw;
+  align-items: stretch;
+}
+
+/* ================= 4. 郵票波浪花邊相框（總覽與詳情共用） ================= */
+.stamp-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 1.1cqw;
+  background-color: var(--stamp-brown);
+  /* 四邊郵票鋸齒波浪效果 */
+  background-image:
+    radial-gradient(circle at 0.55cqw 0, var(--card-bg) 0.32cqw, transparent 0.34cqw),
+    radial-gradient(circle at 0.55cqw 100%, var(--card-bg) 0.32cqw, transparent 0.34cqw),
+    radial-gradient(circle at 0 0.55cqw, var(--card-bg) 0.32cqw, transparent 0.34cqw),
+    radial-gradient(circle at 100% 0.55cqw, var(--card-bg) 0.32cqw, transparent 0.34cqw);
+  background-size:
+    1.1cqw 100%,
+    1.1cqw 100%,
+    100% 1.1cqw,
+    100% 1.1cqw;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  display: flex;
+  border: none;
+  font-family: var(--font-hand);
+}
+
+.stamp-frame.is-clickable {
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.stamp-frame.is-clickable:hover {
+  transform: translateY(-0.35cqw);
+  filter: drop-shadow(0 0.55cqw 0.9cqw rgba(68, 44, 24, 0.22));
+}
+
+.stamp-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--stamp-paper);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.75) 0.14cqw, transparent 0.16cqw);
+  background-size: 1.35cqw 1.35cqw;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.stamp-portrait-img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 96%;
+  width: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.stamp-empty-text {
+  font-size: 2.25cqw;
+  font-weight: 700;
+  color: #544132;
+  letter-spacing: 0.08em;
+}
+
+/* ================= 5. 視圖 B：角色詳細檔案 ================= */
+.social-back-btn {
+  position: absolute;
+  top: 2cqw;
+  left: 2.5cqw;
+  width: 3.8cqw;
+  height: 3.4cqw;
+  border: none;
+  background: transparent;
+  color: #6b4b32;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.social-back-btn svg {
+  width: 3cqw;
+  height: 2.6cqw;
+}
+
+.social-back-btn:hover {
+  color: #3d2817;
+  transform: translateX(-0.2cqw);
+}
+
+.detail-layout {
+  width: 100%;
+  height: 100%;
+  padding: 4.4cqw 2.4cqw 1.2cqw;
+  display: grid;
+  grid-template-columns: 22.5cqw 1fr;
+  gap: 3.8cqw;
+  align-items: center;
+}
+
+.detail-stamp {
+  height: 33.5cqw;
+}
+
+.detail-info {
+  height: 33.5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.4cqw 0;
+}
+
+.detail-name {
+  font-size: 2.35cqw;
+  font-weight: 700;
+  color: #4a3525;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8cqw;
+}
+
+.detail-desc {
+  flex: 1;
+  font-size: 1.58cqw;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #5a4332;
+  padding-right: 1.2cqw;
+  overflow-y: auto;
+}
+
+.detail-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05cqw;
+  margin-top: 1.2cqw;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+}
+
+.stat-label {
+  font-size: 1.95cqw;
+  font-weight: 700;
+  color: #4a3525;
+  white-space: nowrap;
+}
+
+.hearts-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+
+.heart-icon {
+  width: 2.65cqw;
+  height: 2.65cqw;
+  display: grid;
+  place-items: center;
+}
+
+.heart-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.heart-icon.is-filled {
+  color: var(--heart-filled);
+}
+
+.heart-icon.is-empty {
+  color: var(--heart-empty);
+}
+
+.stat-pill {
+  min-width: 16.5cqw;
+  padding: 0.42cqw 1.6cqw;
+  background: #fcfaf5;
+  border-radius: 0.35cqw;
+  font-size: 1.85cqw;
+  font-weight: 700;
+  color: #4a3525;
+  text-align: center;
+  box-shadow: 0 0.15cqw 0.35cqw rgba(68, 44, 24, 0.08);
+}
