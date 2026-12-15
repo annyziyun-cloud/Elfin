@@ -147,7 +147,9 @@
       if (Array.isArray(parsed)) bagItems = parsed;
     } catch (err) {}
 
-    if (bagItems.length + itemIds.length > BAG_MAX_SLOTS) {
+    // 相同物品可堆疊，只需檢查「不同種類物品總數」是否超過 18 格
+    const uniqueTypes = new Set([...bagItems, ...itemIds]);
+    if (uniqueTypes.size > BAG_MAX_SLOTS) {
       return { ok: false, reason: "full" };
     }
 
