@@ -99,7 +99,23 @@ const ELFIN_DICT = {
     allowanceBtnOk: "OK",
     allowanceNoteTitle: "Tutorial",
     allowanceNoteRule1: "Ask your parents once a week.",
-    allowanceNoteRule2: "Spin the wheel to win random Gold!"
+    allowanceNoteRule2: "Spin the wheel to win random Gold!",
+
+    mailClose: "Close",
+    mailBack: "Back",
+    mailFromPrefix: "From ",
+    mailBtnReadClaimAll: "Read & Claim All",
+    mailBtnClaimAll: "Claim All",
+    mailBtnClaimed: "Claimed",
+    mailBtnDelete: "Delete",
+    mailClaimedToast: "Items added to your backpack!",
+    mailNothingToClaim: "No unclaimed items.",
+    mailBagFullToast: "Backpack is full! Please make space first.",
+    mailUnclaimedWarn: "Please claim the attached items before deleting!",
+    mailDeletedToast: "Mail deleted.",
+    mailBatchDeletedToast: "Deleted read & claimed mails.",
+    mailNoDeletableToast: "No read & claimed mails to delete.",
+    mailEmptyList: "No letters yet."
   },
   zh: {
     // 封面頁主選單右側中文
@@ -200,7 +216,23 @@ const ELFIN_DICT = {
     allowanceBtnOk: "確定",
     allowanceNoteTitle: "提示",
     allowanceNoteRule1: "每週可向爸媽索取一次零用錢。",
-    allowanceNoteRule2: "點擊按鈕轉動轉盤，隨機獲得金幣。"
+    allowanceNoteRule2: "點擊按鈕轉動轉盤，隨機獲得金幣。",
+
+    mailClose: "關閉",
+    mailBack: "返回",
+    mailFromPrefix: "來自 ",
+    mailBtnReadClaimAll: "一鍵已讀並領取",
+    mailBtnClaimAll: "領取物品",
+    mailBtnClaimed: "已領取",
+    mailBtnDelete: "刪除",
+    mailClaimedToast: "物品已放入背包囉！",
+    mailNothingToClaim: "目前沒有可領取的物品。",
+    mailBagFullToast: "背包已滿，請先清出空間再領取！",
+    mailUnclaimedWarn: "尚有未領取的物品，請先領取後再刪除！",
+    mailDeletedToast: "已刪除信件。",
+    mailBatchDeletedToast: "已刪除所有已讀且已領取的信件。",
+    mailNoDeletableToast: "沒有可刪除的已讀信件。",
+    mailEmptyList: "目前沒有任何信件。"
   }
 };
 
