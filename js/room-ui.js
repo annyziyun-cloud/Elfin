@@ -198,6 +198,9 @@
     } else if (event.data.type === "ALLOWANCE_ADD_GOLD" && typeof event.data.amount === "number") {
       roomState.gold += event.data.amount;
       renderRoomHUD();
+    } else if (event.data.type === "MAILBOX_UPDATE_UNREAD") {
+      roomState.hasUnreadMail = Boolean(event.data.hasUnread);
+      renderRoomHUD();
     }
   });
 
@@ -503,7 +506,7 @@
     wardrobe: () => openRoomModule("wardrobe.html"),
     schedule: placeholder("roomBtnSchedule"),
     diary: placeholder("roomBtnDiary"),
-    mailbox: placeholder("roomBtnMailbox"),
+    mailbox: () => openRoomModule("mailbox.html"),
     outing: placeholder("roomBtnOuting"),
     settings: openSettingsModal,
     openModule: openRoomModule,
