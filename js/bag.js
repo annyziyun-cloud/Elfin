@@ -63,14 +63,14 @@
   const playHover = () => playSfx(sfxHover);
   const playClick = () => playSfx(sfxClick);
 
-  /* ================= 3. 背包資料讀取與預留接收接口（供信箱／商店呼叫） ================= */
+  /* ================= 3. 背包資料讀取、堆疊整理與預留接收接口 ================= */
   function loadBagItems() {
     try {
       const raw = localStorage.getItem(BAG_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.slice(0, TOTAL_SLOTS);
+          return parsed;
         }
       }
     } catch (err) {}
@@ -83,15 +83,32 @@
 
   function saveBagItems(items) {
     try {
-      localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(items.slice(0, TOTAL_SLOTS)));
+      localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(items));
     } catch (err) {}
+  }
+
+  // 將相同 itemId 合併堆疊，回傳 [{ id, count }, ...]
+  function getStackedItems(rawItems = loadBagItems()) {
+    const map = new Map();
+    rawItems.forEach((id) => {
+      if (!ITEM_CATALOG[id]) return;
+      map.set(id, (map.get(id) || 0) + 1);
+    });
+    return Array.from(map.entries())
+      .slice(0, TOTAL_SLOTS)
+      .map(([id, count]) => ({ id, count }));
   }
 
   // 預留給未來信箱領禮物、商店買東西使用的接收器
   function addItemToBag(itemId) {
     if (!ITEM_CATALOG[itemId]) return false;
     const current = loadBagItems();
-    if (current.length >= TOTAL_SLOTS) return false;
+    const stacked = getStackedItems(current);
+    const alreadyExists = stacked.some((entry) => entry.id === itemId);
+
+    // 若背包沒有同款物品且 18 格已滿，才無法放入
+    if (!alreadyExists && stacked.length >= TOTAL_SLOTS) return false;
+
     current.push(itemId);
     saveBagItems(current);
     renderGrid();
@@ -101,6 +118,7 @@
   window.ElfinBag = {
     catalog: ITEM_CATALOG,
     getItems: loadBagItems,
+    getStackedItems,
     addItem: addItemToBag
   };
 
@@ -126,15 +144,15 @@
     }, 1800);
   }
 
-  /* ================= 5. 渲染 18 個圓形格子 ================= */
+  /* ================= 5. 渲染 18 個圓形格子（相同物品自動堆疊） ================= */
   function renderGrid() {
     const lang = getLang();
-    const items = loadBagItems();
+    const stackedItems = getStackedItems();
     bagGrid.innerHTML = "";
 
     for (let i = 0; i < TOTAL_SLOTS; i++) {
-      const itemId = items[i] || null;
-      const itemData = itemId ? ITEM_CATALOG[itemId] : null;
+      const entry = stackedItems[i] || null;
+      const itemData = entry ? ITEM_CATALOG[entry.id] : null;
 
       const cell = document.createElement("div");
       cell.className = "bag-slot-cell";
@@ -158,6 +176,14 @@
         img.draggable = false;
         slotBtn.appendChild(img);
 
+        // 數量 2（含）以上才在右下角標註數字；1 個不標註
+        if (entry.count >= 2) {
+          const countBadge = document.createElement("span");
+          countBadge.className = "bag-slot-count";
+          countBadge.textContent = String(entry.count);
+          slotBtn.appendChild(countBadge);
+        }
+
         nameEl.textContent = itemData.name[lang] || itemData.name.en;
 
         slotBtn.addEventListener("mouseenter", playHover);
@@ -168,7 +194,7 @@
         });
       } else {
         slotBtn.disabled = true;
-        nameEl.textContent = ""; // 沒物品時保持空白占位
+        nameEl.textContent = "";
       }
 
       cell.appendChild(slotBtn);
@@ -230,9 +256,9 @@
     e.stopPropagation();
     playClick();
 
-    const items = loadBagItems();
-    const itemId = selectedIndex !== null ? items[selectedIndex] : null;
-    const itemData = itemId ? ITEM_CATALOG[itemId] : null;
+    const stackedItems = getStackedItems();
+    const entry = selectedIndex !== null ? stackedItems[selectedIndex] : null;
+    const itemData = entry ? ITEM_CATALOG[entry.id] : null;
     if (itemData) {
       const lang = getLang();
       const itemName = itemData.name[lang] || itemData.name.en;
