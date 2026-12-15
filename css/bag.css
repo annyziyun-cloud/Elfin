@@ -325,3 +325,26 @@ body.is-standalone {
 .bag-toast[hidden] {
   display: none;
 }
+
+/* ================= 6. 物品堆疊數量標註（>= 2 顯示於右下角） ================= */
+.bag-slot-count {
+  position: absolute;
+  right: -0.15cqw;
+  bottom: -0.15cqw;
+  min-width: 2.35cqw;
+  height: 2.35cqw;
+  padding: 0 0.45cqw;
+  border-radius: 999px;
+  background: #6e4e35;
+  border: 0.18cqw solid #fcf9f2;
+  color: #fcf7ee;
+  font-family: var(--font-hand);
+  font-size: 1.32cqw;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0.18cqw 0.35cqw rgba(48, 30, 16, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
