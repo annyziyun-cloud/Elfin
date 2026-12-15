@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elfin — Mailbox</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=LXGW+WenKai+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mailbox.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/mailbox.js" defer></script>
+</head>
+<body>
+  <main class="mail-stage" id="mailStage" aria-label="Mailbox">
+    <section class="mail-frame" role="dialog" aria-modal="true" aria-label="Mailbox">
+
+      <!-- 右上角固定關閉鈕（無論列表或內文皆直接關閉信箱） -->
+      <button type="button" id="btnCloseMail" class="mail-close-btn" data-i18n-title="mailClose">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 8 L24 24 M24 8 L8 24" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- 主內容白框區 -->
+      <div class="mail-paper-shell">
+
+        <!-- 視圖 A：信件列表（可滾動） -->
+        <div class="mail-view mail-list-view" id="mailListView">
+          <div class="mail-list-scroll" id="mailListScroll"></div>
+        </div>
+
+        <!-- 視圖 B：信件內文（可滾動） -->
+        <div class="mail-view mail-detail-view" id="mailDetailView" hidden>
+          <div class="mail-detail-scroll" id="mailDetailScroll">
+            <header class="mail-detail-header">
+              <h2 class="mail-detail-title" id="detailTitle"></h2>
+              <span class="mail-detail-sender" id="detailSender"></span>
+            </header>
+
+            <div class="mail-detail-body" id="detailBody"></div>
+
+            <!-- 隨附物品區（有物品時顯示於右下方，無物品時隱藏） -->
+            <div class="mail-attachments" id="detailAttachments" hidden></div>
+          </div>
+        </div>
+
+        <!-- 底部固定功能列 -->
+        <footer class="mail-footer-bar">
+          <!-- 左側：內文頁專用「返回列表」按鈕 -->
+          <button
+            type="button"
+            id="btnMailBack"
+            class="mail-back-btn"
+            data-i18n-title="mailBack"
+            hidden
+          >
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M17 6 L9 14 L17 22 M10 14 L22 14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="mailBack">Back</span>
+          </button>
+
+          <!-- 右側：一鍵領取／領取物品 ＋ 垃圾桶刪除 -->
+          <div class="mail-footer-right">
+            <button type="button" id="btnMailPrimary" class="mail-claim-btn">
+              Read &amp; Claim All
+            </button>
+
+            <button type="button" id="btnMailTrash" class="mail-trash-btn" data-i18n-title="mailBtnDelete">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <path d="M8 10 H28 M14 10 V7 C14 6 15 5 16 5 H20 C21 5 22 6 22 7 V10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M10 10 L12 29 C12.2 30.5 13.3 31.5 14.8 31.5 H21.2 C22.7 31.5 23.8 30.5 24 29 L26 10 Z" fill="#efe9df" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M15 15 V26 M18 15 V26 M21 15 V26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </footer>
+      </div>
+
+    </section>
+
+    <!-- 提示 Toast -->
+    <div id="mailToast" class="mail-toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
