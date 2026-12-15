@@ -115,7 +115,24 @@ const ELFIN_DICT = {
     mailDeletedToast: "Mail deleted.",
     mailBatchDeletedToast: "Deleted read & claimed mails.",
     mailNoDeletableToast: "No read & claimed mails to delete.",
-    mailEmptyList: "No letters yet."
+    mailEmptyList: "No letters yet.",
+
+    socialClose: "Close",
+    socialBack: "Back",
+    socialTitle: "SOCIAL",
+    socialEmpty: "Empty",
+    socialLabelAffinity: "[Affinity]",
+    socialLabelRelationship: "[Relationship] -",
+    socialLabelFavorites: "[Favorites] -",
+    socialRelFamily: "Family",
+    socialRelAcquaintance: "Acquaintance",
+    socialRelFamiliar: "Familiar",
+    socialRelBestFriend: "Best Friend",
+    socialFavNone: "None",
+    socialFatherName: "<Father - Rowan Damian Sean>",
+    socialFatherDesc: "My father, Rowan Damian Sean, is from the Damian family. A master of elemental magic, he is one of the best offensive mages of his time. After retiring from the Frontier Corps, he married Rose of the Rowan family.",
+    socialMotherName: "<Mother - Rowan Rose>",
+    socialMotherDesc: "My mother, Rowan Rose, is a noble of the Rowan family with a gift for barrier magic. After leaving the Frontier Corps, she married her former comrade, Damian Sean."
   },
   zh: {
     // 封面頁主選單右側中文
@@ -232,7 +249,24 @@ const ELFIN_DICT = {
     mailDeletedToast: "已刪除信件。",
     mailBatchDeletedToast: "已刪除所有已讀且已領取的信件。",
     mailNoDeletableToast: "沒有可刪除的已讀信件。",
-    mailEmptyList: "目前沒有任何信件。"
+    mailEmptyList: "目前沒有任何信件。",
+
+    socialClose: "關閉",
+    socialBack: "返回",
+    socialTitle: "社交",
+    socialEmpty: "空位",
+    socialLabelAffinity: "[好感度]",
+    socialLabelRelationship: "[關係] -",
+    socialLabelFavorites: "[喜好] -",
+    socialRelFamily: "家人",
+    socialRelAcquaintance: "初識",
+    socialRelFamiliar: "熟悉",
+    socialRelBestFriend: "摯友",
+    socialFavNone: "無",
+    socialFatherName: "<父親 - 羅恩·達米安·西恩>",
+    socialFatherDesc: "我的父親，羅恩·達米安·西恩，出身於達米安家族。他精通元素魔法，是當代最頂尖的攻擊型法師之一。自邊境軍團退役後，與羅恩家族的蘿絲結為連理。",
+    socialMotherName: "<母親 - 羅恩·蘿絲>",
+    socialMotherDesc: "我的母親，羅恩·蘿絲，是羅恩家族的貴族，擁有結界魔法的天賦。離開邊境軍團後，與昔日的同袍達米安·西恩結為連理。"
   }
 };
 
