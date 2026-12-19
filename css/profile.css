@@ -1,17 +1,21 @@
 /* ================= 1. 全域變數與歸零設定 ================= */
 :root {
   --bg-fallback: #e6dacb;
-  --card-bg: rgba(248, 242, 232, 0.96);
-  --card-border: rgba(138, 120, 110, 0.24);
-  --ink-primary: #57453a;
-  --ink-muted: #8a786e;
-  --pill-bg: #e5d8c8;
-  --academy-bg: #fffdf9;
-  --polaroid-bg: #f1e5dc;
+  --card-bg-top: #fbf6ee;
+  --card-bg-bottom: #f3eadc;
+  --card-border: rgba(138, 115, 95, 0.32);
+  --card-inner-line: rgba(138, 115, 95, 0.22);
+  --ink-primary: #4e3d32;
+  --ink-muted: #8f7c6f;
+  --pill-bg: #e9dccb;
+  --pill-border: #cbb79e;
+  --polaroid-bg: #f6ede4;
   --tape-green: #8da982;
-  --bar-border: #cfa05d;
-  --bar-fill: #e8b872;
-  --bar-track: rgba(255, 250, 242, 0.85);
+  --bar-border: rgba(176, 134, 82, 0.45);
+  --bar-fill-start: #e8c382;
+  --bar-fill-end: #d59d54;
+  --bar-track: #e6dac8;
+  --task-panel-bg: rgba(235, 224, 208, 0.42);
 }
 
 *,
@@ -63,7 +67,7 @@ body {
 .room-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(68, 52, 42, 0.22);
+  background: rgba(68, 52, 42, 0.24);
   pointer-events: none;
 }
 
@@ -73,11 +77,16 @@ body {
   z-index: 4;
   width: 84%;
   height: 84%;
-  padding: 5.5cqw 5.5cqw 4.5cqw;
-  border-radius: 2.6cqw;
-  background: var(--card-bg);
-  border: 1.5px solid var(--card-border);
-  box-shadow: 0 1.4cqw 3.8cqw rgba(58, 42, 32, 0.22);
+  padding: 5.2cqw 5.5cqw 4.5cqw;
+  border-radius: 2.4cqw;
+  background: linear-gradient(165deg, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+  border: 2px solid var(--card-border);
+  /* 內縮細框線：營造精裝繪本／手帳內頁感 */
+  outline: 1.5px solid var(--card-inner-line);
+  outline-offset: -1.1cqw;
+  box-shadow:
+    0 1.6cqw 4cqw rgba(58, 42, 32, 0.24),
+    inset 0 0 2.5cqw rgba(168, 140, 110, 0.12);
   color: var(--ink-primary);
   display: flex;
   align-items: center;
@@ -86,31 +95,32 @@ body {
 /* 左上返回 / 右上關閉按鈕 */
 .card-nav-btn {
   position: absolute;
-  top: 2.8cqw;
+  top: 2.6cqw;
   z-index: 6;
   width: 3.4cqw;
   height: 3.4cqw;
   border-radius: 50%;
-  border: none;
-  background: transparent;
+  border: 1px solid transparent;
+  background: rgba(233, 220, 203, 0.35);
   color: var(--ink-primary);
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0.82;
+  opacity: 0.85;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .card-nav-btn svg {
-  width: 2.2cqw;
-  height: 2.2cqw;
+  width: 2cqw;
+  height: 2cqw;
 }
 
 .card-nav-btn:hover,
 .card-nav-btn:focus-visible {
   opacity: 1;
-  background: rgba(138, 120, 110, 0.12);
+  background: rgba(218, 200, 178, 0.55);
+  border-color: rgba(138, 115, 95, 0.28);
   transform: scale(1.08);
   outline: none;
 }
@@ -120,11 +130,11 @@ body {
 }
 
 .btn-back {
-  left: 3.2cqw;
+  left: 3cqw;
 }
 
 .btn-close {
-  right: 3.2cqw;
+  right: 3cqw;
 }
 
 /* ================= 4. 雙欄主佈局 ================= */
@@ -132,31 +142,36 @@ body {
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 38% 1fr;
-  gap: 5cqw;
+  grid-template-columns: 39% 1fr;
+  gap: 4.5cqw;
   align-items: center;
 }
 
 /* ================= 5. 左欄：拍立得立繪＋紙膠帶＋姓名 ================= */
 .profile-left {
+  position: relative;
+  height: 88%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2.2cqw;
-  padding-top: 1.5cqw;
+  padding-top: 1cqw;
+  padding-right: 2.2cqw;
+  /* 左右欄之間的淡淡手帳分隔虛線 */
+  border-right: 1.5px dashed rgba(138, 115, 95, 0.24);
 }
 
 .polaroid-wrap {
   position: relative;
-  width: 22.5cqw;
+  width: 22cqw;
   aspect-ratio: 1 / 1.08;
-  transform: rotate(-4.5deg);
+  transform: rotate(-4deg);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .polaroid-wrap:hover {
-  transform: rotate(-2deg) scale(1.015);
+  transform: rotate(-1.5deg) scale(1.015);
 }
 
 /* 頂部綠色點點紙膠帶 */
@@ -179,11 +194,13 @@ body {
 .polaroid-frame {
   width: 100%;
   height: 100%;
-  padding: 0.8cqw;
-  border-radius: 1.2cqw;
+  padding: 0.85cqw;
+  border-radius: 1.1cqw;
   background: var(--polaroid-bg);
-  border: 1px solid rgba(138, 120, 110, 0.16);
-  box-shadow: 0 0.7cqw 1.8cqw rgba(78, 60, 48, 0.12);
+  border: 1px solid rgba(138, 115, 95, 0.22);
+  box-shadow:
+    0 0.8cqw 1.8cqw rgba(78, 60, 48, 0.14),
+    0 0.2cqw 0.4cqw rgba(78, 60, 48, 0.08);
   overflow: hidden;
 }
 
@@ -202,12 +219,14 @@ body {
 
 .player-full-name {
   font-family: "Lora", "Quicksand", "Noto Serif TC", serif;
-  font-size: 1.9cqw;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 1.95cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--ink-primary);
   text-align: center;
   line-height: 1.3;
+  padding-bottom: 0.4cqw;
+  border-bottom: 1.5px solid rgba(138, 115, 95, 0.25);
 }
 
 /* ================= 6. 右欄：身分膠囊、學院、12週進度、任務 ================= */
@@ -215,40 +234,42 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2.2cqw;
-  padding-right: 1.5cqw;
+  gap: 2cqw;
+  padding-right: 1cqw;
 }
 
-/* 年齡與階段膠囊 */
+/* 年齡與階段標籤（加上微立體紙片底邊） */
 .badge-row {
   display: flex;
   align-items: center;
-  gap: 1.6cqw;
+  gap: 1.4cqw;
 }
 
 .info-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 10.5cqw;
-  padding: 0.65cqw 2cqw;
+  min-width: 10cqw;
+  padding: 0.55cqw 1.8cqw;
   border-radius: 999px;
   background: var(--pill-bg);
+  border: 1px solid rgba(168, 142, 116, 0.35);
+  border-bottom: 2.5px solid var(--pill-border);
   color: var(--ink-primary);
-  font-size: 1.55cqw;
+  font-size: 1.48cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
-/* 就讀學院列 */
+/* 就讀學院列：改為「手寫筆記底線」消除表單輸入框感 */
 .academy-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 1.2cqw;
 }
 
 .field-label {
-  font-size: 1.55cqw;
+  font-size: 1.48cqw;
   font-weight: 700;
   color: var(--ink-primary);
   letter-spacing: 0.06em;
@@ -257,17 +278,17 @@ body {
 
 .academy-pill {
   flex: 1;
-  max-width: 26cqw;
-  padding: 0.65cqw 1.8cqw;
-  border-radius: 999px;
-  background: var(--academy-bg);
-  border: 1px solid rgba(138, 120, 110, 0.18);
+  max-width: 24cqw;
+  padding: 0.35cqw 1.2cqw;
+  border-radius: 0.4cqw 0.4cqw 0 0;
+  background: rgba(235, 224, 208, 0.32);
+  border: none;
+  border-bottom: 2px dashed rgba(138, 115, 95, 0.48);
   color: var(--ink-primary);
   font-size: 1.5cqw;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-align: center;
-  box-shadow: 0 0.2cqw 0.6cqw rgba(99, 81, 71, 0.05);
 }
 
 .academy-pill.is-unenrolled {
@@ -275,87 +296,110 @@ body {
   font-style: italic;
 }
 
-/* 12 週進度條 */
+/* 12 週進度條：凹槽立體感 */
 .progress-block {
   display: flex;
   flex-direction: column;
-  gap: 0.7cqw;
-  margin-top: 0.2cqw;
+  gap: 0.65cqw;
 }
 
 .week-text {
-  font-size: 1.2cqw;
+  font-size: 1.25cqw;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--ink-muted);
   letter-spacing: 0.06em;
 }
 
 .progress-track {
   width: 100%;
-  height: 1.8cqw;
+  height: 1.7cqw;
   border-radius: 999px;
   background: var(--bar-track);
   border: 1.5px solid var(--bar-border);
+  box-shadow: inset 0 0.25cqw 0.5cqw rgba(78, 60, 48, 0.14);
   overflow: hidden;
-  padding: 0.15cqw;
+  padding: 0.18cqw;
 }
 
 .progress-fill {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ecc586, var(--bar-fill));
+  background: linear-gradient(90deg, var(--bar-fill-start), var(--bar-fill-end));
+  box-shadow: inset 0 0.15cqw 0.2cqw rgba(255, 255, 255, 0.4);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 基本任務清單 */
+/* 基本任務清單：包進柔和的手帳便籤區塊 */
 .tasks-block {
   display: flex;
   flex-direction: column;
-  gap: 1.1cqw;
-  margin-top: 0.4cqw;
+  gap: 1cqw;
+  margin-top: 0.2cqw;
+  padding: 1.6cqw 2cqw;
+  border-radius: 1.4cqw;
+  background: var(--task-panel-bg);
+  border: 1.5px dashed rgba(138, 115, 95, 0.28);
 }
 
 .tasks-title {
-  margin-bottom: 0.2cqw;
+  margin-bottom: 0.15cqw;
 }
 
 .task-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.05cqw;
+  gap: 1cqw;
 }
 
 .task-item {
   display: flex;
   align-items: center;
-  gap: 1.15cqw;
-  font-size: 1.42cqw;
+  gap: 1.1cqw;
+  font-size: 1.4cqw;
   font-weight: 600;
   color: var(--ink-primary);
   letter-spacing: 0.04em;
   line-height: 1.4;
 }
 
+/* 圓角手繪風核取方塊 */
 .task-box {
+  position: relative;
   flex-shrink: 0;
   width: 1.75cqw;
   height: 1.75cqw;
-  border-radius: 0.22cqw;
-  border: 1.6px solid var(--ink-primary);
-  background: #fffdf9;
+  border-radius: 0.5cqw;
+  border: 2px solid rgba(94, 74, 60, 0.65);
+  background: #fbf6ee;
+  box-shadow: inset 0 0.12cqw 0.25cqw rgba(78, 60, 48, 0.1);
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .task-item.is-done .task-box {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background: var(--tape-green);
+  border-color: #6f8a65;
+  box-shadow: none;
+}
+
+/* 完成狀態自動加上白色打勾符號 */
+.task-item.is-done .task-box::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  top: 14%;
+  width: 32%;
+  height: 58%;
+  border-right: 0.22cqw solid #fbf6ee;
+  border-bottom: 0.22cqw solid #fbf6ee;
+  transform: rotate(40deg);
 }
 
 .task-item.is-done .task-text {
   color: var(--ink-muted);
   text-decoration: line-through;
+  text-decoration-color: rgba(143, 124, 111, 0.65);
   text-decoration-thickness: 1.5px;
 }
 
@@ -365,7 +409,7 @@ body {
   font-style: italic;
   padding: 0.8cqw 1.2cqw;
   border-radius: 0.8cqw;
-  background: rgba(229, 216, 200, 0.36);
+  background: rgba(251, 246, 238, 0.65);
 }
 
 /* ================= 7. 頁面切換轉場遮罩 ================= */
