@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talents - My Elfin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/talents.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/saves.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <script src="js/talents.js" defer></script>
+</head>
+<body>
+  <main class="talents-stage" aria-label="My Elfin 角色能力值頁面">
+
+    <!-- 房間虛化底圖 -->
+    <img
+      class="room-bg-blur"
+      id="roomBgBlur"
+      src="assets/images/room/bg-room-day.jpg"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
+    <div class="room-scrim" aria-hidden="true"></div>
+
+    <!-- 中央手帳卡片 -->
+    <section class="talents-card" aria-labelledby="talentsPageTitle">
+
+      <!-- 左上角：返回 -->
+      <button type="button" class="card-nav-btn btn-back" id="btnBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"></path>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+        </svg>
+      </button>
+
+      <!-- 右上角：關閉 -->
+      <button type="button" class="card-nav-btn btn-close" id="btnClose" aria-label="關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- 卡片頂部標題 -->
+      <header class="talents-header">
+        <h1 class="talents-title" id="talentsPageTitle" data-i18n="talentsTitle">數值</h1>
+        <hr class="talents-divider" aria-hidden="true">
+      </header>
+
+      <!-- 雙欄主內容：左基礎屬性 / 右魔法與特殊天賦 -->
+      <div class="talents-layout">
+
+        <!-- 左欄：基礎屬性（5 項） -->
+        <section class="stats-panel panel-basic" aria-labelledby="basicStatsHeading">
+          <h2 class="section-heading" id="basicStatsHeading" data-i18n="talentsBasicHeading">基礎屬性</h2>
+          <ul class="stat-list" id="basicStatList"></ul>
+        </section>
+
+        <!-- 右欄：魔法天賦（元素、結界、隱藏特殊天賦） -->
+        <section class="stats-panel panel-magic" aria-labelledby="magicStatsHeading">
+          <h2 class="section-heading" id="magicStatsHeading" data-i18n="talentsMagicHeading">魔法天賦</h2>
+          <ul class="stat-list" id="magicStatList"></ul>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 音訊資源：獨立開啟時使用，在 room iframe 內會自動靜音 -->
+  <audio id="talentsBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
