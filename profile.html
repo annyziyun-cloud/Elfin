@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - My Elfin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/profile.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/saves.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</head>
+<body>
+  <main class="profile-stage" aria-label="My Elfin 玩家資料頁面">
+
+    <!-- 房間虛化底圖 -->
+    <img
+      class="room-bg-blur"
+      id="roomBgBlur"
+      src="assets/images/room/bg-room-day.jpg"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
+    <div class="room-scrim" aria-hidden="true"></div>
+
+    <!-- 中央手帳資料卡 -->
+    <section class="profile-card" aria-labelledby="profileFullName">
+
+      <!-- 卡片左上角：返回上一頁 -->
+      <button type="button" class="card-nav-btn btn-back" id="btnBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"></path>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+        </svg>
+      </button>
+
+      <!-- 卡片右上角：關閉並回到房間大廳 -->
+      <button type="button" class="card-nav-btn btn-close" id="btnClose" aria-label="關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- 卡片主要雙欄內容 -->
+      <div class="profile-layout">
+
+        <!-- 左欄：拍立得立繪（與衣櫥換裝連動）＋ 玩家全名 -->
+        <div class="profile-left">
+          <div class="polaroid-wrap">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img
+                class="portrait-img"
+                id="portraitImg"
+                src="assets/images/room/5y/outfit1.png"
+                alt="角色立繪"
+                draggable="false"
+              >
+              <!-- 尚未放入立繪圖檔時的預留提示 -->
+              <div class="portrait-placeholder" id="portraitPlaceholder" hidden>
+                <span>Portrait</span>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="player-full-name" id="profileFullName">Player · 羅溫</h1>
+        </div>
+
+        <!-- 右欄：年齡階段、學院、12週進度條、當輪基本任務 -->
+        <div class="profile-right">
+
+          <!-- 明確歲數與階段膠囊 -->
+          <div class="badge-row">
+            <span class="info-pill" id="ageBadge">5 歲</span>
+            <span class="info-pill" id="stageBadge">第一階段</span>
+          </div>
+
+          <!-- 就讀學院 -->
+          <div class="academy-row">
+            <span class="field-label" id="academyLabel">就讀學院：</span>
+            <span class="academy-pill is-unenrolled" id="academyValue">未入學</span>
+          </div>
+
+          <!-- 階段 12 週進度條 -->
+          <div class="progress-block">
+            <div class="progress-header">
+              <span class="week-text" id="weekText">第 0 / 12 週</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              id="weekProgressBar"
+              aria-valuemin="0"
+              aria-valuemax="12"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill" id="weekProgressFill"></div>
+            </div>
+          </div>
+
+          <!-- 每 2 年（6 週）一輪之基本任務（13歲後自動切換為自由培育期） -->
+          <div class="tasks-block" id="tasksBlock">
+            <h2 class="field-label tasks-title" id="tasksLabel">任務：</h2>
+            <ul class="task-list" id="taskList" aria-label="當前階段基本任務"></ul>
+            <p class="free-stage-note" id="freeStageNote" hidden></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 音訊資源：與主畫面共用設定 -->
+  <audio id="profileBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
