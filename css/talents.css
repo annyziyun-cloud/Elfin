@@ -1,18 +1,12 @@
 /* ================= 1. 全域變數與歸零設定 ================= */
 :root {
   --bg-fallback: #e6dacb;
-  --card-bg: rgba(248, 242, 232, 0.96);
-  --card-border: rgba(138, 120, 110, 0.24);
-  --inset-bg: rgba(235, 224, 210, 0.45);
-  --inset-border: rgba(138, 120, 110, 0.2);
-  --ink-primary: #57453a;
-  --ink-muted: #8a786e;
+  --ink-primary: #4e3b2f;
+  --ink-muted: #8a7667;
   --bonus-ink: #8f6b47;
-  --bonus-bg: rgba(232, 184, 114, 0.22);
+  --bonus-bg: rgba(232, 184, 114, 0.25);
 
   /* 進度條暖水彩色系 */
-  --bar-track: rgba(255, 250, 242, 0.88);
-  --bar-border: rgba(182, 152, 118, 0.55);
   --bar-basic-start: #ecc586;
   --bar-basic-end: #dca458;
   --bar-element-start: #e7a98b;
@@ -76,26 +70,21 @@ body {
   pointer-events: none;
 }
 
-/* ================= 3. 中央手帳卡片容器 ================= */
+/* ================= 3. 中央手繪底圖容器 ================= */
 .talents-card {
   position: relative;
   z-index: 4;
-  width: 84%;
-  height: 84%;
-  padding: 3.6cqw 5.5cqw 4.2cqw;
-  border-radius: 2.6cqw;
-  background: var(--card-bg);
-  border: 1.5px solid var(--card-border);
-  box-shadow: 0 1.4cqw 3.8cqw rgba(58, 42, 32, 0.22);
+  width: 100%;
+  height: 100%;
+  /* ★ 請將下方路徑改成你實際存放去背 bg-talents.png 的位置 */
+  background: url("../assets/images/room/bg-talents.png") center / 100% 100% no-repeat;
   color: var(--ink-primary);
-  display: flex;
-  flex-direction: column;
 }
 
-/* 左上返回 / 右上關閉按鈕 */
+/* 左上返回 / 右上關閉按鈕（與資料頁位置一致） */
 .card-nav-btn {
   position: absolute;
-  top: 2.8cqw;
+  top: 12.2%;
   z-index: 6;
   width: 3.4cqw;
   height: 3.4cqw;
@@ -106,7 +95,7 @@ body {
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0.82;
+  opacity: 0.84;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
 }
@@ -119,7 +108,7 @@ body {
 .card-nav-btn:hover,
 .card-nav-btn:focus-visible {
   opacity: 1;
-  background: rgba(138, 120, 110, 0.12);
+  background: rgba(138, 120, 110, 0.14);
   transform: scale(1.08);
   outline: none;
 }
@@ -129,71 +118,84 @@ body {
 }
 
 .btn-back {
-  left: 3.2cqw;
+  left: 11.2%;
 }
 
 .btn-close {
-  right: 3.2cqw;
+  right: 11.2%;
 }
 
-/* ================= 4. 頂部標題 ================= */
+/* ================= 4. 頂部標題（對齊蝴蝶結上方） ================= */
 .talents-header {
+  position: absolute;
+  top: 13.5%;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9cqw;
-  margin-bottom: 2.4cqw;
 }
 
 .talents-title {
   font-family: "Lora", "Quicksand", "Noto Serif TC", serif;
   font-size: 2.2cqw;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--ink-primary);
 }
 
+/* 隱藏原本的 CSS 分隔線，改用底圖上的手繪蝴蝶結 */
 .talents-divider {
-  border: none;
-  width: 38%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(138, 120, 110, 0.42), transparent);
+  display: none;
 }
 
-/* ================= 5. 雙欄佈局 ================= */
+/* ================= 5. 雙欄定位（貼合底圖左右分區） ================= */
 .talents-layout {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  gap: 4.2cqw;
-  align-items: start;
-  min-height: 0;
+  position: static;
 }
 
 .stats-panel {
+  position: absolute;
   display: flex;
   flex-direction: column;
-  gap: 1.6cqw;
 }
 
+/* 左欄：基礎屬性 */
+.stats-panel:not(.panel-magic) {
+  left: 13.3%;
+  top: 25.8%;
+  width: 37.8%;
+}
+
+/* 右欄：魔法天賦（移除原本 CSS 底框，改貼合底圖虛線框） */
 .panel-magic {
-  padding: 2cqw 2.4cqw 2.4cqw;
-  border-radius: 1.5cqw;
-  background: var(--inset-bg);
-  border: 1px solid var(--inset-border);
+  left: 57.6%;
+  top: 29.6%;
+  width: 26.3%;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
+/* 區塊小標題（對齊粉色與紫色手繪緞帶） */
 .section-heading {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  align-self: flex-start;
-  padding: 0.42cqw 1.45cqw;
-  border-radius: 999px;
-  background: #e5d8c8;
+  justify-content: center;
+  width: 9.4cqw;
+  height: 3.1cqw;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
   color: var(--ink-primary);
   font-size: 1.25cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.panel-magic .section-heading {
+  width: 9.5cqw;
+  height: 3.05cqw;
 }
 
 /* ================= 6. 數值列表與進度條 ================= */
@@ -201,17 +203,24 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.55cqw;
+  /* 避開底圖左側的手繪小圖示，直接對齊進度條起點 */
+  padding-left: 3.6cqw;
+  margin-top: 1.6cqw;
+  gap: 1.05cqw;
 }
 
 .panel-magic .stat-list {
-  gap: 2cqw;
+  padding-left: 3.5cqw;
+  margin-top: 1.55cqw;
+  gap: 1.55cqw;
 }
 
 .stat-row {
+  height: 4.18cqw;
   display: flex;
   flex-direction: column;
-  gap: 0.52cqw;
+  justify-content: flex-end;
+  gap: 0.45cqw;
 }
 
 .stat-top {
@@ -219,10 +228,11 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 1cqw;
+  padding: 0 0.2cqw;
 }
 
 .stat-name {
-  font-size: 1.42cqw;
+  font-size: 1.38cqw;
   font-weight: 700;
   color: var(--ink-primary);
   letter-spacing: 0.06em;
@@ -231,12 +241,12 @@ body {
 .stat-numbers {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.55cqw;
+  gap: 0.5cqw;
 }
 
 .stat-total {
   font-family: "Lora", "Quicksand", serif;
-  font-size: 1.48cqw;
+  font-size: 1.42cqw;
   font-weight: 600;
   color: var(--ink-primary);
   letter-spacing: 0.03em;
@@ -248,22 +258,22 @@ body {
 
 .stat-bonus {
   font-family: "Quicksand", sans-serif;
-  font-size: 1.05cqw;
+  font-size: 1cqw;
   font-weight: 700;
   color: var(--bonus-ink);
   background: var(--bonus-bg);
-  padding: 0.1cqw 0.55cqw;
+  padding: 0.08cqw 0.5cqw;
   border-radius: 999px;
   letter-spacing: 0.02em;
 }
 
-/* 進度條本體 */
+/* 進度條本體：透明底槽，精準疊在底圖的手繪條框內 */
 .stat-track {
   width: 100%;
-  height: 1.05cqw;
+  height: 1.02cqw;
   border-radius: 999px;
-  background: var(--bar-track);
-  border: 1.2px solid var(--bar-border);
+  background: transparent;
+  border: none;
   overflow: hidden;
   padding: 0.1cqw;
 }
