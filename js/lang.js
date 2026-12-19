@@ -174,7 +174,18 @@ const ELFIN_DICT = {
     statElement: "Element",
     statBarrier: "Barrier",
     statSpecialUnknown: "?",
-    statHealing: "Healing"
+    statHealing: "Healing",
+
+    // 商店街（street.html）
+    streetBackRoom: "Back to Room",
+    streetShopDress: "Boutique",
+    streetShopCake: "Bakery",
+    streetShopFlower: "Flower Shop",
+    streetShopDrug: "Potion Shop",
+    streetShopBook: "Library",
+    streetShopForm: "Clinic",
+    streetShopTicket: "Theater",
+    streetShopComingSoon: "{name} is preparing to open!"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -350,7 +361,18 @@ const ELFIN_DICT = {
     statElement: "元素",
     statBarrier: "結界",
     statSpecialUnknown: "?",
-    statHealing: "治癒"
+    statHealing: "治癒",
+
+    // 商店街（street.html）
+    streetBackRoom: "返回房間",
+    streetShopDress: "服裝店",
+    streetShopCake: "甜點店",
+    streetShopFlower: "花店",
+    streetShopDrug: "魔藥店",
+    streetShopBook: "圖書館",
+    streetShopForm: "診所",
+    streetShopTicket: "劇團",
+    streetShopComingSoon: "「{name}」籌備中，敬請期待！"
   }
 };
 
