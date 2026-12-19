@@ -203,15 +203,14 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  /* 避開底圖左側的手繪小圖示，直接對齊進度條起點 */
   padding-left: 3.6cqw;
-  margin-top: 1.6cqw;
+  margin-top: 1.4cqw; /* 原為 1.6cqw，微往上提 */
   gap: 1.05cqw;
 }
 
 .panel-magic .stat-list {
   padding-left: 3.5cqw;
-  margin-top: 1.55cqw;
+  margin-top: 1.35cqw; /* 原為 1.55cqw，微往上提 */
   gap: 1.55cqw;
 }
 
@@ -220,7 +219,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 0.45cqw;
+  gap: 0.85cqw; /* 原為 0.45cqw：拉開文字與進度條的距離，不會影響進度條位置 */
 }
 
 .stat-top {
@@ -316,4 +315,37 @@ body {
 .page-transition-overlay.is-active {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* ================= 8. 英文語系專屬微調 ================= */
+html[lang^="en"] .talents-title {
+  font-size: 2cqw;
+  letter-spacing: 0.08em;
+}
+
+/* 讓 Basic Stats 與 Magic Talents 單行置中於緞帶內 */
+html[lang^="en"] .section-heading {
+  font-size: 0.96cqw;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-align: center;
+}
+
+html[lang^="en"] .panel-magic .section-heading {
+  font-size: 0.92cqw;
+}
+
+/* 縮小英文屬性名稱與數值，並避免 g / p 下緣碰到線 */
+html[lang^="en"] .stat-name {
+  font-size: 1.15cqw;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+html[lang^="en"] .stat-total {
+  font-size: 1.22cqw;
+}
+
+html[lang^="en"] .stat-row {
+  gap: 0.92cqw;
 }
