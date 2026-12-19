@@ -92,7 +92,6 @@ const btnBack = document.getElementById("btnBack");
 const btnClose = document.getElementById("btnClose");
 
 const portraitImg = document.getElementById("portraitImg");
-const portraitPlaceholder = document.getElementById("portraitPlaceholder");
 const profileFullName = document.getElementById("profileFullName");
 
 const ageBadge = document.getElementById("ageBadge");
@@ -110,21 +109,10 @@ if (profileBgm) profileBgm.volume = audioSettings.bgmVolume;
 if (sfxHover) sfxHover.volume = audioSettings.sfxVolume;
 if (sfxClick) sfxClick.volume = audioSettings.sfxVolume;
 
-/* ================= 6. 圖片防破圖保護 ================= */
+/* ================= 6. 背景防破圖保護 ================= */
 if (roomBgBlur) {
   roomBgBlur.addEventListener("error", () => {
     roomBgBlur.style.display = "none";
-  });
-}
-
-if (portraitImg) {
-  portraitImg.addEventListener("error", () => {
-    portraitImg.hidden = true;
-    if (portraitPlaceholder) portraitPlaceholder.hidden = false;
-  });
-  portraitImg.addEventListener("load", () => {
-    portraitImg.hidden = false;
-    if (portraitPlaceholder) portraitPlaceholder.hidden = true;
   });
 }
 
