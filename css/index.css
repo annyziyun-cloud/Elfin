@@ -85,16 +85,23 @@ body {
   opacity: 0.82;
 }
 
-/* ================= 4. 右側主選單三選項（START / SETTINGS / SAVES） ================= */
-.menu-nav {
+/* ================= 4. 左側主選單與雙圖標容器（對應新封面留白） ================= */
+.left-panel {
   position: absolute;
-  top: 47%;
-  left: 69%;
+  top: 41%;
+  left: 11%;
   z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2.2cqw;
+  gap: 3.2cqw;
+}
+
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.1cqw;
 }
 
 .menu-btn {
@@ -114,7 +121,7 @@ body {
 
 .menu-key {
   position: absolute;
-  right: calc(100% + 0.8cqw);
+  right: calc(100% + 0.9cqw);
   width: 3.2cqw;
   height: auto;
   opacity: 0;
@@ -127,7 +134,7 @@ body {
 
 .menu-text {
   display: block;
-  height: 6.1cqw;
+  height: 5.8cqw;
   width: auto;
   user-select: none;
   -webkit-user-drag: none;
@@ -174,15 +181,12 @@ body.lang-zh .menu-zh-label {
   transform: translateX(0.35cqw);
 }
 
-/* ================= 5. 右下角公告與圖鑑雙圖標 ================= */
+/* ================= 5. 主選單正下方：公告與圖鑑雙圖標 ================= */
 .bottom-icons {
-  position: absolute;
-  bottom: 4%;
-  right: 3%;
-  z-index: 4;
   display: flex;
   align-items: center;
-  gap: 1.5cqw;
+  gap: 1.8cqw;
+  padding-left: 0.2cqw;
 }
 
 .icon-btn {
@@ -404,7 +408,6 @@ body.lang-zh .menu-zh-label {
   gap: 0.9cqw;
 }
 
-/* 單筆存檔卡片（有資料） */
 .save-slot {
   display: flex;
   align-items: center;
@@ -423,7 +426,6 @@ body.lang-zh .menu-zh-label {
   border-color: rgba(138, 115, 104, 0.55);
 }
 
-/* 空白存檔卡片（淡色虛線框） */
 .save-slot.is-empty {
   justify-content: center;
   background: rgba(250, 245, 240, 0.48);
@@ -438,7 +440,6 @@ body.lang-zh .menu-zh-label {
   user-select: none;
 }
 
-/* 存檔資訊區 */
 .save-info {
   display: flex;
   flex-direction: column;
@@ -461,7 +462,6 @@ body.lang-zh .menu-zh-label {
   letter-spacing: 0.03em;
 }
 
-/* 操作區（讀取 / 垃圾桶 / 原地刪除確認） */
 .save-actions {
   display: flex;
   align-items: center;
@@ -517,7 +517,6 @@ body.lang-zh .menu-zh-label {
   outline: none;
 }
 
-/* 原地二次刪除確認列 */
 .save-confirm-label {
   font-size: 1.02cqw;
   font-weight: 700;
@@ -554,20 +553,28 @@ body.lang-zh .menu-zh-label {
   transform: translateY(-0.1cqw);
 }
 
-/* ================= 平板與手機專屬：放大主選單字樣（不影響電腦版） ================= */
+/* ================= 9. 平板與手機專屬（維持左側對齊，不影響電腦版） ================= */
 @media (pointer: coarse), (max-width: 1024px) {
+  .left-panel {
+    top: 39%;
+    left: 10.5%;
+    gap: 3.6cqw;
+  }
+
   .menu-nav {
-    top: 44%;
-    left: 65%;
-    gap: 2.8cqw;
+    gap: 2.5cqw;
   }
 
   .menu-text {
-    height: 4.8cqw;
+    height: 5.2cqw;
   }
 
   .menu-key {
-    width: 4.6cqw;
+    width: 4cqw;
     right: calc(100% + 1cqw);
+  }
+
+  .icon-btn img {
+    width: 4.2cqw;
   }
 }
