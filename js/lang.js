@@ -132,7 +132,35 @@ const ELFIN_DICT = {
     socialFatherName: "<Father - Rowan Damian Sean>",
     socialFatherDesc: "My father, Rowan Damian Sean, is from the Damian family. A master of elemental magic, he is one of the best offensive mages of his time. After retiring from the Frontier Corps, he married Rose of the Rowan family.",
     socialMotherName: "<Mother - Rowan Rose>",
-    socialMotherDesc: "My mother, Rowan Rose, is a noble of the Rowan family with a gift for barrier magic. After leaving the Frontier Corps, she married her former comrade, Damian Sean."
+    socialMotherDesc: "My mother, Rowan Rose, is a noble of the Rowan family with a gift for barrier magic. After leaving the Frontier Corps, she married her former comrade, Damian Sean.",
+
+    // 玩家資料頁（profile.html）
+    profileDefaultName: "<Player's Name>",
+    profileSurname: "Rowan",
+    profileAgeFormat: "Age {age}",
+    profileStage1: "Stage 1",
+    profileStage2: "Stage 2",
+    profileStage3: "Stage 3",
+    profileAcademyLabel: "Academy:",
+    profileAcademyNone: "Not Enrolled",
+    profileAcademyElement: "Aurelia Academy of Elements",
+    profileAcademyBarrier: "Aurelia Academy of Barriers",
+    profileAcademyMilitary: "Aurelia Frontier Military Academy",
+    profileWeekFormat: "Week {week} / 12",
+    profileTasksLabel: "Tasks:",
+    profileFreeStageNote: "Stage 3 is free progression with no mandatory tasks.",
+    task_r1_enroll: "Reply to the enrollment letter and choose an academy.",
+    task_r1_uniform: "Purchase an academy uniform at the boutique.",
+    task_r1_schedule: "Plan and complete one weekly schedule.",
+    task_r2_allowance: "Spin the allowance wheel once.",
+    task_r2_use_item: "Buy and use one item from the shopping street.",
+    task_r2_exam: "Register for a basic course examination.",
+    task_r3_transfer: "Reply to the re-evaluation letter to transfer or stay.",
+    task_r3_bakery: "Complete one internship shift at the bakery.",
+    task_r3_gifts: "Give 2 gifts to characters you have met.",
+    task_r4_bonds: "Reach 4 hearts with 2 non-parent characters.",
+    task_r4_shop10: "Make 10 total purchases on the shopping street.",
+    task_r4_cert: "Earn any 1 academic or specialization certificate."
   },
   zh: {
     // 封面頁主選單右側中文
@@ -266,7 +294,35 @@ const ELFIN_DICT = {
     socialFatherName: "<父親 - 羅恩·達米安·西恩>",
     socialFatherDesc: "我的父親，羅恩·達米安·西恩，出身於達米安家族。他精通元素魔法，是當代最頂尖的攻擊型法師之一。自邊境軍團退役後，與羅恩家族的蘿絲結為連理。",
     socialMotherName: "<母親 - 羅恩·蘿絲>",
-    socialMotherDesc: "我的母親，羅恩·蘿絲，是羅恩家族的貴族，擁有結界魔法的天賦。離開邊境軍團後，與昔日的同袍達米安·西恩結為連理。"
+    socialMotherDesc: "我的母親，羅恩·蘿絲，是羅恩家族的貴族，擁有結界魔法的天賦。離開邊境軍團後，與昔日的同袍達米安·西恩結為連理。",
+
+    // 玩家資料頁（profile.html）
+    profileDefaultName: "<玩家姓名>",
+    profileSurname: "羅溫",
+    profileAgeFormat: "{age} 歲",
+    profileStage1: "第一階段",
+    profileStage2: "第二階段",
+    profileStage3: "第三階段",
+    profileAcademyLabel: "就讀學院：",
+    profileAcademyNone: "未入學",
+    profileAcademyElement: "奧蕾莉亞元素學院",
+    profileAcademyBarrier: "奧蕾莉亞結界學院",
+    profileAcademyMilitary: "奧蕾莉亞邊境軍校",
+    profileWeekFormat: "第 {week} / 12 週",
+    profileTasksLabel: "任務：",
+    profileFreeStageNote: "第三階段為自由培育期，無強制基本任務。",
+    task_r1_enroll: "回覆入學信件並選擇就讀學院。",
+    task_r1_uniform: "至服裝店購買學院服。",
+    task_r1_schedule: "安排日程並執行一輪。",
+    task_r2_allowance: "抽取一次零用錢轉盤。",
+    task_r2_use_item: "於商店街購買並使用一件商品。",
+    task_r2_exam: "報名一次基礎課程考核。",
+    task_r3_transfer: "回覆二次測驗信件，確認轉學或留校。",
+    task_r3_bakery: "前往甜點店完成一次實習。",
+    task_r3_gifts: "送出 2 份禮物給認識的角色。",
+    task_r4_bonds: "與 2 名（父母以外的）角色好感度達 4 心。",
+    task_r4_shop10: "於商店街累計購買物品達 10 次。",
+    task_r4_cert: "取得任 1 份學業證書。"
   }
 };
 
