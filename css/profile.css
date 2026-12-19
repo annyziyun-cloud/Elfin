@@ -187,15 +187,15 @@ body {
   overflow: hidden;
 }
 
-/* 放大對焦頭部與上半身，自然裁切下半部 */
+/* 角色資料圖片 */
 .portrait-img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transform: scale(1.65);
-  transform-origin: center 16%;
+  transform: translateY(-10%) scale(1.3);
+  transform-origin: center 25%;
   user-select: none;
   -webkit-user-drag: none;
 }
