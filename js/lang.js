@@ -129,10 +129,10 @@ const ELFIN_DICT = {
     socialRelFamiliar: "Familiar",
     socialRelBestFriend: "Best Friend",
     socialFavNone: "None",
-    socialFatherName: "<Father - Rowan Damian Sean>",
-    socialFatherDesc: "My father, Rowan Damian Sean, is from the Damian family. A master of elemental magic, he is one of the best offensive mages of his time. After retiring from the Frontier Corps, he married Rose of the Rowan family.",
-    socialMotherName: "<Mother - Rowan Rose>",
-    socialMotherDesc: "My mother, Rowan Rose, is a noble of the Rowan family with a gift for barrier magic. After leaving the Frontier Corps, she married her former comrade, Damian Sean.",
+    socialFatherName: "<Father - Sean Damian Rowan>",
+    socialFatherDesc: "My father, Sean Damian Rowan, is from the Damian family. A master of elemental magic, he is one of the best offensive mages of his time. After retiring from the Frontier Corps, he married Rose of the Rowan family.",
+    socialMotherName: "<Mother - Rose Rowan>",
+    socialMotherDesc: "My mother, Rose Rowan, is a noble of the Rowan family with a gift for barrier magic. After leaving the Frontier Corps, she married her former comrade, Sean Damian.",
 
     // 玩家資料頁（profile.html）
     profileDefaultName: "<Player's Name>",
