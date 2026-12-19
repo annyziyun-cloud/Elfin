@@ -194,7 +194,7 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transform: translateY(-24%) scale(1);
+  transform: translateY(-15%) scale(1);
   transform-origin: center center;
   user-select: none;
   -webkit-user-drag: none;
