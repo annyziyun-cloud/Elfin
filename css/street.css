@@ -1,0 +1,260 @@
+/* ================= 1. 全域變數與歸零設定 ================= */
+:root {
+  --bg-fallback: #e6dacb;
+  --ink-primary: #57453a;
+  --ink-muted: #8a786e;
+  --pill-bg: rgba(250, 245, 236, 0.92);
+  --pill-border: rgba(138, 120, 110, 0.28);
+  --shop-card-bg: rgba(250, 245, 237, 0.9);
+  --shop-card-hover: rgba(255, 252, 246, 0.98);
+  --gold-accent: #d9a44e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-fallback);
+  font-family: "Quicksand", "jf open 粉圓體", "Noto Sans TC", sans-serif;
+  display: grid;
+  place-items: center;
+}
+
+/* ================= 2. 自適應 16:9 舞台與街景底圖 ================= */
+.street-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  container-type: inline-size;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #f5ece0, #d8c7b3);
+}
+
+.street-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 邊緣微暗角，讓兩側按鈕與頂部 HUD 更清晰 */
+.street-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(64, 48, 38, 0.22) 0%,
+    rgba(64, 48, 38, 0) 24%,
+    rgba(64, 48, 38, 0) 76%,
+    rgba(64, 48, 38, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+/* ================= 3. 頂部 HUD（左上金幣 / 右上返回房間） ================= */
+.street-hud {
+  position: absolute;
+  top: 2.2cqw;
+  left: 2.6cqw;
+  right: 2.6cqw;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gold-pill,
+.btn-back-room {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75cqw;
+  padding: 0.55cqw 1.4cqw;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1.5px solid var(--pill-border);
+  box-shadow: 0 0.45cqw 1.2cqw rgba(58, 42, 32, 0.16);
+  color: var(--ink-primary);
+}
+
+.gold-coin {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f2cf84, var(--gold-accent));
+  color: #fffdf8;
+  font-family: "Lora", serif;
+  font-size: 1.15cqw;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 -0.12cqw 0.25cqw rgba(120, 78, 20, 0.25);
+}
+
+.gold-value {
+  font-family: "Lora", "Quicksand", serif;
+  font-size: 1.45cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  min-width: 3.2cqw;
+}
+
+.btn-back-room {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.28cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-back-room:hover,
+.btn-back-room:focus-visible {
+  background: var(--shop-card-hover);
+  transform: translateY(-0.15cqw);
+  box-shadow: 0 0.65cqw 1.5cqw rgba(58, 42, 32, 0.22);
+  outline: none;
+}
+
+.btn-back-room:active {
+  transform: scale(0.96);
+}
+
+.back-icon {
+  width: 1.75cqw;
+  height: 1.75cqw;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* ================= 4. 兩側商店按鈕列（左 4 右 3） ================= */
+.street-nav {
+  position: absolute;
+  top: 53%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35cqw;
+}
+
+.street-nav-left {
+  left: 2.6cqw;
+}
+
+.street-nav-right {
+  right: 2.6cqw;
+}
+
+.shop-btn {
+  width: 15.8cqw;
+  padding: 0.85cqw 1.25cqw;
+  border-radius: 1.5cqw;
+  background: var(--shop-card-bg);
+  border: 1.5px solid var(--pill-border);
+  box-shadow: 0 0.55cqw 1.4cqw rgba(58, 42, 32, 0.16);
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 1.05cqw;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.street-nav-right .shop-btn {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.shop-btn:hover,
+.shop-btn:focus-visible {
+  background: var(--shop-card-hover);
+  box-shadow: 0 0.8cqw 1.8cqw rgba(58, 42, 32, 0.24);
+  outline: none;
+}
+
+.street-nav-left .shop-btn:hover,
+.street-nav-left .shop-btn:focus-visible {
+  transform: translateX(0.45cqw) scale(1.02);
+}
+
+.street-nav-right .shop-btn:hover,
+.street-nav-right .shop-btn:focus-visible {
+  transform: translateX(-0.45cqw) scale(1.02);
+}
+
+.shop-btn:active {
+  transform: scale(0.97);
+}
+
+.shop-icon {
+  flex-shrink: 0;
+  width: 4cqw;
+  height: 4cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 0.18cqw 0.3cqw rgba(78, 56, 42, 0.18));
+  user-select: none;
+}
+
+.shop-name {
+  flex: 1;
+  font-size: 1.38cqw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+}
+
+/* ================= 5. 底部提示 Toast ================= */
+.street-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 3cqw;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 0.75cqw 1.8cqw;
+  border-radius: 999px;
+  background: rgba(87, 69, 58, 0.92);
+  color: #fffdf8;
+  font-size: 1.25cqw;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0.5cqw 1.4cqw rgba(40, 28, 20, 0.26);
+  white-space: nowrap;
+}
+
+/* ================= 6. 頁面切換轉場遮罩 ================= */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(251, 244, 238, 0.96);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-transition-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
