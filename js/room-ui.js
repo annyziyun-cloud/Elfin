@@ -505,7 +505,7 @@
 
   const RoomActions = {
     status: () => openRoomModule("profile.html"),
-    talents: placeholder("roomBtnTalents"),
+    talents: () => openRoomModule("talents.html"),
     friends: () => openRoomModule("social.html"),
     bag: () => openRoomModule("bag.html"),
     allowance: () => openRoomModule("allowance.html"),
