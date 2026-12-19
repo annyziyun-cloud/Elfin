@@ -245,6 +245,17 @@ body.is-standalone {
   pointer-events: none;
 }
 
+/* 爸爸：視覺重心偏左，往右微調 */
+.stamp-portrait-img[src*="dad"] {
+  transform: translateX(-44%);
+}
+
+/* 媽媽：披風向左展開導致本體偏右且偏矮，往左微調並略微放大平衡高度 */
+.stamp-portrait-img[src*="mom"] {
+  height: 102%;
+  transform: translateX(-56%);
+}
+
 .stamp-empty-text {
   font-size: 2.25cqw;
   font-weight: 700;
