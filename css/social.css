@@ -64,12 +64,12 @@ body.is-standalone {
 }
 
 /* 視圖 A（所有角色總覽）背景圖 */
-.social-view:has(.social-carousel) {
+.social-overview {
   background: url("../assets/images/room/bg-social.png") center / 100% 100% no-repeat;
 }
 
 /* 視圖 B（單一角色詳情）背景圖 */
-.social-view:has(.detail-layout) {
+.social-detail {
   background: url("../assets/images/room/bg-social2.png") center / 100% 100% no-repeat;
 }
 
