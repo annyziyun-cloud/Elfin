@@ -306,7 +306,7 @@ if (savesList) {
   });
 }
 
-/* ================= 7. 主選單與右下角圖標互動 ================= */
+/* ================= 7. 主選單與功能圖標互動 ================= */
 menuButtons.forEach((btn) => {
   btn.addEventListener("mouseenter", playHoverSound);
 
