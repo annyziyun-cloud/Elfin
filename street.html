@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Street - My Elfin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/street.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/saves.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <script src="js/street.js" defer></script>
+</head>
+<body>
+  <main class="street-stage" aria-label="My Elfin 商店街">
+
+    <!-- 商店街背景 -->
+    <img
+      class="street-bg"
+      id="streetBg"
+      src="assets/images/street/bg-street.jpg"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
+    <div class="street-vignette" aria-hidden="true"></div>
+
+    <!-- 頂部 HUD：左上金幣 / 右上返回房間 -->
+    <header class="street-hud">
+      <div class="gold-pill" aria-label="目前持有金幣">
+        <span class="gold-coin" aria-hidden="true">G</span>
+        <span class="gold-value" id="streetGoldValue">0</span>
+      </div>
+
+      <button
+        type="button"
+        class="btn-back-room"
+        id="btnBackRoom"
+        data-i18n-title="streetBackRoom"
+        aria-label="返回房間"
+      >
+        <img
+          src="assets/images/icon-back.png"
+          alt=""
+          class="back-icon"
+          draggable="false"
+        >
+        <span class="back-label" data-i18n="streetBackRoom">返回房間</span>
+      </button>
+    </header>
+
+    <!-- 兩側整齊商店按鈕列（左 4 右 3） -->
+    <nav class="street-nav street-nav-left" id="streetNavLeft" aria-label="商店街左側店鋪"></nav>
+    <nav class="street-nav street-nav-right" id="streetNavRight" aria-label="商店街右側店鋪"></nav>
+
+    <!-- 底部提示 Toast -->
+    <div class="street-toast" id="streetToast" role="status" aria-live="polite" hidden></div>
+
+  </main>
+
+  <!-- 音訊資源：與主畫面共用設定 -->
+  <audio id="streetBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
