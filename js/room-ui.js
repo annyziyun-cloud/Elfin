@@ -513,7 +513,18 @@
     schedule: placeholder("roomBtnSchedule"),
     diary: placeholder("roomBtnDiary"),
     mailbox: () => openRoomModule("mailbox.html"),
-    outing: placeholder("roomBtnOuting"),
+    outing: () => {
+      if (dom.bgm) {
+        try {
+          sessionStorage.setItem("bgmTime", String(dom.bgm.currentTime || 0));
+        } catch (err) {}
+      }
+      if (window.ElfinTransition && typeof window.ElfinTransition.go === "function") {
+        window.ElfinTransition.go("street.html");
+      } else {
+        window.location.href = "street.html";
+      }
+    },
     settings: openSettingsModal,
     openModule: openRoomModule,
     closeModule: closeRoomModule,
