@@ -9,12 +9,6 @@
 
 :root {
   --wood-dark: #6b4b32;
-  --wood-bar: #6e4e35;
-  --paper-outer: #fbf6ec;
-  --paper-inner: #e6e0d6;
-  --row-filled: #9e8170;
-  --row-filled-hover: #8f7261;
-  --row-empty: #ebe5dc;
   --cream-btn: #f4dfae;
   --cream-btn-hover: #f9e8bf;
   --ink-dark: #4a3525;
@@ -49,58 +43,63 @@ body.is-standalone {
   place-items: center;
 }
 
-/* ================= 2. 深木色外框與白底主體 ================= */
+/* ================= 2. 16:9 滿版手繪紙張背景 ================= */
 .mail-frame {
   position: relative;
-  width: 86cqw;
-  height: 86%;
-  padding: 4.2cqw 5.6cqw 0 3.6cqw;
-  background: var(--wood-dark);
-  border-radius: 3.4cqw;
-  box-shadow: 0 1.4cqw 3.4cqw rgba(36, 22, 12, 0.42);
+  width: 100%;
+  height: 100%;
+  /* 內距避開紙張四周水彩邊緣、葉子與右上關閉鈕 */
+  padding: 9.2cqw 12.2cqw 6.2cqw;
+  background: url("../assets/images/room/bg-bag.png") center / 100% 100% no-repeat;
+  border-radius: 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
 }
 
-/* 右上角固定關閉鈕 */
+/* 右上角固定關閉鈕（與其他頁面統一座標） */
 .mail-close-btn {
   position: absolute;
-  top: 1.8cqw;
-  right: 1.4cqw;
+  top: 12.2%;
+  right: 11.2%;
   width: 3.4cqw;
   height: 3.4cqw;
+  border-radius: 50%;
   border: none;
   background: transparent;
-  color: #f8f1e4;
+  color: var(--ink-dark);
   cursor: pointer;
   display: grid;
   place-items: center;
   z-index: 20;
-  transition: transform 0.16s ease, opacity 0.16s ease;
+  opacity: 0.84;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 
 .mail-close-btn svg {
-  width: 2.5cqw;
-  height: 2.5cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
   stroke: currentColor;
-  stroke-width: 4.2;
+  stroke-width: 3.2;
 }
 
 .mail-close-btn:hover {
-  transform: scale(1.12);
+  opacity: 1;
+  background: rgba(138, 120, 110, 0.14);
+  transform: scale(1.08);
 }
 
 .mail-close-btn:active {
   transform: scale(0.94);
 }
 
-/* 內層米白框（含主內容與底部深棕功能列） */
+/* 內層容器改為透明，直接透出手繪紙張底圖 */
 .mail-paper-shell {
   width: 100%;
   height: 100%;
-  background: var(--paper-outer);
-  border-radius: 0.6cqw 0.6cqw 0 0;
-  padding: 1.5cqw 1.5cqw 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -109,7 +108,7 @@ body.is-standalone {
 .mail-view {
   flex: 1;
   min-height: 0;
-  background: var(--paper-inner);
+  background: transparent;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -126,17 +125,17 @@ body.is-standalone {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: var(--wood-dark) #f6ecd5;
+  scrollbar-color: var(--wood-dark) rgba(246, 236, 213, 0.6);
 }
 
 .mail-list-scroll::-webkit-scrollbar,
 .mail-detail-scroll::-webkit-scrollbar {
-  width: 0.9cqw;
+  width: 0.75cqw;
 }
 
 .mail-list-scroll::-webkit-scrollbar-track,
 .mail-detail-scroll::-webkit-scrollbar-track {
-  background: #f6ecd5;
+  background: rgba(246, 236, 213, 0.55);
   border-radius: 999px;
 }
 
@@ -144,24 +143,25 @@ body.is-standalone {
 .mail-detail-scroll::-webkit-scrollbar-thumb {
   background: var(--wood-dark);
   border-radius: 999px;
-  border: 0.16cqw solid #f6ecd5;
+  border: 0.14cqw solid #f6ecd5;
 }
 
-/* ================= 4. 視圖 A：信件列表 ================= */
+/* ================= 4. 視圖 A：信件列表（手繪信件條） ================= */
 .mail-list-scroll {
-  padding: 0.85cqw;
+  padding: 0.4cqw 0.6cqw;
   display: flex;
   flex-direction: column;
-  gap: 0.7cqw;
+  gap: 0.35cqw;
 }
 
 .mail-row {
   position: relative;
   width: 100%;
-  min-height: 5.1cqw;
-  padding: 0 2.2cqw;
+  min-height: 5.4cqw;
+  padding: 0 3.2cqw;
   border: none;
-  border-radius: 0.35cqw;
+  border-radius: 0;
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -170,25 +170,27 @@ body.is-standalone {
   text-align: left;
 }
 
+/* 有信件（未讀／已收信）欄位：套用 icon-letter2.png */
 .mail-row.is-filled {
-  background: var(--row-filled);
+  background: url("../assets/images/room/icon-letter2.png") center / 100% 100% no-repeat;
   color: var(--ink-light);
   cursor: pointer;
-  transition: background-color 0.16s ease, transform 0.12s ease;
+  transition: filter 0.16s ease, transform 0.12s ease;
 }
 
 .mail-row.is-filled:hover {
-  background: var(--row-filled-hover);
+  filter: brightness(0.95);
   transform: translateX(0.2cqw);
 }
 
+/* 空白欄位：套用 icon-letter.png */
 .mail-row.is-empty {
-  background: var(--row-empty);
+  background: url("../assets/images/room/icon-letter.png") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
 .mail-row-title {
-  font-size: 1.95cqw;
+  font-size: 1.9cqw;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -197,7 +199,7 @@ body.is-standalone {
 }
 
 .mail-row-sender {
-  font-size: 1.78cqw;
+  font-size: 1.72cqw;
   font-weight: 600;
   opacity: 0.95;
   white-space: nowrap;
@@ -207,18 +209,18 @@ body.is-standalone {
 /* 未讀紅色圓點 */
 .mail-unread-dot {
   position: absolute;
-  top: 0.55cqw;
-  left: 0.65cqw;
+  top: 0.85cqw;
+  left: 1.55cqw;
   width: 1.15cqw;
   height: 1.15cqw;
   border-radius: 50%;
   background: #f04848;
-  box-shadow: 0 0 0 0.16cqw rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 0.16cqw rgba(255, 255, 255, 0.82);
 }
 
 /* ================= 5. 視圖 B：信件內文 ================= */
 .mail-detail-scroll {
-  padding: 2.2cqw 2.8cqw 2cqw;
+  padding: 1.6cqw 2.4cqw 1.6cqw;
   display: flex;
   flex-direction: column;
   gap: 1.5cqw;
@@ -307,9 +309,9 @@ body.is-standalone {
 /* ================= 6. 底部固定功能列 ================= */
 .mail-footer-bar {
   flex-shrink: 0;
-  height: 6.2cqw;
-  background: var(--wood-bar);
-  padding: 0 2.2cqw;
+  height: 5.4cqw;
+  background: transparent;
+  padding: 0 1.4cqw;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -320,10 +322,10 @@ body.is-standalone {
   align-items: center;
   gap: 0.45cqw;
   padding: 0.45cqw 1.25cqw;
-  border: 0.16cqw solid rgba(244, 223, 174, 0.65);
+  border: 0.16cqw solid rgba(107, 75, 50, 0.45);
   border-radius: 999px;
-  background: rgba(255, 250, 240, 0.12);
-  color: #faf1df;
+  background: rgba(244, 223, 174, 0.45);
+  color: var(--ink-dark);
   font-family: var(--font-hand);
   font-size: 1.55cqw;
   font-weight: 700;
@@ -341,7 +343,7 @@ body.is-standalone {
 }
 
 .mail-back-btn:hover {
-  background: rgba(255, 250, 240, 0.24);
+  background: rgba(244, 223, 174, 0.78);
   transform: translateX(-0.15cqw);
 }
 
@@ -355,7 +357,7 @@ body.is-standalone {
 .mail-claim-btn {
   min-width: 15.5cqw;
   padding: 0.55cqw 1.9cqw;
-  border: none;
+  border: 0.14cqw solid rgba(107, 75, 50, 0.32);
   border-radius: 999px;
   background: var(--cream-btn);
   color: var(--ink-dark);
@@ -364,7 +366,7 @@ body.is-standalone {
   font-weight: 700;
   letter-spacing: 0.03em;
   cursor: pointer;
-  box-shadow: 0 0.25cqw 0.6cqw rgba(32, 18, 8, 0.25);
+  box-shadow: 0 0.22cqw 0.55cqw rgba(58, 38, 22, 0.16);
   transition: background-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
 }
 
