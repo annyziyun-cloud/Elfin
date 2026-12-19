@@ -44,15 +44,16 @@ body.is-standalone {
   place-items: center;
 }
 
-/* ================= 2. 置中米色大卡片 ================= */
+/* ================= 2. 16:9 滿版手繪紙張背景 ================= */
 .wardrobe-card {
   position: relative;
-  width: 84cqw;
-  height: 84%;
-  padding: 6.2cqw 3.8cqw 3.4cqw;
-  background: var(--card-bg);
-  border-radius: 3.4cqw;
-  box-shadow: 0 1.4cqw 3.4cqw rgba(42, 26, 14, 0.34);
+  width: 100%;
+  height: 100%;
+  /* 加上原本 84% 卡片外圍的留白，讓內部的 4 個拱門框與按鈕維持原尺寸與位置 */
+  padding: 10.7cqw 11.8cqw 7.9cqw;
+  background: url("../assets/images/room/bg-bag.png") center / 100% 100% no-repeat;
+  border-radius: 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -60,33 +61,36 @@ body.is-standalone {
   gap: 2.2cqw;
 }
 
-/* 右上角純 SVG 關閉鈕 */
+/* 右上角純 SVG 關閉鈕（與其他頁面統一座標） */
 .wardrobe-close-btn {
   position: absolute;
-  top: 2.1cqw;
-  right: 2.4cqw;
-  width: 3.6cqw;
-  height: 3.6cqw;
+  top: 12.2%;
+  right: 11.2%;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
   border: none;
   background: transparent;
-  color: #544132;
+  color: #4a3525;
   cursor: pointer;
   display: grid;
   place-items: center;
   z-index: 15;
-  transition: transform 0.16s ease, color 0.16s ease;
+  opacity: 0.84;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 
 .wardrobe-close-btn svg {
-  width: 2.8cqw;
-  height: 2.8cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
   stroke: currentColor;
-  stroke-width: 4.2;
+  stroke-width: 3.2;
 }
 
 .wardrobe-close-btn:hover {
-  color: #2c1e14;
-  transform: scale(1.12);
+  opacity: 1;
+  background: rgba(138, 120, 110, 0.14);
+  transform: scale(1.08);
 }
 
 .wardrobe-close-btn:active {
