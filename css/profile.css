@@ -22,6 +22,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   width: 100%;
@@ -175,7 +179,7 @@ body {
 .polaroid-frame {
   width: 100%;
   height: 100%;
-  padding: 1.4cqw;
+  padding: 0.8cqw;
   border-radius: 1.2cqw;
   background: var(--polaroid-bg);
   border: 1px solid rgba(138, 120, 110, 0.16);
@@ -185,10 +189,14 @@ body {
   overflow: hidden;
 }
 
+/* 放大對焦頭部與上半身，自然裁切下半部 */
 .portrait-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.65);
+  transform-origin: center 16%;
   user-select: none;
   -webkit-user-drag: none;
 }
