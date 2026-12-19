@@ -133,12 +133,14 @@ body.is-standalone {
   position: relative;
   width: 9.4cqw;
   height: 9.4cqw;
-  border-radius: 0; /* 拿掉圓角裁切，避免切到手繪不規則邊緣 */
+  border-radius: 0;
   border: none;
+  outline: none;
+  background-color: transparent; /* ★ 補上這行，移除按鈕預設的方形白底 */
   background-image: url("../assets/images/room/icon-option.png");
   background-repeat: no-repeat;
-  background-position: 49% 53%; /* 對準原圖圓圈的中心點 */
-  background-size: 265% auto;   /* 放大約 2.65 倍讓圓圈剛好撐滿 9.4cqw */
+  background-position: 49% 53%;
+  background-size: 265% auto;
   box-shadow: none;
   display: grid;
   place-items: center;
