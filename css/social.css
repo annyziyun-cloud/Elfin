@@ -10,9 +10,6 @@
 :root {
   --ink-dark: #4a3525;
   --ink-soft: #644b38;
-  --card-bg: #f6eedf;
-  --stamp-brown: #7a4f25;
-  --stamp-paper: #ebe7e0;
   --heart-filled: #d64937;
   --heart-empty: #5c4332;
   --font-hand: "Caveat", "LXGW WenKai TC", cursive, sans-serif;
@@ -45,106 +42,107 @@ body.is-standalone {
   place-items: center;
 }
 
-/* ================= 2. 置中米色大卡片 ================= */
+/* ================= 2. 16:9 滿版容器與雙背景切換 ================= */
 .social-card {
   position: relative;
-  width: 84cqw;
-  height: 84%;
-  padding: 2.6cqw 3.4cqw 3.2cqw;
-  background: var(--card-bg);
-  border-radius: 3.4cqw;
-  box-shadow: 0 1.4cqw 3.4cqw rgba(42, 26, 14, 0.34);
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .social-view {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
 .social-view[hidden] {
   display: none;
 }
 
-/* 右上角關閉鈕 */
+/* 視圖 A（所有角色總覽）背景圖 */
+.social-view:has(.social-carousel) {
+  /* ★ 請確認去背後的檔名與路徑（留意拼字是否為 bg-social.png） */
+  background: url("../assets/images/ui/bg-social.png") center / 100% 100% no-repeat;
+}
+
+/* 視圖 B（單一角色詳情）背景圖 */
+.social-view:has(.detail-layout) {
+  /* ★ 請確認去背後的檔名與路徑 */
+  background: url("../assets/images/ui/bg-social2.png") center / 100% 100% no-repeat;
+}
+
+/* 右上角關閉鈕（與資料頁、數值頁統一座標） */
 .social-close-btn {
   position: absolute;
-  top: 2cqw;
-  right: 2.3cqw;
-  width: 3.6cqw;
-  height: 3.6cqw;
+  top: 12.2%;
+  right: 11.2%;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
   border: none;
   background: transparent;
-  color: #544132;
+  color: var(--ink-dark);
   cursor: pointer;
   display: grid;
   place-items: center;
   z-index: 20;
-  transition: transform 0.16s ease, color 0.16s ease;
+  opacity: 0.84;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 
 .social-close-btn svg {
-  width: 2.7cqw;
-  height: 2.7cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
   stroke: currentColor;
-  stroke-width: 4.2;
+  stroke-width: 3.2;
 }
 
 .social-close-btn:hover {
-  color: #2c1e14;
-  transform: scale(1.12);
+  opacity: 1;
+  background: rgba(138, 120, 110, 0.14);
+  transform: scale(1.08);
 }
 
 .social-close-btn:active {
   transform: scale(0.94);
 }
 
-/* ================= 3. 視圖 A：標題裝飾與 3 格輪播 ================= */
+/* ================= 3. 視圖 A：標題與 3 格手繪郵票輪播 ================= */
+/* 隱藏原本的 SVG 裝飾，改用底圖上的手繪藤蔓與紙飛機 */
+.deco-stars,
+.deco-vine,
+.deco-plane {
+  display: none;
+}
+
 .social-header {
+  position: absolute;
+  top: 12.6%;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.4cqw;
-  padding: 0 3.2cqw 1.4cqw 0.4cqw;
-  flex-shrink: 0;
-}
-
-.deco-stars {
-  width: 4.2cqw;
-  height: 3.6cqw;
-  flex-shrink: 0;
-}
-
-.deco-vine {
-  width: 14cqw;
-  height: 2.2cqw;
-  flex-shrink: 0;
-}
-
-.deco-vine.is-flipped {
-  transform: scaleX(-1);
-}
-
-.deco-plane {
-  width: 4.4cqw;
-  height: 3.6cqw;
-  flex-shrink: 0;
 }
 
 .social-title {
-  font-size: 3.1cqw;
+  font-size: 2.8cqw;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #463324;
+  color: var(--ink-dark);
   line-height: 1;
 }
 
 .social-carousel {
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  left: 10.2%;
+  right: 10.2%;
+  top: 22%;
+  bottom: 14.5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -156,7 +154,7 @@ body.is-standalone {
   height: 3.6cqw;
   border: none;
   background: transparent;
-  color: #9e816b;
+  color: #8c6d56;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -170,12 +168,12 @@ body.is-standalone {
 }
 
 .page-arrow-btn:hover:not(:disabled) {
-  color: #6b4b32;
+  color: var(--ink-dark);
   transform: scale(1.14);
 }
 
 .page-arrow-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: default;
 }
 
@@ -188,25 +186,14 @@ body.is-standalone {
   align-items: stretch;
 }
 
-/* ================= 4. 郵票波浪花邊相框（總覽與詳情共用） ================= */
+/* ================= 4. 互動手繪郵票框（總覽頁使用 icon-frame.png） ================= */
 .stamp-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 1.1cqw;
-  background-color: var(--stamp-brown);
-  /* 四邊郵票鋸齒波浪效果 */
-  background-image:
-    radial-gradient(circle at 0.55cqw 0, var(--card-bg) 0.32cqw, transparent 0.34cqw),
-    radial-gradient(circle at 0.55cqw 100%, var(--card-bg) 0.32cqw, transparent 0.34cqw),
-    radial-gradient(circle at 0 0.55cqw, var(--card-bg) 0.32cqw, transparent 0.34cqw),
-    radial-gradient(circle at 100% 0.55cqw, var(--card-bg) 0.32cqw, transparent 0.34cqw);
-  background-size:
-    1.1cqw 100%,
-    1.1cqw 100%,
-    100% 1.1cqw,
-    100% 1.1cqw;
-  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  padding: 1.35cqw 1.25cqw;
+  /* ★ 請將路徑改成你實際存放去背 icon-frame.png 的位置 */
+  background: url("../assets/images/ui/icon-frame.png") center / 100% 100% no-repeat;
   display: flex;
   border: none;
   font-family: var(--font-hand);
@@ -219,16 +206,14 @@ body.is-standalone {
 
 .stamp-frame.is-clickable:hover {
   transform: translateY(-0.35cqw);
-  filter: drop-shadow(0 0.55cqw 0.9cqw rgba(68, 44, 24, 0.22));
+  filter: drop-shadow(0 0.55cqw 0.85cqw rgba(68, 44, 24, 0.22));
 }
 
 .stamp-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: var(--stamp-paper);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.75) 0.14cqw, transparent 0.16cqw);
-  background-size: 1.35cqw 1.35cqw;
+  background: transparent;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -257,108 +242,125 @@ body.is-standalone {
 }
 
 .stamp-empty-text {
-  font-size: 2.25cqw;
+  font-size: 2.2cqw;
   font-weight: 700;
-  color: #544132;
+  color: #6b5442;
   letter-spacing: 0.08em;
 }
 
-/* ================= 5. 視圖 B：角色詳細檔案 ================= */
+/* ================= 5. 視圖 B：角色詳細檔案（對齊 bg-social2.png） ================= */
 .social-back-btn {
   position: absolute;
-  top: 2cqw;
-  left: 2.5cqw;
-  width: 3.8cqw;
+  top: 12.2%;
+  left: 11.2%;
+  width: 3.4cqw;
   height: 3.4cqw;
+  border-radius: 50%;
   border: none;
   background: transparent;
-  color: #6b4b32;
+  color: var(--ink-dark);
   cursor: pointer;
   display: grid;
   place-items: center;
   z-index: 20;
-  transition: transform 0.16s ease, color 0.16s ease;
+  opacity: 0.84;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 
 .social-back-btn svg {
-  width: 3cqw;
-  height: 2.6cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
 }
 
 .social-back-btn:hover {
-  color: #3d2817;
-  transform: translateX(-0.2cqw);
+  opacity: 1;
+  background: rgba(138, 120, 110, 0.14);
+  transform: scale(1.08);
 }
 
 .detail-layout {
+  position: static;
   width: 100%;
   height: 100%;
-  padding: 4.4cqw 2.4cqw 1.2cqw;
-  display: grid;
-  grid-template-columns: 22.5cqw 1fr;
-  gap: 3.8cqw;
-  align-items: center;
+  padding: 0;
 }
 
+/* 詳情頁左側立繪：直接對齊 bg-social2 畫好的郵票框，不重複顯示 icon-frame */
 .detail-stamp {
-  height: 33.5cqw;
+  position: absolute;
+  left: 15.1%;
+  top: 24.4%;
+  width: 20%;
+  height: 56.5%;
+  padding: 0;
+  background: none;
 }
 
+/* 右側文字介紹區 */
 .detail-info {
-  height: 33.5cqw;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.4cqw 0;
+  position: static;
 }
 
 .detail-name {
-  font-size: 2.35cqw;
+  position: absolute;
+  left: 40%;
+  top: 22.5%;
+  width: 45%;
+  font-size: 2.25cqw;
   font-weight: 700;
-  color: #4a3525;
+  color: var(--ink-dark);
   letter-spacing: 0.04em;
-  margin-bottom: 0.8cqw;
 }
 
 .detail-desc {
-  flex: 1;
-  font-size: 1.58cqw;
+  position: absolute;
+  left: 40%;
+  top: 30%;
+  width: 46%;
+  height: 26%;
+  font-size: 1.5cqw;
   font-weight: 600;
-  line-height: 1.55;
-  color: #5a4332;
-  padding-right: 1.2cqw;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  padding-right: 0.8cqw;
   overflow-y: auto;
 }
 
+/* 右下角好感度、關係、喜好（對齊底圖兩條手繪緞帶） */
 .detail-stats {
+  position: absolute;
+  left: 40%;
+  top: 60.2%;
+  width: 46%;
   display: flex;
   flex-direction: column;
-  gap: 1.05cqw;
-  margin-top: 1.2cqw;
+  gap: 0.85cqw;
 }
 
 .stat-row {
   display: flex;
   align-items: center;
+  height: 3.55cqw;
   gap: 1.2cqw;
 }
 
 .stat-label {
-  font-size: 1.95cqw;
+  width: 7.4cqw;
+  font-size: 1.75cqw;
   font-weight: 700;
-  color: #4a3525;
+  color: var(--ink-dark);
   white-space: nowrap;
 }
 
 .hearts-row {
   display: flex;
   align-items: center;
-  gap: 0.55cqw;
+  gap: 0.48cqw;
 }
 
 .heart-icon {
-  width: 2.65cqw;
-  height: 2.65cqw;
+  width: 2.4cqw;
+  height: 2.4cqw;
   display: grid;
   place-items: center;
 }
@@ -376,14 +378,15 @@ body.is-standalone {
   color: var(--heart-empty);
 }
 
+/* 移除白底，直接疊在底圖的兩條手繪緞帶中央 */
 .stat-pill {
-  min-width: 16.5cqw;
-  padding: 0.42cqw 1.6cqw;
-  background: #fcfaf5;
-  border-radius: 0.35cqw;
-  font-size: 1.85cqw;
+  width: 24.5cqw;
+  padding: 0 1.4cqw;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1.75cqw;
   font-weight: 700;
-  color: #4a3525;
+  color: var(--ink-dark);
   text-align: center;
-  box-shadow: 0 0.15cqw 0.35cqw rgba(68, 44, 24, 0.08);
 }
