@@ -128,14 +128,17 @@ body.is-standalone {
   gap: 0.55cqw;
 }
 
-/* 互動手繪格子（套用 icon-option.png） */
+/* 互動手繪格子（直接放大背景圖中的圓圈，不用重裁 PNG） */
 .bag-slot-btn {
   position: relative;
   width: 9.4cqw;
   height: 9.4cqw;
-  border-radius: 50%;
+  border-radius: 0; /* 拿掉圓角裁切，避免切到手繪不規則邊緣 */
   border: none;
-  background: url("../assets/images/room/icon-option.png") center / contain no-repeat;
+  background-image: url("../assets/images/room/icon-option.png");
+  background-repeat: no-repeat;
+  background-position: 49% 53%; /* 對準原圖圓圈的中心點 */
+  background-size: 265% auto;   /* 放大約 2.65 倍讓圓圈剛好撐滿 9.4cqw */
   box-shadow: none;
   display: grid;
   place-items: center;
