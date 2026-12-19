@@ -43,45 +43,48 @@ body.is-standalone {
   place-items: center;
 }
 
-/* ================= 2. 置中米色大卡片 ================= */
+/* ================= 2. 16:9 滿版手繪紙張背景 ================= */
 .allowance-card {
   position: relative;
-  width: 84cqw;
-  height: 84%;
-  background: var(--card-bg);
-  border-radius: 3.4cqw;
-  box-shadow: 0 1.4cqw 3.4cqw rgba(42, 26, 14, 0.34);
+  width: 100%;
+  height: 100%;
+  background: url("../assets/images/room/bg-bag.png") center / 100% 100% no-repeat;
+  border-radius: 0;
+  box-shadow: none;
   display: grid;
   place-items: center;
 }
 
-/* 右上角純 SVG 關閉鈕 */
+/* 右上角純 SVG 關閉鈕（與其他頁面統一座標） */
 .allowance-close-btn {
   position: absolute;
-  top: 2.1cqw;
-  right: 2.4cqw;
-  width: 3.6cqw;
-  height: 3.6cqw;
+  top: 12.2%;
+  right: 11.2%;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
   border: none;
   background: transparent;
-  color: #544132;
+  color: var(--ink-dark);
   cursor: pointer;
   display: grid;
   place-items: center;
   z-index: 20;
-  transition: transform 0.16s ease, color 0.16s ease;
+  opacity: 0.84;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 
 .allowance-close-btn svg {
-  width: 2.8cqw;
-  height: 2.8cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
   stroke: currentColor;
-  stroke-width: 4.2;
+  stroke-width: 3.2;
 }
 
 .allowance-close-btn:hover {
-  color: #2c1e14;
-  transform: scale(1.12);
+  opacity: 1;
+  background: rgba(138, 120, 110, 0.14);
+  transform: scale(1.08);
 }
 
 .allowance-close-btn:active {
@@ -91,8 +94,8 @@ body.is-standalone {
 /* ================= 3. 右上索取零用錢按鈕 ================= */
 .ask-allowance-btn {
   position: absolute;
-  top: 7.4cqw;
-  right: 6.2cqw;
+  top: 11.9cqw;
+  right: 14.2cqw;
   z-index: 15;
   min-width: 19cqw;
   padding: 1.05cqw 2.2cqw;
@@ -167,10 +170,10 @@ body.is-standalone {
   pointer-events: none;
 }
 
-/* ================= 5. 兩側父母立繪 ================= */
+/* ================= 5. 兩側父母立繪（疊在紙張背景前方） ================= */
 .parent-portrait {
   position: absolute;
-  bottom: -4.5cqw;
+  bottom: 0;
   height: 34cqw;
   width: auto;
   object-fit: contain;
@@ -180,11 +183,11 @@ body.is-standalone {
 }
 
 .parent-portrait.is-mom {
-  left: -4.8cqw;
+  left: 3.2cqw;
 }
 
 .parent-portrait.is-dad {
-  right: -4.5cqw;
+  right: 3.5cqw;
 }
 
 /* ================= 6. 抽獎結果小對話框 ================= */
@@ -267,8 +270,8 @@ body.is-standalone {
 /* ================= 7. 左上角紙膠帶規則小紙條 ================= */
 .allowance-note {
   position: absolute;
-  top: 4.8cqw;
-  left: 2.8cqw;
+  top: 9.3cqw;
+  left: 10.8cqw;
   width: 17.6cqw;
   padding: 1.55cqw 1.35cqw 1.3cqw;
   background: #fbf3d9;
