@@ -66,13 +66,13 @@ body.is-standalone {
 /* 視圖 A（所有角色總覽）背景圖 */
 .social-view:has(.social-carousel) {
   /* ★ 請確認去背後的檔名與路徑（留意拼字是否為 bg-social.png） */
-  background: url("../assets/images/ui/bg-social.png") center / 100% 100% no-repeat;
+  background: url("../assets/images/room/bg-social.png") center / 100% 100% no-repeat;
 }
 
 /* 視圖 B（單一角色詳情）背景圖 */
 .social-view:has(.detail-layout) {
   /* ★ 請確認去背後的檔名與路徑 */
-  background: url("../assets/images/ui/bg-social2.png") center / 100% 100% no-repeat;
+  background: url("../assets/images/room/bg-social2.png") center / 100% 100% no-repeat;
 }
 
 /* 右上角關閉鈕（與資料頁、數值頁統一座標） */
@@ -193,7 +193,7 @@ body.is-standalone {
   height: 100%;
   padding: 1.35cqw 1.25cqw;
   /* ★ 請將路徑改成你實際存放去背 icon-frame.png 的位置 */
-  background: url("../assets/images/ui/icon-frame.png") center / 100% 100% no-repeat;
+  background: url("../assets/images/room/icon-frame.png") center / 100% 100% no-repeat;
   display: flex;
   border: none;
   font-family: var(--font-hand);
