@@ -65,13 +65,11 @@ body.is-standalone {
 
 /* 視圖 A（所有角色總覽）背景圖 */
 .social-view:has(.social-carousel) {
-  /* ★ 請確認去背後的檔名與路徑（留意拼字是否為 bg-social.png） */
   background: url("../assets/images/room/bg-social.png") center / 100% 100% no-repeat;
 }
 
 /* 視圖 B（單一角色詳情）背景圖 */
 .social-view:has(.detail-layout) {
-  /* ★ 請確認去背後的檔名與路徑 */
   background: url("../assets/images/room/bg-social2.png") center / 100% 100% no-repeat;
 }
 
@@ -192,7 +190,6 @@ body.is-standalone {
   width: 100%;
   height: 100%;
   padding: 1.35cqw 1.25cqw;
-  /* ★ 請將路徑改成你實際存放去背 icon-frame.png 的位置 */
   background: url("../assets/images/room/icon-frame.png") center / 100% 100% no-repeat;
   display: flex;
   border: none;
