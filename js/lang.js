@@ -160,7 +160,21 @@ const ELFIN_DICT = {
     task_r3_gifts: "Give 2 gifts to characters you have met.",
     task_r4_bonds: "Reach 4 hearts with 2 non-parent characters.",
     task_r4_shop10: "Make 10 total purchases on the shopping street.",
-    task_r4_cert: "Earn any 1 academic or specialization certificate."
+    task_r4_cert: "Earn any 1 academic or specialization certificate.",
+
+    // 能力值頁（talents.html）
+    talentsTitle: "Talents",
+    talentsBasicHeading: "Basic Stats",
+    talentsMagicHeading: "Magic Talents",
+    statKnowledge: "Knowledge",
+    statCraft: "Craft",
+    statCharm: "Charm",
+    statPhysique: "Physique",
+    statPerception: "Perception",
+    statElement: "Element",
+    statBarrier: "Barrier",
+    statSpecialUnknown: "?",
+    statHealing: "Healing"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -322,7 +336,21 @@ const ELFIN_DICT = {
     task_r3_gifts: "送出 2 份禮物給認識的角色。",
     task_r4_bonds: "與 2 名（父母以外的）角色好感度達 4 心。",
     task_r4_shop10: "於商店街累計購買物品達 10 次。",
-    task_r4_cert: "取得任 1 份學業證書。"
+    task_r4_cert: "取得任 1 份學業證書。",
+
+    // 能力值頁（talents.html）
+    talentsTitle: "數值",
+    talentsBasicHeading: "基礎屬性",
+    talentsMagicHeading: "魔法天賦",
+    statKnowledge: "學識",
+    statCraft: "技藝",
+    statCharm: "魅力",
+    statPhysique: "體魄",
+    statPerception: "感知",
+    statElement: "元素",
+    statBarrier: "結界",
+    statSpecialUnknown: "?",
+    statHealing: "治癒"
   }
 };
 
