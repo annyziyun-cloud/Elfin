@@ -233,7 +233,7 @@ const ELFIN_DICT = {
     roomDefaultName: "玩家",
     roomAgeWeekFormat: "{age}歲-W{week}",
     roomBtnStatus: "資料",
-    roomBtnTalents: "數值",
+    roomBtnTalents: "天賦",
     roomBtnFriends: "社交",
     roomIconBag: "背包",
     roomIconPiggy: "要零用金",
