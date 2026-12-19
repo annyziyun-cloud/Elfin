@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="css/settings.css">
 
   <script src="js/lang.js" defer></script>
-  <script src="js/settings.js" defer></script>
   <script src="js/transition.js" defer></script>
+  <script src="js/settings.js" defer></script>
 </head>
 <body>
   <main class="settings-stage" aria-label="My Elfin 遊戲設定頁面">
@@ -25,70 +25,53 @@
       draggable="false"
     >
 
-    <!-- 左側：可拖曳旋轉的月亮＋星星圖層（1080x1080，角度 14° ~ 75°） -->
-    <div class="moon-dial-zone" id="moonDialZone" aria-label="滑動調整設定值">
-      <img
-        class="moon-star-layer"
-        id="moonStarLayer"
-        src="assets/images/layer-moon-star.png"
-        alt="月亮與星星滑動控制項"
-        draggable="false"
-      >
-    </div>
-
-    <!-- 月亮旁動態端點提示文字（依模式顯示 0% / 100% 或 English / 中文） -->
-    <div class="dial-labels" aria-live="polite">
-      <span class="dial-label dial-label-top" id="dialLabelTop">0%</span>
-      <span class="dial-label dial-label-bottom" id="dialLabelBottom">100%</span>
-    </div>
-
-    <!-- 最右上角：返回主畫面按鈕（230x230） -->
+    <!-- 右上角：返回主畫面按鈕 -->
     <button type="button" class="back-btn" id="btnBackHome" aria-label="返回主畫面">
       <img src="assets/images/icon-back.png" alt="Back" draggable="false">
     </button>
 
-    <!-- 右上角：主類別雙圖標（Music / Globe，往下微調） -->
-    <div class="category-icons" role="tablist" aria-label="設定類別">
-      <button
-        type="button"
-        class="cat-btn is-active"
-        id="btnCatMusic"
-        role="tab"
-        aria-selected="true"
-        aria-label="Music & Volume"
-      >
-        <img src="assets/images/icon-music.png" alt="Music" draggable="false">
-      </button>
+    <!-- 左側：極簡設定面板（語言切換＋BGM 音量） -->
+    <section class="settings-panel" aria-labelledby="settingsHeading">
+      <header class="settings-header">
+        <h1 class="settings-title" id="settingsHeading">Settings</h1>
+        <span class="save-toast" id="saveToast" data-i18n="saveToast" aria-live="polite">Saved!</span>
+      </header>
 
-      <button
-        type="button"
-        class="cat-btn"
-        id="btnCatGlobe"
-        role="tab"
-        aria-selected="false"
-        aria-label="Language"
-      >
-        <img src="assets/images/icon-globe.png" alt="Language" draggable="false">
-      </button>
-    </div>
+      <hr class="settings-divider" aria-hidden="true">
 
-    <!-- 人物左側：子選項框（點擊 Music 或 Globe 後浮現並切換項目） -->
-    <div class="sub-options" id="subOptions" aria-label="細項選擇">
-      <button type="button" class="sub-btn is-active" id="subBtnFirst" data-sub="narration">
-        narration
-      </button>
-      <button type="button" class="sub-btn" id="subBtnSecond" data-sub="bgm">
-        bgm
-      </button>
-    </div>
+      <!-- 設定項目 1：文字語言 -->
+      <div class="setting-group">
+        <span class="setting-label" id="labelLang">Language</span>
+        <div class="lang-options" role="radiogroup" aria-labelledby="labelLang">
+          <button type="button" class="lang-btn" id="btnLangZh" data-lang="zh" role="radio" aria-checked="false">
+            繁體中文
+          </button>
+          <button type="button" class="lang-btn" id="btnLangEn" data-lang="en" role="radio" aria-checked="false">
+            English
+          </button>
+        </div>
+      </div>
 
-    <!-- 下方：Save Settings 圖標按鈕（往左移避開人物） -->
-    <div class="save-area">
-      <span class="save-toast" id="saveToast" data-i18n="saveToast">Saved!</span>
-      <button type="button" class="save-btn" id="btnSaveSettings" aria-label="Save Settings">
-        <img src="assets/images/icon-saves.png" alt="Save Settings" draggable="false">
-      </button>
-    </div>
+      <!-- 設定項目 2：BGM 音量 -->
+      <div class="setting-group">
+        <div class="setting-label-row">
+          <label class="setting-label" for="bgmSlider" id="labelBgm">BGM Volume</label>
+          <span class="bgm-value" id="bgmValue">50%</span>
+        </div>
+        <div class="slider-wrap">
+          <input
+            type="range"
+            id="bgmSlider"
+            class="bgm-slider"
+            min="0"
+            max="100"
+            step="1"
+            value="50"
+            aria-labelledby="labelBgm"
+          >
+        </div>
+      </div>
+    </section>
 
   </main>
 
