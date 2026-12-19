@@ -1,12 +1,10 @@
 /* ================= 1. 全域變數與歸零設定 ================= */
 :root {
   --bg-fallback: #e6dacb;
-  --ink-primary: #57453a;
+  --ink-primary: #4a3525;
   --ink-muted: #8a786e;
-  --pill-bg: rgba(250, 245, 236, 0.92);
-  --pill-border: rgba(138, 120, 110, 0.28);
-  --shop-card-bg: rgba(250, 245, 237, 0.9);
-  --shop-card-hover: rgba(255, 252, 246, 0.98);
+  --pill-bg: #f6ead4;
+  --pill-border: #8b6a4e;
   --gold-accent: #d9a44e;
 }
 
@@ -40,7 +38,7 @@ body {
   height: min(100dvh, calc(100vw * 9 / 16));
   container-type: inline-size;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 40%, #f5ece0, #d8c7b3);
+  background: url("../assets/images/street/bg-street.png") center / 100% 100% no-repeat;
 }
 
 .street-bg {
@@ -53,26 +51,17 @@ body {
   user-select: none;
 }
 
-/* 邊緣微暗角，讓兩側按鈕與頂部 HUD 更清晰 */
+/* 移除原本偏暗的左右暗角，保留水彩街景明亮感 */
 .street-vignette {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(64, 48, 38, 0.22) 0%,
-    rgba(64, 48, 38, 0) 24%,
-    rgba(64, 48, 38, 0) 76%,
-    rgba(64, 48, 38, 0.22) 100%
-  );
-  pointer-events: none;
+  display: none;
 }
 
 /* ================= 3. 頂部 HUD（左上金幣 / 右上返回房間） ================= */
 .street-hud {
   position: absolute;
-  top: 2.2cqw;
-  left: 2.6cqw;
-  right: 2.6cqw;
+  top: 2cqw;
+  left: 2.2cqw;
+  right: 2.2cqw;
   z-index: 6;
   display: flex;
   align-items: center;
@@ -85,12 +74,14 @@ body {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.75cqw;
-  padding: 0.55cqw 1.4cqw;
-  border-radius: 999px;
+  gap: 0.7cqw;
+  padding: 0.5cqw 1.35cqw;
+  border-radius: 0.8cqw;
   background: var(--pill-bg);
-  border: 1.5px solid var(--pill-border);
-  box-shadow: 0 0.45cqw 1.2cqw rgba(58, 42, 32, 0.16);
+  border: 0.16cqw solid var(--pill-border);
+  box-shadow:
+    inset 0 0 0 0.12cqw rgba(255, 250, 240, 0.7),
+    0 0.35cqw 0.9cqw rgba(58, 42, 32, 0.22);
   color: var(--ink-primary);
 }
 
@@ -99,6 +90,7 @@ body {
   height: 1.9cqw;
   border-radius: 50%;
   background: linear-gradient(145deg, #f2cf84, var(--gold-accent));
+  border: 0.1cqw solid #9e7232;
   color: #fffdf8;
   font-family: "Lora", serif;
   font-size: 1.15cqw;
@@ -111,9 +103,9 @@ body {
 .gold-value {
   font-family: "Lora", "Quicksand", serif;
   font-size: 1.45cqw;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  min-width: 3.2cqw;
+  min-width: 3cqw;
 }
 
 .btn-back-room {
@@ -123,14 +115,13 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
 }
 
 .btn-back-room:hover,
 .btn-back-room:focus-visible {
-  background: var(--shop-card-hover);
+  filter: brightness(1.04);
   transform: translateY(-0.15cqw);
-  box-shadow: 0 0.65cqw 1.5cqw rgba(58, 42, 32, 0.22);
   outline: none;
 }
 
@@ -139,47 +130,75 @@ body {
 }
 
 .back-icon {
-  width: 1.75cqw;
-  height: 1.75cqw;
+  width: 1.7cqw;
+  height: 1.7cqw;
   object-fit: contain;
   user-select: none;
 }
 
-/* ================= 4. 兩側商店按鈕列（左 4 右 3） ================= */
+/* ================= 4. 兩側懸掛木牌商店列（精準對齊背景鐵架） ================= */
 .street-nav {
   position: absolute;
-  top: 53%;
-  transform: translateY(-50%);
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 1.35cqw;
 }
 
+/* 左側 4 間：對齊左側鐵架掛鉤 */
 .street-nav-left {
-  left: 2.6cqw;
+  top: 25.2%;
+  left: 2.5%;
 }
 
+/* 右側 3 間：對齊右側鐵架掛鉤 */
 .street-nav-right {
-  right: 2.6cqw;
+  top: 31.6%;
+  right: 2.5%;
 }
 
 .shop-btn {
-  width: 15.8cqw;
-  padding: 0.85cqw 1.25cqw;
-  border-radius: 1.5cqw;
-  background: var(--shop-card-bg);
-  border: 1.5px solid var(--pill-border);
-  box-shadow: 0 0.55cqw 1.4cqw rgba(58, 42, 32, 0.16);
+  position: relative;
+  width: 16cqw;
+  height: 7.35cqw;
+  /* 上方留出吊環高度，讓圖示與文字穩穩置中在木牌框內 */
+  padding: 1.55cqw 1.65cqw 0.45cqw;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--ink-primary);
   display: flex;
   align-items: center;
-  gap: 1.05cqw;
+  gap: 0.85cqw;
   cursor: pointer;
   text-align: left;
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+/* 讓下方招牌的吊環自然扣在上方招牌底緣 */
+.shop-btn + .shop-btn {
+  margin-top: -0.55cqw;
+}
+
+/* 手繪木牌底圖層（透過 ::before 方便左右側獨立鏡像，不影響文字） */
+.shop-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("../assets/images/street/icon-store.png");
+  background-repeat: no-repeat;
+  background-position: 47.2% 48.5%;
+  background-size: 158% auto;
+  filter: drop-shadow(0 0.35cqw 0.55cqw rgba(48, 30, 16, 0.24));
+  pointer-events: none;
+}
+
+/* 左側木牌水平翻轉，讓藤蔓裝飾在右側、圖示在左側 */
+.street-nav-left .shop-btn::before {
+  transform: scaleX(-1);
 }
 
 .street-nav-right .shop-btn {
@@ -189,19 +208,19 @@ body {
 
 .shop-btn:hover,
 .shop-btn:focus-visible {
-  background: var(--shop-card-hover);
-  box-shadow: 0 0.8cqw 1.8cqw rgba(58, 42, 32, 0.24);
+  z-index: 2;
+  filter: brightness(1.04);
   outline: none;
 }
 
 .street-nav-left .shop-btn:hover,
 .street-nav-left .shop-btn:focus-visible {
-  transform: translateX(0.45cqw) scale(1.02);
+  transform: translateX(0.35cqw) scale(1.02);
 }
 
 .street-nav-right .shop-btn:hover,
 .street-nav-right .shop-btn:focus-visible {
-  transform: translateX(-0.45cqw) scale(1.02);
+  transform: translateX(-0.35cqw) scale(1.02);
 }
 
 .shop-btn:active {
@@ -210,10 +229,10 @@ body {
 
 .shop-icon {
   flex-shrink: 0;
-  width: 4cqw;
-  height: 4cqw;
+  width: 3.4cqw;
+  height: 3.4cqw;
   object-fit: contain;
-  filter: drop-shadow(0 0.18cqw 0.3cqw rgba(78, 56, 42, 0.18));
+  filter: drop-shadow(0 0.14cqw 0.25cqw rgba(78, 56, 42, 0.2));
   user-select: none;
 }
 
@@ -222,7 +241,7 @@ body {
   font-size: 1.38cqw;
   font-weight: 700;
   letter-spacing: 0.05em;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 /* ================= 5. 底部提示 Toast ================= */
