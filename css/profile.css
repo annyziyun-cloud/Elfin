@@ -173,18 +173,17 @@ body {
 .player-full-name {
   position: absolute;
   left: 17.5%;
-  top: 72.2%;
+  top: 72.8%;
   width: 22.5%;
   transform: rotate(-3.8deg);
   font-family: "Lora", "Quicksand", "Noto Serif TC", serif;
-  font-size: 1.9cqw;
+  font-size: 1.48cqw; /* 原為 1.9cqw */
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--ink-primary);
   text-align: center;
   line-height: 1.25;
 }
-
 /* ================= 5. 右欄：年齡、階段、學院（對齊手繪緞帶） ================= */
 .info-pill {
   position: absolute;
@@ -230,9 +229,9 @@ body {
 /* 米色長緞帶：就讀學院值 */
 #academyValue {
   position: absolute;
-  left: 55.6%;
+  left: 58%;
   top: 33.8%;
-  width: 27.6%;
+  width: 22.8%; /* 剛好對齊緞帶中央平坦處，避開左右折尾 */
   height: 6.6%;
   display: flex;
   align-items: center;
@@ -241,9 +240,10 @@ body {
   border: none;
   box-shadow: none;
   color: var(--ink-primary);
-  font-size: 1.48cqw;
+  font-size: 1.2cqw; /* 原為 1.48cqw */
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
   text-align: center;
 }
 
