@@ -38,35 +38,37 @@
       <span class="bgm-label" id="bgmLabel">BGM: OFF</span>
     </button>
 
-    <!-- 右側：主選單三選項（各自內含一把移入顯示的鑰匙） -->
-    <nav class="menu-nav" aria-label="主選單選項">
-      <button class="menu-btn" id="btnStart" type="button" aria-label="START">
-        <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
-        <img class="menu-text" src="assets/images/btn-start.png" alt="START" draggable="false">
-        <span class="menu-zh-label" data-i18n="menuStart"></span>
-      </button>
+    <!-- 左側：主選單三選項與功能雙圖標（位於 My Elfin 標題正下方） -->
+    <div class="left-panel">
+      <nav class="menu-nav" aria-label="主選單選項">
+        <button class="menu-btn" id="btnStart" type="button" aria-label="START">
+          <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
+          <img class="menu-text" src="assets/images/btn-start.png" alt="START" draggable="false">
+          <span class="menu-zh-label" data-i18n="menuStart"></span>
+        </button>
 
-      <button class="menu-btn" id="btnSettings" type="button" aria-label="SETTINGS">
-        <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
-        <img class="menu-text" src="assets/images/btn-settings.png" alt="SETTINGS" draggable="false">
-        <span class="menu-zh-label" data-i18n="menuSettings"></span>
-      </button>
+        <button class="menu-btn" id="btnSettings" type="button" aria-label="SETTINGS">
+          <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
+          <img class="menu-text" src="assets/images/btn-settings.png" alt="SETTINGS" draggable="false">
+          <span class="menu-zh-label" data-i18n="menuSettings"></span>
+        </button>
 
-      <button class="menu-btn" id="btnSaves" type="button" aria-label="SAVES">
-        <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
-        <img class="menu-text" src="assets/images/btn-saves.png" alt="SAVES" draggable="false">
-        <span class="menu-zh-label" data-i18n="menuSaves"></span>
-      </button>
-    </nav>
+        <button class="menu-btn" id="btnSaves" type="button" aria-label="SAVES">
+          <img class="menu-key" src="assets/images/icon-key.png" alt="" aria-hidden="true" draggable="false">
+          <img class="menu-text" src="assets/images/btn-saves.png" alt="SAVES" draggable="false">
+          <span class="menu-zh-label" data-i18n="menuSaves"></span>
+        </button>
+      </nav>
 
-    <!-- 右下角：公告與圖鑑雙圖標 -->
-    <div class="bottom-icons" aria-label="功能圖標">
-      <button class="icon-btn" id="btnNotice" type="button" aria-label="NOTICE">
-        <img src="assets/images/icon-notice.png" alt="NOTICE" draggable="false">
-      </button>
-      <button class="icon-btn" id="btnGallery" type="button" aria-label="GALLERY">
-        <img src="assets/images/icon-gallery.png" alt="GALLERY" draggable="false">
-      </button>
+      <!-- 主選單正下方：公告與圖鑑雙圖標 -->
+      <div class="bottom-icons" aria-label="功能圖標">
+        <button class="icon-btn" id="btnNotice" type="button" aria-label="NOTICE">
+          <img src="assets/images/icon-notice.png" alt="NOTICE" draggable="false">
+        </button>
+        <button class="icon-btn" id="btnGallery" type="button" aria-label="GALLERY">
+          <img src="assets/images/icon-gallery.png" alt="GALLERY" draggable="false">
+        </button>
+      </div>
     </div>
 
     <!-- 存檔管理懸浮視窗（Saves） -->
