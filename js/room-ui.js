@@ -12,7 +12,9 @@
 
   const OUTFITS_5Y = {
     outfit1: "assets/images/room/5y/outfit1.png",
-    outfit2: "assets/images/room/5y/outfit2.png"
+    outfit2: "assets/images/room/5y/outfit2.png",
+    outfit3: "assets/images/room/5y/outfit3.png",
+    outfit4: "assets/images/room/5y/outfit4.png"
   };
 
   const roomState = {
@@ -67,7 +69,7 @@
     bgmStatusText: document.getElementById("roomBgmStatusText"),
     langOptionBtns: Array.from(document.querySelectorAll(".lang-option-btn")),
 
-    // 獨立子模組容器（bag.html 等）
+    // 獨立子模組容器（bag.html / profile.html 等）
     moduleOverlay: document.getElementById("roomModuleOverlay"),
     moduleFrame: document.getElementById("roomModuleFrame"),
 
@@ -418,6 +420,10 @@
     localStorage.setItem(STORAGE_KEYS.currentSave, JSON.stringify(payload));
 
     if (window.ElfinSaves) {
+      if (typeof window.ElfinSaves.write === "function") {
+        window.ElfinSaves.write(slotIndex, payload);
+        return;
+      }
       if (typeof window.ElfinSaves.saveToSlot === "function") {
         window.ElfinSaves.saveToSlot(slotIndex, payload);
         return;
@@ -467,7 +473,7 @@
               hour: "2-digit",
               minute: "2-digit"
             })
-          : "";
+          : (slotData?.savedAt || "");
 
         btn.innerHTML = `
           <span>${slotTitle} · ${slotName}</span>
@@ -498,7 +504,7 @@
   };
 
   const RoomActions = {
-    status: placeholder("roomBtnStatus"),
+    status: () => openRoomModule("profile.html"),
     talents: placeholder("roomBtnTalents"),
     friends: () => openRoomModule("social.html"),
     bag: () => openRoomModule("bag.html"),
@@ -511,6 +517,7 @@
     settings: openSettingsModal,
     openModule: openRoomModule,
     closeModule: closeRoomModule,
+    getState: () => ({ ...roomState }),
     setOutfit(outfitKey) {
       if (OUTFITS_5Y[outfitKey]) {
         roomState.outfitPath = OUTFITS_5Y[outfitKey];
