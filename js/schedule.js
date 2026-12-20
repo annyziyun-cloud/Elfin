@@ -59,6 +59,31 @@
     barrier: "assets/images/talents/icon-barrier.png"
   };
 
+  const ANIME_SETS = {
+    basicmagic: [
+      "assets/images/schedule/anime-basicmagic.png",
+      "assets/images/schedule/anime-basicmagic2.png"
+    ],
+    training: [
+      "assets/images/schedule/anime-training.png",
+      "assets/images/schedule/anime-training2.png"
+    ]
+  };
+
+  const COURSE_ANIME_MAP = {
+    bm_el_1: "basicmagic", bm_el_2: "basicmagic", bm_el_3: "basicmagic",
+    bm_ba_1: "basicmagic", bm_ba_2: "basicmagic", bm_ba_3: "basicmagic",
+    am_el_1: "basicmagic", am_el_2: "basicmagic",
+    am_ba_1: "basicmagic", am_ba_2: "basicmagic",
+    bc_phy_1: "training", bc_phy_2: "training",
+    ac_phy_1: "training", ac_phy_2: "training"
+  };
+
+  function getAnimeFrames(courseId) {
+    const key = COURSE_ANIME_MAP[courseId];
+    return key ? ANIME_SETS[key] : null;
+  }
+
   const CERT_NAMES = {
     cert_basic_el: { zh: "基礎元素證書", en: "Basic Elemental Certificate" },
     cert_basic_ba: { zh: "基礎結界證書", en: "Basic Barrier Certificate" }
@@ -261,7 +286,17 @@
     btnTestClinic: document.getElementById("btnTestClinic"),
     btnResetAll: document.getElementById("btnResetAll"),
     sfxHover: document.getElementById("sfxHover"),
-    sfxClick: document.getElementById("sfxClick")
+    sfxClick: document.getElementById("sfxClick"),
+    animeOverlay: document.getElementById("weekAnimeOverlay"),
+    animeFloatLayer: document.getElementById("animeFloatLayer"),
+    animeDayTitle: document.getElementById("animeDayTitle"),
+    animeImg: document.getElementById("animeImg"),
+    animeFallback: document.getElementById("animeFallback"),
+    animeFallbackIcon: document.getElementById("animeFallbackIcon"),
+    animeFallbackText: document.getElementById("animeFallbackText"),
+    animeProgressFill: document.getElementById("animeProgressFill"),
+    animeProgressText: document.getElementById("animeProgressText"),
+    btnAnimeSkip: document.getElementById("btnAnimeSkip")
   };
 
   const audioSettings = (() => {
@@ -558,6 +593,146 @@
     renderCourseList();
   }
 
+  /* ================= 7.5 過場動畫播放引擎（28秒：每天4秒，1秒換1張） ================= */
+  let animeRafId = null;
+  let animeFloatTimer = null;
+  let isPlayingAnime = false;
+
+  function spawnFloatingStat(course) {
+    if (!dom.animeFloatLayer || !course || state.isSick) return;
+
+    // 取出該課程有正向加成的屬性圖示（日常活動則從五大基礎屬性隨機抽）
+    let statKeys = [];
+    if (course.stats) {
+      statKeys = Object.entries(course.stats)
+        .filter(([k, v]) => v > 0 && STAT_ICONS[k])
+        .map(([k]) => k);
+    } else if (course.randomBasicBonus) {
+      statKeys = STAT_KEYS_BASIC.filter((k) => STAT_ICONS[k]);
+    }
+    if (statKeys.length === 0) return;
+
+    const pickKey = statKeys[Math.floor(Math.random() * statKeys.length)];
+    const val = Math.random() < 0.55 ? 1 : 2; // 隨機呈現 +1 / +2 累積感
+
+    // 隨機落在左側 (4%~18%) 或右側 (76%~88%)，上下交錯微傾，營造凌亂活潑感
+    const onLeft = Math.random() < 0.5;
+    const leftPct = onLeft
+      ? (4 + Math.random() * 13)
+      : (76 + Math.random() * 12);
+    const topPct = 18 + Math.random() * 58;
+    const rotDeg = (Math.random() * 14 - 7).toFixed(1);
+
+    const el = document.createElement("div");
+    el.className = "float-stat-item";
+    el.style.left = `${leftPct}%`;
+    el.style.top = `${topPct}%`;
+    el.style.setProperty("--rot", `${rotDeg}deg`);
+    el.innerHTML = `<img src="${STAT_ICONS[pickKey]}" alt="" draggable="false"><span>+${val}</span>`;
+
+    dom.animeFloatLayer.appendChild(el);
+    setTimeout(() => el.remove(), 1750);
+  }
+
+  function stopWeekAnimation(finishNow) {
+    if (animeRafId) cancelAnimationFrame(animeRafId);
+    if (animeFloatTimer) clearInterval(animeFloatTimer);
+    animeRafId = null;
+    animeFloatTimer = null;
+    isPlayingAnime = false;
+
+    if (dom.animeOverlay) dom.animeOverlay.hidden = true;
+    if (dom.animeFloatLayer) dom.animeFloatLayer.innerHTML = "";
+
+    if (finishNow) {
+      runWeekSchedule();
+    }
+  }
+
+  function playWeekAnimation() {
+    if (isPlayingAnime || weekPlan.some((item) => !item)) return;
+    isPlayingAnime = true;
+
+    const en = isEn();
+    const dayNames = en
+      ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      : ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
+
+    if (dom.btnAnimeSkip) {
+      dom.btnAnimeSkip.textContent = en ? "Skip ▸▸" : "略過 ▸▸";
+    }
+
+    const MS_PER_DAY = 4000;       // 一天 4 秒
+    const MS_PER_FRAME = 1000;     // 1 秒換 1 張（共 2 張交替）
+    const TOTAL_MS = MS_PER_DAY * 7; // 一週 28 秒
+    const startTime = performance.now();
+
+    let lastDayIdx = -1;
+    let lastFrameIdx = -1;
+
+    dom.animeFloatLayer.innerHTML = "";
+    dom.animeProgressFill.style.width = "0%";
+    dom.animeProgressText.textContent = "0%";
+    dom.animeOverlay.hidden = false;
+
+    // 每 0.65 秒在兩側隨機冒出一個天賦 +1 / +2 飄浮圖示
+    animeFloatTimer = setInterval(() => {
+      const elapsed = performance.now() - startTime;
+      const dayIdx = Math.min(6, Math.floor(elapsed / MS_PER_DAY));
+      const course = COURSE_MAP[weekPlan[dayIdx]];
+      spawnFloatingStat(course);
+    }, 650);
+
+    function tick(now) {
+      const elapsed = now - startTime;
+      const pct = Math.min(100, (elapsed / TOTAL_MS) * 100);
+      dom.animeProgressFill.style.width = `${pct.toFixed(1)}%`;
+      dom.animeProgressText.textContent = `${Math.floor(pct)}%`;
+
+      const dayIdx = Math.min(6, Math.floor(elapsed / MS_PER_DAY));
+      const frameIdx = Math.floor((elapsed % MS_PER_DAY) / MS_PER_FRAME) % 2;
+
+      if (dayIdx !== lastDayIdx || frameIdx !== lastFrameIdx) {
+        const courseId = weekPlan[dayIdx];
+        const course = COURSE_MAP[courseId];
+        const frames = getAnimeFrames(courseId);
+
+        if (dayIdx !== lastDayIdx) {
+          dom.animeDayTitle.textContent = `${dayNames[dayIdx]} · ${getCourseName(course)}`;
+          spawnFloatingStat(course);
+        }
+
+        if (frames) {
+          dom.animeImg.hidden = false;
+          dom.animeFallback.hidden = true;
+          dom.animeImg.src = frames[frameIdx];
+        } else {
+          dom.animeImg.hidden = true;
+          dom.animeFallback.hidden = false;
+          const primaryKey = getPrimaryStatKey(course);
+          if (primaryKey && STAT_ICONS[primaryKey]) {
+            dom.animeFallbackIcon.hidden = false;
+            dom.animeFallbackIcon.src = STAT_ICONS[primaryKey];
+          } else {
+            dom.animeFallbackIcon.hidden = true;
+          }
+          dom.animeFallbackText.textContent = getCourseName(course);
+        }
+
+        lastDayIdx = dayIdx;
+        lastFrameIdx = frameIdx;
+      }
+
+      if (elapsed >= TOTAL_MS) {
+        stopWeekAnimation(true);
+        return;
+      }
+      animeRafId = requestAnimationFrame(tick);
+    }
+
+    animeRafId = requestAnimationFrame(tick);
+  }
+  
   /* ================= 8. 執行本週 7 格結算 ================= */
   function runWeekSchedule() {
     if (weekPlan.some((item) => !item)) return;
@@ -763,8 +938,15 @@
 
   dom.btnRunWeek.addEventListener("click", () => {
     playSfx(dom.sfxClick);
-    runWeekSchedule();
+    playWeekAnimation();
   });
+
+  if (dom.btnAnimeSkip) {
+    dom.btnAnimeSkip.addEventListener("click", () => {
+      playSfx(dom.sfxClick);
+      stopWeekAnimation(true);
+    });
+  }
 
   dom.btnResultOk.addEventListener("click", () => {
     playSfx(dom.sfxClick);
