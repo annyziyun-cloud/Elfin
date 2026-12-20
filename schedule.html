@@ -118,6 +118,35 @@
       </div>
     </div>
 
+    <!-- 本週執行過場動畫遮罩（28 秒：每天 4 秒，1 秒換 1 張） -->
+    <div class="anime-overlay" id="weekAnimeOverlay" hidden>
+      <!-- 左右兩側隨機飄浮數值層 -->
+      <div class="anime-float-layer" id="animeFloatLayer" aria-hidden="true"></div>
+
+      <div class="anime-center-box">
+        <div class="anime-day-title" id="animeDayTitle">週一 · 基礎元素 (一)</div>
+
+        <!-- 置中動畫框（非滿版） -->
+        <div class="anime-frame">
+          <img class="anime-img" id="animeImg" src="" alt="" draggable="false">
+          <div class="anime-fallback" id="animeFallback" hidden>
+            <img class="anime-fallback-icon" id="animeFallbackIcon" src="" alt="" draggable="false">
+            <span class="anime-fallback-text" id="animeFallbackText"></span>
+          </div>
+        </div>
+
+        <!-- 0 - 100% 進度條 -->
+        <div class="anime-progress-wrap">
+          <div class="anime-progress-track">
+            <div class="anime-progress-fill" id="animeProgressFill"></div>
+          </div>
+          <span class="anime-progress-text" id="animeProgressText">0%</span>
+        </div>
+      </div>
+
+      <button type="button" class="anime-skip-btn" id="btnAnimeSkip">略過 ▸▸</button>
+    </div>
+
     <!-- 本週結算彈窗 -->
     <div class="modal-overlay" id="resultModal" hidden>
       <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
