@@ -22,6 +22,33 @@
     healing: "治癒(?)"
   };
 
+  const STAT_ICONS = {
+    knowledge: "assets/images/talents/icon-knowledge.png",
+    craft: "assets/images/talents/icon-craft.png",
+    charm: "assets/images/talents/icon-charm.png",
+    physique: "assets/images/talents/icon-physique.png",
+    perception: "assets/images/talents/icon-perception.png",
+    element: "assets/images/talents/icon-element.png",
+    barrier: "assets/images/talents/icon-barrier.png"
+  };
+
+  // 取得課程加最多的主要數值（藝術概論、進階美學指定顯示感知）
+  function getPrimaryStatKey(course) {
+    if (!course) return null;
+    if (course.id === "bc_art0" || course.id === "ac_aes") return "perception";
+    if (!course.stats) return null;
+
+    let bestKey = null;
+    let bestVal = 0;
+    Object.entries(course.stats).forEach(([k, val]) => {
+      if (val > bestVal && STAT_ICONS[k]) {
+        bestVal = val;
+        bestKey = k;
+      }
+    });
+    return bestKey;
+  }
+
   const ACADEMY_BONUS_STATS = {
     element: ["element", "craft", "perception"],
     barrier: ["barrier", "knowledge", "perception"],
@@ -282,7 +309,17 @@
     if (c.stats) {
       Object.entries(c.stats).forEach(([k, val]) => {
         const cls = val > 0 ? "chip-pos" : "chip-neg";
-        chips.push(`<span class="detail-chip ${cls}">${STAT_LABELS[k]} ${val > 0 ? `+${val}` : val}</span>`);
+        const valText = val > 0 ? `+${val}` : `${val}`;
+        if (STAT_ICONS[k]) {
+          chips.push(
+            `<span class="detail-chip ${cls}" title="${STAT_LABELS[k]}">` +
+              `<img class="detail-stat-icon" src="${STAT_ICONS[k]}" alt="${STAT_LABELS[k]}" draggable="false">` +
+              `<span>${valText}</span>` +
+            `</span>`
+          );
+        } else {
+          chips.push(`<span class="detail-chip ${cls}">${STAT_LABELS[k]} ${valText}</span>`);
+        }
       });
     }
     if (c.gold) chips.push(`<span class="detail-chip chip-gold">薪資 +${c.gold} G</span>`);
@@ -359,7 +396,11 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `course-card${status.locked ? " is-locked" : ""}${isDetailMode ? " is-detail-clickable" : ""}`;
-      btn.innerHTML = `${status.locked ? "🔒 " : ""}${c.name}`;
+      const primaryKey = getPrimaryStatKey(c);
+      const iconHtml = primaryKey
+        ? `<img class="course-stat-icon" src="${STAT_ICONS[primaryKey]}" alt="${STAT_LABELS[primaryKey]}" draggable="false">`
+        : "";
+      btn.innerHTML = `${iconHtml}<span class="course-btn-name">${status.locked ? "🔒 " : ""}${c.name}</span>`;
 
       btn.addEventListener("mouseenter", () => {
         if (!status.locked || isDetailMode) playSfx(dom.sfxHover);
