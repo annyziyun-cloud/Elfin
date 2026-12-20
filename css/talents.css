@@ -204,14 +204,14 @@ body {
   display: flex;
   flex-direction: column;
   padding-left: 3.6cqw;
-  margin-top: 1.4cqw; /* 原為 1.6cqw，微往上提 */
-  gap: 1.05cqw;
+  margin-top: 1.4cqw;
+  gap: 1.02cqw; /* 微收間距，讓第 4、5 條不往下偏 */
 }
 
 .panel-magic .stat-list {
   padding-left: 3.5cqw;
-  margin-top: 1.35cqw; /* 原為 1.55cqw，微往上提 */
-  gap: 1.55cqw;
+  margin-top: 1.35cqw;
+  gap: 1.35cqw; /* 原為 1.55cqw，讓「結界」對齊手繪框 */
 }
 
 .stat-row {
@@ -266,15 +266,20 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* 進度條本體：透明底槽，精準疊在底圖的手繪條框內 */
+/* 進度條本體：透明底槽，往上提並微調高度，精準疊在手繪條框正中央 */
 .stat-track {
   width: 100%;
-  height: 1.02cqw;
+  height: 0.96cqw;
   border-radius: 999px;
   background: transparent;
   border: none;
   overflow: hidden;
-  padding: 0.1cqw;
+  padding: 0.08cqw;
+  transform: translateY(-0.48cqw);
+}
+
+.panel-magic .stat-track {
+  transform: translateY(-0.44cqw);
 }
 
 .stat-fill {
