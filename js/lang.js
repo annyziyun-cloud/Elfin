@@ -185,7 +185,19 @@ const ELFIN_DICT = {
     streetShopBook: "Library",
     streetShopForm: "Clinic",
     streetShopTicket: "Theater",
-    streetShopComingSoon: "{name} is preparing to open!"
+    streetShopComingSoon: "{name} is preparing to open!",
+
+    // 安排日程（schedule.html）
+    scheduleTitle: "Schedule",
+    scheduleWeekPlan: "Weekly Plan (7 Slots)",
+    scheduleClear: "Clear",
+    scheduleRun: "Run Schedule",
+    scheduleTabMagic: "Magic",
+    scheduleTabCourse: "Courses",
+    scheduleTabIntern: "Internships",
+    scheduleTabDaily: "Daily",
+    scheduleResultTitle: "Weekly Summary",
+    scheduleResultOk: "OK"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -372,7 +384,19 @@ const ELFIN_DICT = {
     streetShopBook: "圖書館",
     streetShopForm: "診所",
     streetShopTicket: "劇團",
-    streetShopComingSoon: "「{name}」籌備中，敬請期待！"
+    streetShopComingSoon: "「{name}」籌備中，敬請期待！",
+
+    // 安排日程（schedule.html）
+    scheduleTitle: "安排日程",
+    scheduleWeekPlan: "本週排程（7 格）",
+    scheduleClear: "清空排程",
+    scheduleRun: "執行本週日程",
+    scheduleTabMagic: "魔法",
+    scheduleTabCourse: "課程",
+    scheduleTabIntern: "實習",
+    scheduleTabDaily: "日常",
+    scheduleResultTitle: "本週日程結算",
+    scheduleResultOk: "確認"
   }
 };
 
