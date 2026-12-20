@@ -402,16 +402,31 @@ body {
   background: url("../assets/images/schedule/icon-class-short.png") center / 100% 100% no-repeat;
   color: var(--ink-light);
   font-family: inherit;
-  font-size: 1.35cqw;
+  font-size: 1.28cqw;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4cqw;
-  padding: 0 1cqw;
+  gap: 0.65cqw;
+  padding: 0 1.2cqw;
   transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.course-stat-icon {
+  width: 2.35cqw;
+  height: 2.35cqw;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0.12cqw 0.2cqw rgba(45, 30, 20, 0.28));
+  pointer-events: none;
+}
+
+.course-btn-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .course-card:hover {
@@ -546,11 +561,22 @@ body {
 }
 
 .detail-chip {
-  padding: 0.22cqw 0.75cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35cqw;
+  padding: 0.28cqw 0.78cqw;
   border-radius: 999px;
   background: #efe5d8;
-  font-size: 1.05cqw;
+  font-size: 1.08cqw;
   font-weight: 700;
+}
+
+.detail-stat-icon {
+  width: 1.45cqw;
+  height: 1.45cqw;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .chip-pos { color: var(--pos-green); }
