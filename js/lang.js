@@ -197,7 +197,11 @@ const ELFIN_DICT = {
     scheduleTabIntern: "Internships",
     scheduleTabDaily: "Daily",
     scheduleResultTitle: "Weekly Summary",
-    scheduleResultOk: "OK"
+    scheduleResultOk: "OK",
+    scheduleWeekTitle: "Weekly Plan",
+    scheduleDetailBtn: "DETAIL",
+    scheduleDetailModeHint: "Detail Mode: Click any course to inspect",
+    scheduleClose: "Close"
   },
   zh: {
     // 封面頁主選單右側中文
@@ -396,7 +400,11 @@ const ELFIN_DICT = {
     scheduleTabIntern: "實習",
     scheduleTabDaily: "日常",
     scheduleResultTitle: "本週日程結算",
-    scheduleResultOk: "確認"
+    scheduleResultOk: "確認",
+    scheduleWeekTitle: "本週排程",
+    scheduleDetailBtn: "詳情",
+    scheduleDetailModeHint: "查看模式：點擊任意課程檢視詳情",
+    scheduleClose: "關閉"
   }
 };
 
