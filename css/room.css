@@ -126,33 +126,38 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* ================= 4. 左側「靜態養成與狀態管理」可收合面板 ================= */
+/* ================= 4. 左側「靜態養成與狀態管理」手繪可收合面板 ================= */
 .left-panel-wrap {
   position: absolute;
-  left: 2.8%;
-  top: 25.5%;
+  left: 1.8%;
+  top: 23.5%;
+  width: 26.8cqw;
+  height: 33.8cqw;
   z-index: 10;
   display: flex;
   align-items: center;
+  background: url("../assets/images/room/icon-left.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0.65cqw 1.4cqw rgba(58, 38, 22, 0.24));
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* 收合時剛好只露出右側手繪小標籤 */
 .left-panel-wrap.is-collapsed {
-  transform: translateX(calc(-100% + 2.8cqw));
+  transform: translateX(calc(-100% + 4.2cqw));
 }
 
 .left-panel-card {
-  width: 22.8cqw;
-  padding: 2.2cqw 1.8cqw 1.9cqw;
-  background: linear-gradient(180deg, rgba(252, 245, 232, 0.96) 0%, rgba(243, 230, 209, 0.96) 100%);
-  border: 0.24cqw solid var(--panel-border);
-  border-radius: 2.2cqw;
-  box-shadow:
-    0 0.8cqw 2cqw var(--shadow-warm),
-    inset 0 0 0 0.32cqw rgba(255, 252, 244, 0.72);
+  width: 84%;
+  height: 100%;
+  padding: 2.8cqw 2cqw 2.4cqw 2.8cqw;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 1.45cqw;
+  justify-content: space-between;
+  gap: 0.6cqw;
 }
 
 .player-identity {
@@ -160,20 +165,20 @@ body {
   align-items: baseline;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.55cqw;
-  padding-bottom: 0.3cqw;
-  border-bottom: 0.12cqw dashed rgba(140, 109, 82, 0.4);
+  gap: 0.45cqw;
+  padding-bottom: 0.45cqw;
+  border-bottom: 0.14cqw dashed rgba(140, 109, 82, 0.45);
 }
 
 .player-name {
-  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
-  font-size: 1.95cqw;
+  font-family: var(--font-hand);
+  font-size: 2.1cqw;
   font-weight: 700;
   color: var(--ink-dark);
 }
 
 .player-age-week {
-  font-size: 1.28cqw;
+  font-size: 1.38cqw;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -181,113 +186,101 @@ body {
 .left-text-menu {
   display: flex;
   flex-direction: column;
-  gap: 0.95cqw;
+  gap: 0.55cqw;
 }
 
+/* 中間三條選項：套用 icon-left2.png 緞帶 */
 .left-menu-btn {
   width: 100%;
-  padding: 0.68cqw 1cqw;
-  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
-  font-size: 1.55cqw;
+  height: 4.35cqw;
+  padding: 0 1.4cqw 0.35cqw;
+  font-family: var(--font-hand);
+  font-size: 1.72cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-dark);
-  background: linear-gradient(180deg, #eadbc1 0%, var(--btn-fill) 100%);
-  border: 0.18cqw solid #6e523a;
-  border-radius: 0.7cqw;
-  box-shadow: 0 0.25cqw 0 rgba(105, 76, 51, 0.35);
+  background: url("../assets/images/room/icon-left2.png") center / 100% 100% no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
 
 .left-menu-btn:hover {
-  background: linear-gradient(180deg, #f4e8d2 0%, var(--btn-hover) 100%);
-  transform: translateY(-0.12cqw);
-  box-shadow: 0 0.36cqw 0.5cqw rgba(105, 76, 51, 0.28);
+  filter: brightness(1.04) drop-shadow(0 0.25cqw 0.4cqw rgba(68, 44, 24, 0.2));
+  transform: translateY(-0.14cqw) scale(1.02);
 }
 
 .left-menu-btn:active {
-  transform: translateY(0.08cqw);
+  transform: translateY(0.06cqw) scale(0.98);
 }
 
+/* 下方三個手繪無框圖示 */
 .left-icon-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.75cqw;
-  padding-top: 0.35cqw;
+  gap: 0.4cqw;
+  padding: 0.2cqw 0.3cqw 0;
 }
 
 .left-icon-btn {
+  aspect-ratio: 1 / 1;
+  padding: 0.1cqw;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.28cqw;
-  padding: 0.55cqw 0.3cqw 0.45cqw;
-  background: rgba(255, 252, 245, 0.88);
-  border: 0.15cqw solid rgba(140, 109, 82, 0.45);
-  border-radius: 0.95cqw;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   cursor: pointer;
-  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .left-icon-btn img {
-  width: 3.4cqw;
-  height: 3.4cqw;
+  width: 5.2cqw;
+  height: 5.2cqw;
   object-fit: contain;
   pointer-events: none;
+  filter: drop-shadow(0 0.18cqw 0.3cqw rgba(68, 44, 24, 0.16));
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 .left-icon-caption {
-  font-size: 0.86cqw;
-  font-weight: 700;
-  color: var(--ink-soft);
-  line-height: 1.1;
-  white-space: nowrap;
+  display: none;
 }
 
-.left-icon-btn:hover {
-  background: #ffffff;
-  border-color: var(--panel-border);
-  transform: translateY(-0.18cqw);
+.left-icon-btn:hover img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0.28cqw 0.45cqw rgba(68, 44, 24, 0.24));
 }
 
-.left-icon-btn:active {
-  transform: scale(0.96);
+.left-icon-btn:active img {
+  transform: scale(0.95);
 }
 
-/* 左側收合拉柄 */
+/* 左側收合拉柄：透明熱區，精準疊在 icon-left.png 右側畫好的小標籤上 */
 .left-collapse-handle {
-  width: 3cqw;
-  height: 5.6cqw;
-  margin-left: -0.2cqw;
-  background: linear-gradient(180deg, #b89977 0%, #9b7d5e 100%);
-  border: 0.18cqw solid #6d523a;
-  border-left: none;
-  border-radius: 0 1cqw 1cqw 0;
-  color: #fff8ee;
-  font-size: 1.2cqw;
-  display: grid;
-  place-items: center;
+  position: absolute;
+  right: 1.5%;
+  top: 41%;
+  width: 14.5%;
+  height: 18%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: transparent; /* 隱藏原本文字箭頭，改顯示底圖上的手繪三角形 */
   cursor: pointer;
-  box-shadow: 0.35cqw 0.35cqw 0.9cqw rgba(68, 44, 24, 0.25);
-  transition: filter 0.16s ease, transform 0.16s ease;
-}
-
-.left-collapse-handle:hover {
-  filter: brightness(1.08);
 }
 
 .handle-arrow {
-  display: inline-block;
-  transition: transform 0.3s ease;
+  display: none;
 }
 
-.left-panel-wrap.is-collapsed .handle-arrow {
-  transform: rotate(180deg);
-}
-
-/* ================= 5. 右側「動態活動與日程決策」預設收合抽屜 ================= */
+/* ================= 5. 右側「動態活動與日程決策」手繪緞帶抽屜 ================= */
 .right-drawer-nav {
   position: absolute;
   right: 0;
@@ -296,40 +289,57 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 1.35cqw;
+  gap: 1.1cqw;
 }
 
 .right-drawer-btn {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1.2cqw;
-  height: 6.4cqw;
-  width: 8.8cqw; /* 預設收合：只露圖示 */
-  padding: 0 1.4cqw 0 1.5cqw;
-  background: rgba(251, 244, 232, 0.95);
-  border: 0.2cqw solid #765940;
-  border-right: none;
-  border-radius: 3.2cqw 0 0 3.2cqw;
-  box-shadow: -0.35cqw 0.45cqw 1.1cqw var(--shadow-warm);
+  gap: 0.85cqw;
+  height: 6.6cqw;
+  width: 9.2cqw; /* 預設收合：剛好露出左側燕尾與手繪圖示 */
+  padding: 0 1.4cqw 0 2.5cqw;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: -1.8cqw center; /* 吃掉 PNG 左側透明留白 */
+  background-size: 25cqw auto;         /* 固定底圖總寬，展開時自然露出後半段緞帶 */
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(-0.25cqw 0.35cqw 0.65cqw rgba(58, 38, 22, 0.24));
   color: var(--ink-dark);
   cursor: pointer;
   overflow: hidden;
   transition:
     width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease,
+    filter 0.2s ease,
     transform 0.16s ease;
 }
 
+/* 四個抽屜分別套用對應的手繪緞帶圖 */
+.right-drawer-btn:nth-child(1) {
+  background-image: url("../assets/images/room/icon-schedule.png");
+}
+.right-drawer-btn:nth-child(2) {
+  background-image: url("../assets/images/room/icon-diary.png");
+}
+.right-drawer-btn:nth-child(3) {
+  background-image: url("../assets/images/room/icon-mailbox.png");
+}
+.right-drawer-btn:nth-child(4) {
+  background-image: url("../assets/images/room/icon-outing.png");
+}
+
 .right-drawer-btn:hover {
-  background: #fff9ef;
+  filter: brightness(1.04) drop-shadow(-0.35cqw 0.45cqw 0.8cqw rgba(58, 38, 22, 0.3));
 }
 
 .right-drawer-btn.is-expanded {
-  width: 21.5cqw; /* 展開後拉出完整標題 */
-  background: linear-gradient(90deg, var(--gold-start) 0%, var(--gold-end) 100%);
-  box-shadow: -0.5cqw 0.6cqw 1.5cqw rgba(68, 44, 24, 0.3);
+  width: 21.5cqw; /* 展開後拉出整條手繪緞帶與標題 */
 }
 
+/* 保留透明容器給未讀紅點定位，隱藏原本獨立的小圖示 img */
 .right-icon-wrap {
   position: relative;
   flex-shrink: 0;
@@ -340,17 +350,15 @@ body {
 }
 
 .right-icon-wrap img {
-  width: 4.3cqw;
-  height: 4.3cqw;
-  object-fit: contain;
-  pointer-events: none;
+  display: none;
 }
 
 .right-drawer-label {
-  font-family: "Cormorant Garamond", "Noto Sans TC", serif;
-  font-size: 1.85cqw;
+  font-family: var(--font-hand);
+  font-size: 1.9cqw;
   font-weight: 700;
   letter-spacing: 0.06em;
+  color: var(--ink-dark);
   white-space: nowrap;
   opacity: 0;
   transform: translateX(0.8cqw);
@@ -365,8 +373,8 @@ body {
 /* 信封未讀小紅點 */
 .mail-unread-dot {
   position: absolute;
-  top: 0.15cqw;
-  right: 0.1cqw;
+  top: 0.2cqw;
+  right: 0.2cqw;
   width: 1.05cqw;
   height: 1.05cqw;
   border-radius: 50%;
@@ -688,51 +696,7 @@ body {
   color: var(--ink-soft);
 }
 
-/* ================= 10. 左側無框放大圖示與緊湊內距 ================= */
-.left-panel-card {
-  padding: 1.75cqw 1.35cqw 1.45cqw;
-  gap: 1.15cqw;
-}
-
-.left-icon-row {
-  gap: 0.45cqw;
-  padding-top: 0.1cqw;
-}
-
-.left-icon-btn {
-  aspect-ratio: 1 / 1;
-  padding: 0.15cqw;
-  gap: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.left-icon-btn img {
-  width: 5.8cqw;
-  height: 5.8cqw;
-  object-fit: contain;
-  filter: drop-shadow(0 0.18cqw 0.3cqw rgba(68, 44, 24, 0.16));
-  transition: transform 0.18s ease, filter 0.18s ease;
-}
-
-.left-icon-btn:hover {
-  background: transparent;
-  border: none;
-  transform: none;
-}
-
-.left-icon-btn:hover img {
-  transform: scale(1.1);
-  filter: drop-shadow(0 0.28cqw 0.45cqw rgba(68, 44, 24, 0.24));
-}
-
-.left-icon-btn:active img {
-  transform: scale(0.96);
-}
-
-/* ================= 11. 大廳快速設定小視窗 ================= */
+/* ================= 10. 大廳快速設定小視窗 ================= */
 .room-settings-card {
   width: min(36cqw, 88%);
   padding: 2.1cqw 2.5cqw 2.4cqw;
@@ -852,7 +816,7 @@ body {
   box-shadow: 0 0.18cqw 0.4cqw rgba(68, 44, 24, 0.25);
 }
 
-/* ================= 12. 手寫跳動字體 ＋ 底部低調提示 Loading ================= */
+/* ================= 11. 手寫跳動字體 ＋ 底部低調提示 Loading ================= */
 .room-loading-overlay {
   position: absolute;
   inset: 0;
@@ -961,7 +925,7 @@ body {
   pointer-events: none;
 }
 
-/* ================= 13. 大廳全區手寫字體統一 ================= */
+/* ================= 12. 大廳全區手寫字體統一 ================= */
 .room-stage,
 .room-stage button,
 .room-stage input,
@@ -1031,7 +995,7 @@ body {
   font-size: 1.48cqw;
 }
 
-/* ================= 14. 獨立子模組（bag.html 等）模糊背景遮罩 ================= */
+/* ================= 13. 獨立子模組（bag.html 等）模糊背景遮罩 ================= */
 .room-module-overlay {
   position: absolute;
   inset: 0;
