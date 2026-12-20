@@ -16,7 +16,7 @@
   <script src="js/schedule.js" defer></script>
 </head>
 <body>
-  <main class="schedule-stage" aria-label="My Elfin 安排日程頁面">
+  <main class="schedule-stage" id="scheduleStage" aria-label="My Elfin 安排日程頁面">
 
     <!-- 房間虛化底圖 -->
     <img
@@ -29,87 +29,101 @@
     >
     <div class="room-scrim" aria-hidden="true"></div>
 
-    <!-- 中央手帳卡片 -->
-    <section class="schedule-card" aria-labelledby="schedulePageTitle">
+    <!-- 手繪水彩主底圖（16:9 對齊） -->
+    <img
+      class="schedule-paper-bg"
+      src="assets/images/schedule/bg-schedule.png"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
 
-      <!-- 左上返回 / 右上關閉 -->
-      <button type="button" class="card-nav-btn btn-back" id="btnBack" aria-label="返回">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 14L4 9l5-5"></path>
-          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
-        </svg>
-      </button>
+    <!-- 左上返回 / 右上關閉（SVG 代碼生成） -->
+    <button type="button" class="card-nav-btn btn-back" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 14L4 9l5-5"></path>
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+      </svg>
+    </button>
 
-      <button type="button" class="card-nav-btn btn-close" id="btnClose" aria-label="關閉">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-        </svg>
-      </button>
+    <button type="button" class="card-nav-btn btn-close" id="btnClose" aria-label="關閉">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
 
-      <!-- 頂部標題與即時狀態列 -->
-      <header class="schedule-header">
-        <h1 class="schedule-title" id="schedulePageTitle" data-i18n="scheduleTitle">安排日程</h1>
-        <div class="status-strip">
-          <span class="status-pill" id="hudAgeWeek">5歲 · 第 1 週</span>
-          <span class="status-pill" id="hudAcademy">奧蕾莉亞元素學院</span>
-          <span class="status-pill" id="hudGold">0 G</span>
-          <span class="status-pill pill-stress" id="hudStress">壓力 50 / 100</span>
-          <span class="status-pill pill-sick" id="hudSickBadge" hidden>生病中（無法獲得正向數值）</span>
+    <!-- 頂部資訊：對齊底圖上的金幣與壓力緞帶 -->
+    <div class="ribbon-value ribbon-gold" id="hudGold" aria-label="持有金幣">0 G</div>
+    <div class="ribbon-value ribbon-stress" id="hudStress" aria-label="目前壓力">50 / 100</div>
+    <div class="sick-badge" id="hudSickBadge" hidden>生病中（無正向成長）</div>
+
+    <!-- 右上角 DETAIL 切換按鍵（方案 A：查看模式） -->
+    <button
+      type="button"
+      class="btn-detail"
+      id="btnDetailMode"
+      aria-pressed="false"
+    >
+      <span class="btn-detail-text" data-i18n="scheduleDetailBtn">DETAIL</span>
+    </button>
+    <div class="detail-mode-banner" id="detailModeBanner" hidden data-i18n="scheduleDetailModeHint">
+      查看模式：點擊任意課程檢視詳情
+    </div>
+
+    <!-- 左欄：本週排程（對齊底圖左側虛線框與 7 條虛線格） -->
+    <h2 class="left-panel-title" data-i18n="scheduleWeekTitle">本週排程</h2>
+    <div class="week-slots" id="weekSlots" aria-label="本週七日排程"></div>
+
+    <!-- 左下角：清空 / 執行日程 緞帶按鍵 -->
+    <button type="button" class="ribbon-action-btn btn-clean" id="btnClearSlots">
+      <span data-i18n="scheduleClear">清空</span>
+    </button>
+    <button type="button" class="ribbon-action-btn btn-start" id="btnRunWeek" disabled>
+      <span data-i18n="scheduleRun">執行日程</span>
+    </button>
+
+    <!-- 右欄上方：4 個分類分頁標籤 -->
+    <div class="tab-bar" id="tabBar" role="tablist">
+      <button type="button" class="tab-btn is-active" data-tab="magic" role="tab" data-i18n="scheduleTabMagic">魔法</button>
+      <button type="button" class="tab-btn" data-tab="course" role="tab" data-i18n="scheduleTabCourse">課程</button>
+      <button type="button" class="tab-btn" data-tab="intern" role="tab" data-i18n="scheduleTabIntern">實習</button>
+      <button type="button" class="tab-btn" data-tab="daily" role="tab" data-i18n="scheduleTabDaily">日常</button>
+    </div>
+
+    <!-- 右欄下方：2 欄課程按鈕清單（對齊底圖右側虛線格） -->
+    <div class="course-list" id="courseList" aria-label="課程清單"></div>
+
+    <!-- 開發測試工具列（置於最底端，不遮擋主視覺；正式版可整塊移除） -->
+    <footer class="dev-bar" aria-label="測試工具列">
+      <span class="dev-info" id="hudAgeAcademy">5歲 · 元素學院</span>
+      <button type="button" class="dev-btn" data-preset="age5_none">5歲未入學</button>
+      <button type="button" class="dev-btn" data-preset="age5_el">5歲元素</button>
+      <button type="button" class="dev-btn" data-preset="age9_el">9歲</button>
+      <button type="button" class="dev-btn" data-preset="age13_el">13歲</button>
+      <button type="button" class="dev-btn" id="btnTestGold">+100G</button>
+      <button type="button" class="dev-btn" id="btnTestClinic">去診所</button>
+      <button type="button" class="dev-btn dev-btn-reset" id="btnResetAll">一鍵還原原始值</button>
+    </footer>
+
+    <!-- 課程詳情小卡彈窗（DETAIL 模式點擊課程開啟） -->
+    <div class="modal-overlay" id="detailModal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <div class="modal-head">
+          <h3 class="modal-title" id="detailModalTitle">課程名稱</h3>
+          <span class="modal-progress" id="detailModalProgress">0 / 20 堂</span>
         </div>
-      </header>
-
-      <!-- 雙欄主體：左 7 格週排程 / 右課程與分類分頁 -->
-      <div class="schedule-layout">
-
-        <!-- 左欄：本週 7 天排程 -->
-        <section class="plan-panel" aria-label="本週七日行程">
-          <div class="panel-top">
-            <h2 class="panel-heading" data-i18n="scheduleWeekPlan">本週排程（7 格）</h2>
-            <span class="slot-counter" id="slotCounter">0 / 7</span>
-          </div>
-
-          <div class="week-slots" id="weekSlots"></div>
-
-          <div class="plan-actions">
-            <button type="button" class="action-btn btn-secondary" id="btnClearSlots" data-i18n="scheduleClear">清空排程</button>
-            <button type="button" class="action-btn btn-primary" id="btnRunWeek" disabled data-i18n="scheduleRun">執行本週日程</button>
-          </div>
-        </section>
-
-        <!-- 右欄：分類分頁與可選清單 -->
-        <section class="catalog-panel" aria-label="課程與活動清單">
-          <div class="tab-bar" id="tabBar" role="tablist">
-            <button type="button" class="tab-btn is-active" data-tab="magic" role="tab" data-i18n="scheduleTabMagic">魔法</button>
-            <button type="button" class="tab-btn" data-tab="course" role="tab" data-i18n="scheduleTabCourse">課程</button>
-            <button type="button" class="tab-btn" data-tab="intern" role="tab" data-i18n="scheduleTabIntern">實習</button>
-            <button type="button" class="tab-btn" data-tab="daily" role="tab" data-i18n="scheduleTabDaily">日常</button>
-          </div>
-
-          <div class="course-list" id="courseList"></div>
-        </section>
-
+        <div class="modal-body" id="detailModalBody"></div>
+        <button type="button" class="modal-ok-btn" id="btnDetailClose" data-i18n="scheduleClose">關閉</button>
       </div>
-
-      <!-- 開發測試工具列（確認運作正常後可整塊移除） -->
-      <footer class="dev-bar" aria-label="測試工具列">
-        <span class="dev-label">測試模式：</span>
-        <button type="button" class="dev-btn" data-preset="age5_none">5歲未入學</button>
-        <button type="button" class="dev-btn" data-preset="age5_el">5歲元素</button>
-        <button type="button" class="dev-btn" data-preset="age9_el">9歲(開進階/實習)</button>
-        <button type="button" class="dev-btn" data-preset="age13_el">13歲(關基礎/開專精)</button>
-        <button type="button" class="dev-btn" id="btnTestClinic">模擬去診所</button>
-        <button type="button" class="dev-btn dev-btn-reset" id="btnResetAll">一鍵還原原始值</button>
-      </footer>
-
-    </section>
+    </div>
 
     <!-- 本週結算彈窗 -->
-    <div class="result-modal" id="resultModal" hidden>
-      <div class="result-box" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
-        <h2 class="result-title" id="resultTitle" data-i18n="scheduleResultTitle">本週日程結算</h2>
-        <div class="result-body" id="resultBody"></div>
-        <button type="button" class="action-btn btn-primary result-ok-btn" id="btnResultOk" data-i18n="scheduleResultOk">確認</button>
+    <div class="modal-overlay" id="resultModal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <h3 class="modal-title" id="resultTitle" data-i18n="scheduleResultTitle">本週日程結算</h3>
+        <div class="modal-body" id="resultBody"></div>
+        <button type="button" class="modal-ok-btn" id="btnResultOk" data-i18n="scheduleResultOk">確認</button>
       </div>
     </div>
 
