@@ -129,10 +129,10 @@ body {
 /* ================= 4. 左側「靜態養成與狀態管理」手繪可收合面板 ================= */
 .left-panel-wrap {
   position: absolute;
-  left: 1.8%;
-  top: 23.5%;
-  width: 26.8cqw;
-  height: 33.8cqw;
+  left: 1.5%;
+  top: 21.5%;
+  width: 30.5cqw;  /* 整體放大 */
+  height: 38.5cqw; /* 依原圖比例同步放大 */
   z-index: 10;
   display: flex;
   align-items: center;
@@ -143,13 +143,15 @@ body {
 
 /* 收合時剛好只露出右側手繪小標籤 */
 .left-panel-wrap.is-collapsed {
-  transform: translateX(calc(-100% + 4.2cqw));
+  transform: translateX(calc(-100% + 4.8cqw));
 }
 
 .left-panel-card {
-  width: 84%;
+  /* 精準對齊底圖紙張區域（避開左側透明留白與右側拉柄） */
+  margin-left: 10.5%;
+  width: 74.5%;
   height: 100%;
-  padding: 2.8cqw 2cqw 2.4cqw 2.8cqw;
+  padding: 3.4cqw 1.6cqw 3.8cqw;
   background: transparent;
   border: none;
   border-radius: 0;
@@ -166,19 +168,20 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.45cqw;
-  padding-bottom: 0.45cqw;
-  border-bottom: 0.14cqw dashed rgba(140, 109, 82, 0.45);
+  padding-top: 0.8cqw; /* 名字稍微往下移動 */
+  padding-bottom: 0;
+  border-bottom: none; /* 移除下方虛線 */
 }
 
 .player-name {
   font-family: var(--font-hand);
-  font-size: 2.1cqw;
+  font-size: 2.35cqw;
   font-weight: 700;
   color: var(--ink-dark);
 }
 
 .player-age-week {
-  font-size: 1.38cqw;
+  font-size: 1.5cqw;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -186,16 +189,17 @@ body {
 .left-text-menu {
   display: flex;
   flex-direction: column;
-  gap: 0.55cqw;
+  gap: 0.7cqw;
+  padding: 0 0.35cqw;
 }
 
 /* 中間三條選項：套用 icon-left2.png 緞帶 */
 .left-menu-btn {
   width: 100%;
-  height: 4.35cqw;
+  height: 4.9cqw;
   padding: 0 1.4cqw 0.35cqw;
   font-family: var(--font-hand);
-  font-size: 1.72cqw;
+  font-size: 1.9cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-dark);
@@ -219,12 +223,13 @@ body {
   transform: translateY(0.06cqw) scale(0.98);
 }
 
-/* 下方三個手繪無框圖示 */
+/* 下方三個手繪無框圖示：往右上方收攏避開葉子 */
 .left-icon-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.4cqw;
-  padding: 0.2cqw 0.3cqw 0;
+  gap: 0.5cqw;
+  padding: 0 0.5cqw;
+  margin-bottom: 0.5cqw;
 }
 
 .left-icon-btn {
@@ -241,8 +246,8 @@ body {
 }
 
 .left-icon-btn img {
-  width: 5.2cqw;
-  height: 5.2cqw;
+  width: 5.5cqw;
+  height: 5.5cqw;
   object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 0.18cqw 0.3cqw rgba(68, 44, 24, 0.16));
@@ -272,7 +277,7 @@ body {
   background: transparent;
   border: none;
   box-shadow: none;
-  color: transparent; /* 隱藏原本文字箭頭，改顯示底圖上的手繪三角形 */
+  color: transparent;
   cursor: pointer;
 }
 
