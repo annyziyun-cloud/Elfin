@@ -563,17 +563,17 @@ body {
 .detail-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.35cqw;
-  padding: 0.28cqw 0.78cqw;
+  gap: 0.45cqw;
+  padding: 0.32cqw 0.9cqw;
   border-radius: 999px;
   background: #efe5d8;
-  font-size: 1.08cqw;
+  font-size: 1.18cqw;
   font-weight: 700;
 }
 
 .detail-stat-icon {
-  width: 1.45cqw;
-  height: 1.45cqw;
+  width: 2.15cqw;
+  height: 2.15cqw;
   object-fit: contain;
   flex-shrink: 0;
   pointer-events: none;
