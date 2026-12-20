@@ -1,16 +1,12 @@
 /* ================= 1. 全域變數與歸零 ================= */
 :root {
   --bg-fallback: #e6dacb;
-  --card-bg: rgba(248, 242, 232, 0.96);
-  --card-border: rgba(138, 120, 110, 0.24);
-  --inset-bg: rgba(235, 224, 210, 0.48);
-  --ink-primary: #57453a;
-  --ink-muted: #8a786e;
-  --accent-gold: #cfa05d;
-  --accent-fill: #e8b872;
-  --pos-green: #4b7c54;
-  --neg-red: #b55347;
-  --sick-bg: #d96b5c;
+  --ink-primary: #574132;
+  --ink-light: #fffaf2;
+  --ink-muted: #8a7566;
+  --pos-green: #467850;
+  --neg-red: #b54d42;
+  --gold-text: #a86f23;
 }
 
 *,
@@ -32,11 +28,13 @@ body {
   overflow: hidden;
   background-color: var(--bg-fallback);
   font-family: "Quicksand", "jf open 粉圓體", "Noto Sans TC", sans-serif;
+  color: var(--ink-primary);
   display: grid;
   place-items: center;
+  user-select: none;
 }
 
-/* ================= 2. 16:9 舞台與房間虛化背景 ================= */
+/* ================= 2. 16:9 舞台與底圖 ================= */
 .schedule-stage {
   position: relative;
   width: min(100vw, calc(100dvh * 16 / 9));
@@ -44,8 +42,6 @@ body {
   container-type: inline-size;
   overflow: hidden;
   background: radial-gradient(circle at 30% 30%, #f2e8dc, #d9c8b4);
-  display: grid;
-  place-items: center;
 }
 
 .room-bg-blur {
@@ -56,433 +52,481 @@ body {
   object-fit: cover;
   filter: blur(4px);
   pointer-events: none;
-  user-select: none;
 }
 
 .room-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(68, 52, 42, 0.22);
+  background: rgba(68, 52, 42, 0.24);
   pointer-events: none;
 }
 
-/* ================= 3. 中央手帳卡片 ================= */
-.schedule-card {
-  position: relative;
-  z-index: 4;
-  width: 88%;
-  height: 88%;
-  padding: 2.6cqw 3.8cqw 2.2cqw;
-  border-radius: 2.4cqw;
-  background: var(--card-bg);
-  border: 1.5px solid var(--card-border);
-  box-shadow: 0 1.4cqw 3.8cqw rgba(58, 42, 32, 0.22);
-  color: var(--ink-primary);
-  display: flex;
-  flex-direction: column;
-  gap: 1.4cqw;
+.schedule-paper-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
 }
 
+/* ================= 3. 左上返回 / 右上關閉（SVG） ================= */
 .card-nav-btn {
   position: absolute;
-  top: 2cqw;
-  z-index: 6;
-  width: 3.2cqw;
-  height: 3.2cqw;
+  z-index: 8;
+  width: 3.6cqw;
+  height: 3.6cqw;
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: var(--ink-primary);
+  color: #6b4b35;
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0.82;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .card-nav-btn svg {
-  width: 2cqw;
-  height: 2cqw;
+  width: 2.4cqw;
+  height: 2.4cqw;
 }
 
 .card-nav-btn:hover {
-  opacity: 1;
-  background: rgba(138, 120, 110, 0.12);
+  color: #3f2a1d;
+  background: rgba(107, 75, 53, 0.12);
   transform: scale(1.08);
 }
 
-.btn-back { left: 2.4cqw; }
-.btn-close { right: 2.4cqw; }
+.btn-back {
+  left: 9.2%;
+  top: 10.6%;
+}
 
-/* ================= 4. 頂部標題與狀態條 ================= */
-.schedule-header {
+.btn-close {
+  right: 10.2%;
+  top: 11.4%;
+}
+
+/* ================= 4. 頂部金幣、壓力與 DETAIL 切換鈕 ================= */
+.ribbon-value {
+  position: absolute;
+  top: 18.2%;
+  height: 6.6%;
+  z-index: 6;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.7cqw;
-  flex-shrink: 0;
-}
-
-.schedule-title {
-  font-family: "Lora", "Quicksand", "Noto Serif TC", serif;
-  font-size: 2cqw;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.status-strip {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75cqw;
-}
-
-.status-pill {
-  padding: 0.3cqw 1cqw;
-  border-radius: 999px;
-  background: #e9dfd1;
-  font-size: 1.05cqw;
+  font-family: "Lora", "Quicksand", serif;
+  font-size: 1.75cqw;
   font-weight: 700;
   color: var(--ink-primary);
+  pointer-events: none;
 }
 
-.pill-stress.is-high {
-  background: #f2d5cd;
+.ribbon-gold {
+  left: 27.2%;
+  width: 11%;
+}
+
+.ribbon-stress {
+  left: 48%;
+  width: 11%;
+}
+
+.ribbon-stress.is-high {
   color: var(--neg-red);
 }
 
-.pill-sick {
-  background: var(--sick-bg);
+.sick-badge {
+  position: absolute;
+  left: 43.2%;
+  top: 12.6%;
+  z-index: 7;
+  padding: 0.22cqw 0.85cqw;
+  border-radius: 999px;
+  background: #d95f52;
   color: #fffdf8;
+  font-size: 0.95cqw;
+  font-weight: 700;
+  box-shadow: 0 0.2cqw 0.5cqw rgba(120, 40, 30, 0.25);
 }
 
-/* ================= 5. 雙欄主佈局 ================= */
-.schedule-layout {
-  flex: 1;
-  min-height: 0;
+/* DETAIL 折角紙片按鍵 */
+.btn-detail {
+  position: absolute;
+  left: 63.8%;
+  top: 17.5%;
+  width: 14.8%;
+  height: 7.4%;
+  z-index: 7;
+  border: none;
+  background: url("../assets/images/schedule/icon-detail.png") center / 100% 100% no-repeat;
+  cursor: pointer;
   display: grid;
-  grid-template-columns: 38% 1fr;
-  gap: 2.4cqw;
-}
-
-/* 左欄：本週 7 格 */
-.plan-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 1cqw;
-  padding: 1.4cqw 1.6cqw;
-  border-radius: 1.5cqw;
-  background: var(--inset-bg);
-  border: 1px solid rgba(138, 120, 110, 0.2);
-  min-height: 0;
-}
-
-.panel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.panel-heading {
-  font-size: 1.25cqw;
+  place-items: center;
+  font-family: "Lora", "Quicksand", serif;
+  font-size: 1.5cqw;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
-.slot-counter {
-  font-size: 1.1cqw;
+.btn-detail:hover {
+  transform: scale(1.04);
+}
+
+.btn-detail.is-active {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 0.55cqw rgba(224, 158, 62, 0.9)) brightness(1.04);
+  color: #8c4f1d;
+}
+
+.detail-mode-banner {
+  position: absolute;
+  left: 60.5%;
+  top: 12.2%;
+  z-index: 7;
+  padding: 0.22cqw 0.9cqw;
+  border-radius: 999px;
+  background: rgba(114, 78, 54, 0.92);
+  color: #fffaf2;
+  font-size: 0.95cqw;
   font-weight: 700;
-  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ================= 5. 左欄：本週排程（7 格） ================= */
+.left-panel-title {
+  position: absolute;
+  left: 13.1%;
+  top: 30.8%;
+  z-index: 6;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
 }
 
 .week-slots {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65cqw;
-  overflow-y: auto;
+  position: absolute;
+  left: 12.9%;
+  top: 36.2%;
+  width: 26%;
+  height: 40.8%;
+  z-index: 6;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 0.35cqw;
 }
 
 .day-slot {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.8cqw;
-  padding: 0.55cqw 1cqw;
-  border-radius: 0.85cqw;
-  border: 1.5px dashed rgba(138, 120, 110, 0.35);
-  background: rgba(255, 253, 249, 0.65);
-  color: var(--ink-muted);
-  font-size: 1.12cqw;
-  font-weight: 600;
-  cursor: default;
-  text-align: left;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
   font-family: inherit;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
-}
-
-.day-slot.is-filled {
-  border-style: solid;
-  border-color: var(--accent-gold);
-  background: #fffdf8;
-  color: var(--ink-primary);
-  cursor: pointer;
-}
-
-.day-slot.is-filled:hover {
-  background: #fdf4e4;
+  cursor: default;
 }
 
 .day-label {
-  font-size: 0.98cqw;
+  width: 26%;
+  padding-left: 0.6cqw;
+  text-align: left;
+  font-size: 1.15cqw;
   font-weight: 700;
-  color: var(--ink-muted);
-  min-width: 3.4cqw;
+  color: var(--ink-primary);
 }
 
-.day-content {
+.day-pill {
   flex: 1;
+  height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.8cqw;
+  font-size: 1.08cqw;
+  font-weight: 700;
+  color: var(--ink-light);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.day-remove {
-  font-size: 1.1cqw;
-  color: var(--ink-muted);
-}
-
-.plan-actions {
-  display: grid;
-  grid-template-columns: 0.9fr 1.3fr;
-  gap: 0.8cqw;
-}
-
-.action-btn {
-  padding: 0.7cqw 1cqw;
-  border-radius: 999px;
-  border: none;
-  font-family: inherit;
-  font-size: 1.15cqw;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+/* 填入課程後套用咖啡色長條圖檔 */
+.day-slot.is-filled {
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.btn-secondary {
-  background: #e2d5c4;
+.day-slot.is-filled .day-pill {
+  background: url("../assets/images/schedule/icon-class-long.png") center / 100% 100% no-repeat;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.day-slot.is-filled:hover .day-pill {
+  filter: brightness(1.06);
+  transform: scale(1.015);
+}
+
+/* 左下角：清空 / 執行日程 緞帶按鍵 */
+.ribbon-action-btn {
+  position: absolute;
+  top: 78.6%;
+  height: 6.6%;
+  z-index: 7;
+  border: none;
+  background-color: transparent;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  font-family: inherit;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
 }
 
-.btn-primary {
-  background: linear-gradient(90deg, #e7bc7a, #d49c4f);
-  color: #fffdf8;
-  box-shadow: 0 0.3cqw 0.8cqw rgba(160, 110, 42, 0.22);
+.btn-clean {
+  left: 13.8%;
+  width: 9.2%;
+  background-image: url("../assets/images/schedule/icon-clean.png");
+  padding-left: 2.4cqw;
 }
 
-.action-btn:hover:not(:disabled) {
-  transform: translateY(-0.1cqw);
+.btn-start {
+  left: 24.4%;
+  width: 13.6%;
+  background-image: url("../assets/images/schedule/icon-start.png");
 }
 
-.action-btn:disabled {
+.ribbon-action-btn:hover:not(:disabled) {
+  transform: scale(1.04);
+  filter: brightness(1.04);
+}
+
+.ribbon-action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ribbon-action-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* 右欄：分類分頁與課程清單 */
-.catalog-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 1cqw;
-  min-height: 0;
-}
-
+/* ================= 6. 右欄：4 個分頁標籤與課程清單 ================= */
 .tab-bar {
-  display: flex;
-  gap: 0.8cqw;
-  flex-shrink: 0;
+  position: absolute;
+  left: 43.2%;
+  top: 29.2%;
+  width: 45%;
+  height: 6.2%;
+  z-index: 7;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1cqw;
 }
 
 .tab-btn {
-  flex: 1;
-  padding: 0.55cqw 0.8cqw;
-  border-radius: 999px;
-  border: 1.5px solid rgba(138, 120, 110, 0.26);
-  background: rgba(255, 253, 249, 0.75);
-  color: var(--ink-muted);
+  border: none;
+  background: url("../assets/images/schedule/icon-unselect.png") center / 100% 100% no-repeat;
   font-family: inherit;
-  font-size: 1.18cqw;
+  font-size: 1.32cqw;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
   cursor: pointer;
-  transition: all 0.16s ease;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.tab-btn:hover {
+  transform: translateY(-0.12cqw);
 }
 
 .tab-btn.is-active {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: #fffdf8;
+  background-image: url("../assets/images/schedule/icon-select.png");
+  color: var(--ink-light);
 }
 
+/* 右側課程網格（2 欄，對齊底圖 2x4 虛線格） */
 .course-list {
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  left: 44.3%;
+  top: 38.4%;
+  width: 42.8%;
+  height: 45.6%;
+  z-index: 6;
   overflow-y: auto;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.9cqw;
-  align-content: start;
-  padding-right: 0.4cqw;
+  grid-auto-rows: 23.2%;
+  row-gap: 2.3%;
+  column-gap: 2.8%;
+  padding-right: 1.1cqw;
+}
+
+/* 自訂手繪風細長咖啡色捲軸 */
+.course-list::-webkit-scrollbar {
+  width: 0.65cqw;
+}
+
+.course-list::-webkit-scrollbar-track {
+  background: rgba(138, 117, 102, 0.14);
+  border-radius: 999px;
+}
+
+.course-list::-webkit-scrollbar-thumb {
+  background: #b59980;
+  border-radius: 999px;
+  border: 0.1cqw solid #f6efe4;
 }
 
 .course-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45cqw;
-  padding: 0.9cqw 1.1cqw;
-  border-radius: 1.1cqw;
-  border: 1.5px solid rgba(138, 120, 110, 0.22);
-  background: #fffdf9;
-  color: var(--ink-primary);
-  text-align: left;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: url("../assets/images/schedule/icon-class-short.png") center / 100% 100% no-repeat;
+  color: var(--ink-light);
   font-family: inherit;
+  font-size: 1.35cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.course-card:hover:not(:disabled) {
-  border-color: var(--accent-gold);
-  transform: translateY(-0.15cqw);
-  box-shadow: 0 0.4cqw 1cqw rgba(78, 56, 42, 0.12);
-}
-
-.course-card:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-  background: rgba(235, 226, 215, 0.7);
-}
-
-.course-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5cqw;
+  justify-content: center;
+  gap: 0.4cqw;
+  padding: 0 1cqw;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
 }
 
-.course-name {
-  font-size: 1.18cqw;
-  font-weight: 700;
+.course-card:hover {
+  transform: scale(1.025);
+  filter: brightness(1.06);
 }
 
-.course-progress {
-  font-size: 0.92cqw;
-  font-weight: 700;
-  color: var(--ink-muted);
-  white-space: nowrap;
+.course-card.is-locked {
+  opacity: 0.48;
+  filter: grayscale(0.45);
 }
 
-.course-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35cqw;
-  font-size: 0.92cqw;
-  font-weight: 700;
+.course-card.is-locked:not(.is-detail-clickable) {
+  cursor: not-allowed;
 }
 
-.tag-pos { color: var(--pos-green); }
-.tag-neg { color: var(--neg-red); }
-.tag-gold { color: #b57b2a; }
-.tag-stress { color: var(--ink-muted); }
-
-.course-lock-reason {
-  font-size: 0.9cqw;
-  color: var(--neg-red);
-  font-weight: 600;
+.schedule-stage.is-detail-mode .course-card:hover,
+.schedule-stage.is-detail-mode .day-slot.is-filled:hover .day-pill {
+  filter: drop-shadow(0 0 0.35cqw rgba(224, 158, 62, 0.85)) brightness(1.06);
 }
 
 .empty-hint {
   grid-column: 1 / -1;
+  align-self: center;
   text-align: center;
-  padding: 3cqw 1cqw;
   font-size: 1.25cqw;
-  color: var(--ink-muted);
-}
-
-/* ================= 6. 測試工具列 ================= */
-.dev-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6cqw;
-  padding-top: 0.8cqw;
-  border-top: 1px dashed rgba(138, 120, 110, 0.3);
-  flex-shrink: 0;
-}
-
-.dev-label {
-  font-size: 0.95cqw;
   font-weight: 700;
   color: var(--ink-muted);
 }
 
+/* ================= 7. 底部測試列（不遮擋主紙張） ================= */
+.dev-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 0.8%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.25cqw 0.9cqw;
+  border-radius: 999px;
+  background: rgba(58, 43, 33, 0.82);
+  color: #fffaf2;
+}
+
+.dev-info {
+  font-size: 0.9cqw;
+  font-weight: 700;
+  padding-right: 0.4cqw;
+  color: #f3d7a8;
+}
+
 .dev-btn {
-  padding: 0.32cqw 0.85cqw;
-  border-radius: 0.6cqw;
-  border: 1px solid rgba(138, 120, 110, 0.32);
-  background: #f3eadf;
-  color: var(--ink-primary);
+  padding: 0.2cqw 0.65cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 242, 0.28);
+  background: rgba(255, 250, 242, 0.14);
+  color: #fffaf2;
   font-family: inherit;
-  font-size: 0.92cqw;
+  font-size: 0.85cqw;
   font-weight: 700;
   cursor: pointer;
 }
 
 .dev-btn:hover {
-  background: #e8dac9;
+  background: rgba(255, 250, 242, 0.28);
 }
 
 .dev-btn-reset {
-  background: #e8c7c1;
-  border-color: #c98f85;
-  color: #6e2f26;
+  background: rgba(217, 95, 82, 0.78);
+  border-color: rgba(255, 210, 200, 0.5);
 }
 
-.dev-btn-reset:hover {
-  background: #dfb4ac;
-}
-
-/* ================= 7. 結算彈窗 ================= */
-.result-modal {
+/* ================= 8. 詳情小卡 & 結算彈窗 ================= */
+.modal-overlay {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background: rgba(54, 40, 30, 0.45);
+  background: rgba(54, 40, 30, 0.48);
   display: grid;
   place-items: center;
 }
 
-.result-box {
-  width: 46cqw;
+.modal-box {
+  width: 44cqw;
   max-height: 76%;
-  padding: 2.2cqw 2.6cqw;
+  padding: 2cqw 2.4cqw;
   border-radius: 1.8cqw;
   background: #faf4ea;
-  border: 1.5px solid var(--card-border);
-  box-shadow: 0 1cqw 3cqw rgba(40, 26, 16, 0.3);
+  border: 2px solid rgba(138, 117, 102, 0.35);
+  box-shadow: 0 1cqw 3cqw rgba(40, 26, 16, 0.32);
   display: flex;
   flex-direction: column;
-  gap: 1.2cqw;
+  gap: 1.1cqw;
   color: var(--ink-primary);
 }
 
-.result-title {
-  font-family: "Lora", serif;
-  font-size: 1.7cqw;
-  text-align: center;
+.modal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px dashed rgba(138, 117, 102, 0.35);
+  padding-bottom: 0.6cqw;
 }
 
-.result-body {
+.modal-title {
+  font-family: "Lora", "Quicksand", serif;
+  font-size: 1.65cqw;
+  font-weight: 700;
+}
+
+.modal-progress {
+  font-size: 1.1cqw;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.modal-body {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -491,7 +535,46 @@ body {
   line-height: 1.55;
 }
 
-.result-ok-btn {
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55cqw;
+}
+
+.detail-chip {
+  padding: 0.22cqw 0.75cqw;
+  border-radius: 999px;
+  background: #efe5d8;
+  font-size: 1.05cqw;
+  font-weight: 700;
+}
+
+.chip-pos { color: var(--pos-green); }
+.chip-neg { color: var(--neg-red); }
+.chip-gold { color: var(--gold-text); }
+
+.detail-lock-box {
+  padding: 0.6cqw 0.9cqw;
+  border-radius: 0.8cqw;
+  background: rgba(181, 77, 66, 0.12);
+  color: var(--neg-red);
+  font-weight: 700;
+}
+
+.modal-ok-btn {
   align-self: center;
-  min-width: 12cqw;
+  min-width: 11cqw;
+  padding: 0.6cqw 1.6cqw;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #e7bc7a, #d49c4f);
+  color: #fffdf8;
+  font-family: inherit;
+  font-size: 1.15cqw;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-ok-btn:hover {
+  filter: brightness(1.05);
 }
