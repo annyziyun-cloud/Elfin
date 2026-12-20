@@ -36,7 +36,7 @@
   };
 
   /* ================= 2. 完整課程、實習、日常資料庫 ================= */
-  // 壓力規則：基礎 +5 / 進階 +8 / 專精 +10 / 實習 +6 / 出遊 -5 / 休息 -3
+  // 壓力規則：基礎 +5 / 進階 +8 / 專精 +10 / 實習 +6 / 出遊 -5 (花費 30 G) / 休息 -3
   const COURSES = [
     // --- 第一階段（5-8歲）基礎魔法 ---
     { id: "bm_el_1", tab: "magic", tier: "basic", name: "基礎元素 (一)", target: 20, nextId: "bm_el_2", stress: 5, stats: { knowledge: -2, craft: 3, charm: 2, physique: -2, perception: 2, element: 5 } },
@@ -99,7 +99,7 @@
     { id: "in_lib", tab: "intern", tier: "intern", minAge: 9, reqCourse: "bc_hum_1", name: "圖書館實習", target: 15, gold: 10, stress: 6, stats: { knowledge: 4, physique: -2, perception: 2 } },
 
     // --- 日常（常態開啟） ---
-    { id: "dy_out", tab: "daily", tier: "daily", name: "出遊", stress: -5, randomBasicBonus: 3, desc: "五大基礎數值隨機 +3" },
+    { id: "dy_out", tab: "daily", tier: "daily", name: "出遊", cost: 30, stress: -5, randomBasicBonus: 3, desc: "五大基礎數值隨機 +3" },
     { id: "dy_rest", tab: "daily", tier: "daily", name: "休息", stress: -3, randomBasicBonus: 1, desc: "五大基礎數值隨機 +1" }
   ];
 
@@ -213,6 +213,13 @@
   }
 
   /* ================= 5. 課程顯示與鎖定規則判定 ================= */
+  function getPlannedCost() {
+    return weekPlan.reduce((sum, id) => {
+      if (!id) return sum;
+      return sum + (COURSE_MAP[id]?.cost || 0);
+    }, 0);
+  }
+
   function isCourseCompleted(courseId) {
     const c = COURSE_MAP[courseId];
     if (!c || !c.target) return false;
@@ -220,8 +227,13 @@
   }
 
   function evaluateCourseStatus(c) {
-    // 日常永遠開放
-    if (c.tab === "daily") return { visible: true, locked: false, reason: "" };
+    // 日常永遠顯示，但需檢查花費金幣是否足夠
+    if (c.tab === "daily") {
+      if (c.cost && state.gold - getPlannedCost() < c.cost) {
+        return { visible: true, locked: true, reason: `金幣不足（需 ${c.cost} G）` };
+      }
+      return { visible: true, locked: false, reason: "" };
+    }
 
     // 未入學時，魔法與課程不開放
     if (state.academyId === "none" && (c.tab === "magic" || c.tab === "course")) {
@@ -273,6 +285,10 @@
       }
     }
 
+    if (c.cost && state.gold - getPlannedCost() < c.cost) {
+      return { visible: true, locked: true, reason: `金幣不足（需 ${c.cost} G）` };
+    }
+
     return { visible: true, locked: false, reason: "" };
   }
 
@@ -308,6 +324,7 @@
           playSfx(dom.sfxClick);
           weekPlan[idx] = null;
           renderWeekSlots();
+          renderCourseList();
         });
       }
       dom.weekSlots.appendChild(btn);
@@ -336,6 +353,7 @@
         });
       }
       if (c.gold) tags.push(`<span class="tag-gold">+${c.gold} G</span>`);
+      if (c.cost) tags.push(`<span class="tag-neg">-${c.cost} G</span>`);
       tags.push(`<span class="tag-stress">壓力${c.stress > 0 ? `+${c.stress}` : c.stress}</span>`);
 
       const btn = document.createElement("button");
@@ -359,6 +377,7 @@
           playSfx(dom.sfxClick);
           weekPlan[emptyIdx] = c.id;
           renderWeekSlots();
+          renderCourseList();
         });
       }
 
@@ -417,10 +436,14 @@
         deltaStats[pick] = (deltaStats[pick] || 0) + applied;
       }
 
-      // 3. 薪資
+      // 3. 薪資收入與活動花費
       if (c.gold) {
         state.gold += c.gold;
         deltaGold += c.gold;
+      }
+      if (c.cost) {
+        state.gold = Math.max(0, state.gold - c.cost);
+        deltaGold -= c.cost;
       }
 
       // 4. 累計堂數與升階提示
@@ -467,9 +490,11 @@
       .map(([k, v]) => `${STAT_LABELS[k]} ${v > 0 ? `+${v}` : v}`)
       .join(" ");
 
+    const goldSummary = deltaGold > 0 ? `+${deltaGold} G` : `${deltaGold} G`;
+
     dom.resultBody.innerHTML = `
       <p><strong>數值變化：</strong>${statSummary || "無變化"}</p>
-      <p><strong>金幣收入：</strong>+${deltaGold} G（目前 ${state.gold} G）</p>
+      <p><strong>金幣變化：</strong>${goldSummary}（目前 ${state.gold} G）</p>
       <p><strong>壓力變化：</strong>${prevStress} → ${state.stress} / ${STRESS_MAX}</p>
       ${notes.map((n) => `<p>${n}</p>`).join("")}
     `;
@@ -541,6 +566,7 @@
     playSfx(dom.sfxClick);
     weekPlan = Array(7).fill(null);
     renderWeekSlots();
+    renderCourseList();
   });
 
   dom.btnRunWeek.addEventListener("click", () => {
