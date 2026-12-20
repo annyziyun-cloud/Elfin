@@ -668,28 +668,30 @@ html[lang^="en"] .tab-btn {
 .anime-center-box {
   position: relative;
   z-index: 3;
-  width: 56cqw;
+  width: 68cqw;
+  padding: 4.5cqw 6.5cqw 4.8cqw;
+  background: url("../assets/images/room/bg-bag.png") center / 100% 100% no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.2cqw;
+  gap: 1.1cqw;
 }
 
 .anime-day-title {
-  padding: 0.4cqw 1.6cqw;
+  padding: 0.38cqw 1.6cqw;
   border-radius: 999px;
-  background: rgba(250, 244, 234, 0.14);
-  border: 1px solid rgba(250, 244, 234, 0.28);
-  color: #fffaf2;
+  background: rgba(138, 117, 102, 0.14);
+  border: 1px solid rgba(138, 117, 102, 0.3);
+  color: var(--ink-primary);
   font-family: "Lora", "Quicksand", serif;
   font-size: 1.45cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
-/* 置中動畫框（不滿版） */
+/* 置中動畫框（留出紙張邊距，不貼邊） */
 .anime-frame {
-  width: 100%;
+  width: 82%;
   aspect-ratio: 16 / 10;
   display: grid;
   place-items: center;
@@ -731,7 +733,7 @@ html[lang^="en"] .tab-btn {
   font-weight: 700;
 }
 
-/* 0 - 100% 進度條 */
+/* 0 - 100% 進度條（配合淺色紙張底圖） */
 .anime-progress-wrap {
   width: 78%;
   display: flex;
@@ -743,8 +745,8 @@ html[lang^="en"] .tab-btn {
   flex: 1;
   height: 1.1cqw;
   border-radius: 999px;
-  background: rgba(255, 250, 242, 0.2);
-  border: 1px solid rgba(255, 250, 242, 0.35);
+  background: rgba(255, 250, 242, 0.85);
+  border: 1.2px solid rgba(138, 117, 102, 0.45);
   overflow: hidden;
   padding: 0.12cqw;
 }
@@ -763,7 +765,7 @@ html[lang^="en"] .tab-btn {
   font-family: "Lora", serif;
   font-size: 1.25cqw;
   font-weight: 700;
-  color: #fffaf2;
+  color: var(--ink-primary);
 }
 
 /* 右下角略過鈕 */
