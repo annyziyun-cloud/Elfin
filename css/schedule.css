@@ -584,11 +584,47 @@ body {
 .chip-gold { color: var(--gold-text); }
 
 .detail-lock-box {
-  padding: 0.6cqw 0.9cqw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45cqw;
+  padding: 0.65cqw 0.95cqw;
   border-radius: 0.8cqw;
   background: rgba(181, 77, 66, 0.12);
   color: var(--neg-red);
   font-weight: 700;
+}
+
+.lock-stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25cqw;
+  padding: 0.12cqw 0.55cqw;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.72);
+}
+
+.lock-stat-icon {
+  width: 1.75cqw;
+  height: 1.75cqw;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* 英文語系微調：避免較長課程名超出按鈕 */
+html[lang^="en"] .course-card {
+  font-size: 1.05cqw;
+  letter-spacing: 0.02em;
+}
+
+html[lang^="en"] .day-pill {
+  font-size: 0.96cqw;
+}
+
+html[lang^="en"] .tab-btn {
+  font-size: 1.12cqw;
+  letter-spacing: 0.03em;
 }
 
 .modal-ok-btn {
