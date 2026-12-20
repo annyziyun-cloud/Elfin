@@ -644,3 +644,191 @@ html[lang^="en"] .tab-btn {
 .modal-ok-btn:hover {
   filter: brightness(1.05);
 }
+
+/* ================= 9. 過場動畫遮罩與兩側飄浮數值 ================= */
+.anime-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(24, 17, 13, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.anime-float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.anime-center-box {
+  position: relative;
+  z-index: 3;
+  width: 56cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqw;
+}
+
+.anime-day-title {
+  padding: 0.4cqw 1.6cqw;
+  border-radius: 999px;
+  background: rgba(250, 244, 234, 0.14);
+  border: 1px solid rgba(250, 244, 234, 0.28);
+  color: #fffaf2;
+  font-family: "Lora", "Quicksand", serif;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 置中動畫框（不滿版） */
+.anime-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.anime-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.9cqw 2.2cqw rgba(0, 0, 0, 0.45));
+  user-select: none;
+}
+
+/* 尚未繪製動畫圖的課程占位樣式 */
+.anime-fallback {
+  width: 72%;
+  height: 78%;
+  border-radius: 1.6cqw;
+  background: #faf4ea;
+  border: 0.25cqw solid #574132;
+  box-shadow: 0 0.9cqw 2.2cqw rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  color: var(--ink-primary);
+}
+
+.anime-fallback-icon {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  object-fit: contain;
+}
+
+.anime-fallback-text {
+  font-size: 1.6cqw;
+  font-weight: 700;
+}
+
+/* 0 - 100% 進度條 */
+.anime-progress-wrap {
+  width: 78%;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.anime-progress-track {
+  flex: 1;
+  height: 1.1cqw;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.2);
+  border: 1px solid rgba(255, 250, 242, 0.35);
+  overflow: hidden;
+  padding: 0.12cqw;
+}
+
+.anime-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0cf8d, #dca04d);
+  transition: width 0.12s linear;
+}
+
+.anime-progress-text {
+  min-width: 4cqw;
+  text-align: right;
+  font-family: "Lora", serif;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  color: #fffaf2;
+}
+
+/* 右下角略過鈕 */
+.anime-skip-btn {
+  position: absolute;
+  right: 3cqw;
+  bottom: 2.6cqw;
+  z-index: 4;
+  padding: 0.45cqw 1.2cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 242, 0.35);
+  background: rgba(255, 250, 242, 0.12);
+  color: #fffaf2;
+  font-family: inherit;
+  font-size: 1.05cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.anime-skip-btn:hover {
+  background: rgba(255, 250, 242, 0.25);
+  transform: scale(1.04);
+}
+
+/* 兩側隨機散落的天賦圖示 +1 / +2 飄浮特效 */
+.float-stat-item {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.35cqw 0.85cqw;
+  border-radius: 999px;
+  background: rgba(250, 244, 234, 0.92);
+  box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.32);
+  font-family: "Lora", "Quicksand", serif;
+  font-size: 1.35cqw;
+  font-weight: 700;
+  color: var(--pos-green);
+  white-space: nowrap;
+  opacity: 0;
+  animation: floatStatPop 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.float-stat-item img {
+  width: 2.2cqw;
+  height: 2.2cqw;
+  object-fit: contain;
+}
+
+@keyframes floatStatPop {
+  0% {
+    opacity: 0;
+    transform: translateY(1.2cqw) scale(0.72) rotate(var(--rot, 0deg));
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08) rotate(var(--rot, 0deg));
+  }
+  80% {
+    opacity: 0.95;
+    transform: translateY(-2.4cqw) scale(1) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3.8cqw) scale(0.92) rotate(var(--rot, 0deg));
+  }
+}
