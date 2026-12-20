@@ -510,7 +510,7 @@
     bag: () => openRoomModule("bag.html"),
     allowance: () => openRoomModule("allowance.html"),
     wardrobe: () => openRoomModule("wardrobe.html"),
-    schedule: placeholder("roomBtnSchedule"),
+    schedule: () => openRoomModule("schedule.html"),
     diary: placeholder("roomBtnDiary"),
     mailbox: () => openRoomModule("mailbox.html"),
     outing: () => {
