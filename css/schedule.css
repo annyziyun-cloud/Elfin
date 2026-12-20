@@ -662,7 +662,7 @@ html[lang^="en"] .tab-btn {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 2;
+  z-index: 5;
 }
 
 .anime-center-box {
