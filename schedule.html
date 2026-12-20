@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule - My Elfin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/schedule.css">
+
+  <script src="js/lang.js" defer></script>
+  <script src="js/saves.js" defer></script>
+  <script src="js/transition.js" defer></script>
+  <script src="js/schedule.js" defer></script>
+</head>
+<body>
+  <main class="schedule-stage" aria-label="My Elfin 安排日程頁面">
+
+    <!-- 房間虛化底圖 -->
+    <img
+      class="room-bg-blur"
+      id="roomBgBlur"
+      src="assets/images/room/bg-room-day.jpg"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
+    <div class="room-scrim" aria-hidden="true"></div>
+
+    <!-- 中央手帳卡片 -->
+    <section class="schedule-card" aria-labelledby="schedulePageTitle">
+
+      <!-- 左上返回 / 右上關閉 -->
+      <button type="button" class="card-nav-btn btn-back" id="btnBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"></path>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="card-nav-btn btn-close" id="btnClose" aria-label="關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- 頂部標題與即時狀態列 -->
+      <header class="schedule-header">
+        <h1 class="schedule-title" id="schedulePageTitle" data-i18n="scheduleTitle">安排日程</h1>
+        <div class="status-strip">
+          <span class="status-pill" id="hudAgeWeek">5歲 · 第 1 週</span>
+          <span class="status-pill" id="hudAcademy">奧蕾莉亞元素學院</span>
+          <span class="status-pill" id="hudGold">0 G</span>
+          <span class="status-pill pill-stress" id="hudStress">壓力 50 / 100</span>
+          <span class="status-pill pill-sick" id="hudSickBadge" hidden>生病中（無法獲得正向數值）</span>
+        </div>
+      </header>
+
+      <!-- 雙欄主體：左 7 格週排程 / 右課程與分類分頁 -->
+      <div class="schedule-layout">
+
+        <!-- 左欄：本週 7 天排程 -->
+        <section class="plan-panel" aria-label="本週七日行程">
+          <div class="panel-top">
+            <h2 class="panel-heading" data-i18n="scheduleWeekPlan">本週排程（7 格）</h2>
+            <span class="slot-counter" id="slotCounter">0 / 7</span>
+          </div>
+
+          <div class="week-slots" id="weekSlots"></div>
+
+          <div class="plan-actions">
+            <button type="button" class="action-btn btn-secondary" id="btnClearSlots" data-i18n="scheduleClear">清空排程</button>
+            <button type="button" class="action-btn btn-primary" id="btnRunWeek" disabled data-i18n="scheduleRun">執行本週日程</button>
+          </div>
+        </section>
+
+        <!-- 右欄：分類分頁與可選清單 -->
+        <section class="catalog-panel" aria-label="課程與活動清單">
+          <div class="tab-bar" id="tabBar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="magic" role="tab" data-i18n="scheduleTabMagic">魔法</button>
+            <button type="button" class="tab-btn" data-tab="course" role="tab" data-i18n="scheduleTabCourse">課程</button>
+            <button type="button" class="tab-btn" data-tab="intern" role="tab" data-i18n="scheduleTabIntern">實習</button>
+            <button type="button" class="tab-btn" data-tab="daily" role="tab" data-i18n="scheduleTabDaily">日常</button>
+          </div>
+
+          <div class="course-list" id="courseList"></div>
+        </section>
+
+      </div>
+
+      <!-- 開發測試工具列（確認運作正常後可整塊移除） -->
+      <footer class="dev-bar" aria-label="測試工具列">
+        <span class="dev-label">測試模式：</span>
+        <button type="button" class="dev-btn" data-preset="age5_none">5歲未入學</button>
+        <button type="button" class="dev-btn" data-preset="age5_el">5歲元素</button>
+        <button type="button" class="dev-btn" data-preset="age9_el">9歲(開進階/實習)</button>
+        <button type="button" class="dev-btn" data-preset="age13_el">13歲(關基礎/開專精)</button>
+        <button type="button" class="dev-btn" id="btnTestClinic">模擬去診所</button>
+        <button type="button" class="dev-btn dev-btn-reset" id="btnResetAll">一鍵還原原始值</button>
+      </footer>
+
+    </section>
+
+    <!-- 本週結算彈窗 -->
+    <div class="result-modal" id="resultModal" hidden>
+      <div class="result-box" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <h2 class="result-title" id="resultTitle" data-i18n="scheduleResultTitle">本週日程結算</h2>
+        <div class="result-body" id="resultBody"></div>
+        <button type="button" class="action-btn btn-primary result-ok-btn" id="btnResultOk" data-i18n="scheduleResultOk">確認</button>
+      </div>
+    </div>
+
+  </main>
+
+  <audio id="scheduleBgm" src="assets/audio/title-bgm.mp3" loop preload="auto"></audio>
+  <audio id="sfxHover" src="assets/audio/sfx-hover.mp3" preload="auto"></audio>
+  <audio id="sfxClick" src="assets/audio/sfx-click.mp3" preload="auto"></audio>
+</body>
+</html>
