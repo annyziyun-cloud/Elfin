@@ -30,13 +30,12 @@
 
   const ACADEMY_NAMES = {
     none: "未入學",
-    element: "奧蕾莉亞元素學院",
-    barrier: "奧蕾莉亞結界學院",
-    military: "奧蕾莉亞邊境軍校"
+    element: "元素學院",
+    barrier: "結界學院",
+    military: "邊境軍校"
   };
 
   /* ================= 2. 完整課程、實習、日常資料庫 ================= */
-  // 壓力規則：基礎 +5 / 進階 +8 / 專精 +10 / 實習 +6 / 出遊 -5 (花費 30 G) / 休息 -3
   const COURSES = [
     // --- 第一階段（5-8歲）基礎魔法 ---
     { id: "bm_el_1", tab: "magic", tier: "basic", name: "基礎元素 (一)", target: 20, nextId: "bm_el_2", stress: 5, stats: { knowledge: -2, craft: 3, charm: 2, physique: -2, perception: 2, element: 5 } },
@@ -105,13 +104,13 @@
 
   const COURSE_MAP = Object.fromEntries(COURSES.map((c) => [c.id, c]));
 
-  /* ================= 3. 初始狀態產生器（含一鍵還原原始值） ================= */
+  /* ================= 3. 初始狀態與存檔同步 ================= */
   function createInitialState() {
     return {
       age: 5,
-      weekInYear: 1,        // 每年 3 週 (1~3)
-      totalWeeksDone: 0,    // 全遊戲累計完成週數 (0~36)
-      academyId: "element", // 測試預設已入學元素學院，可用測試列切未入學
+      weekInYear: 1,
+      totalWeeksDone: 0,
+      academyId: "element",
       gold: 0,
       stress: STRESS_INITIAL,
       isSick: false,
@@ -126,14 +125,15 @@
         barrier: 20,
         healing: 0
       },
-      courseCounts: {},     // { bm_el_1: 5, ... }
-      certs: []             // 測試用證書陣列，例如 ["cert_basic_el"]
+      courseCounts: {},
+      certs: []
     };
   }
 
   let state = loadState();
   let activeTab = "magic";
   let weekPlan = Array(7).fill(null);
+  let isDetailMode = false;
 
   function loadState() {
     try {
@@ -146,7 +146,6 @@
   function saveState() {
     try {
       localStorage.setItem(SCHEDULE_STATE_KEY, JSON.stringify(state));
-      // 同步寫入 currentSave 方便 Profile / Talents 頁測試讀取
       const prev = JSON.parse(localStorage.getItem(CURRENT_SAVE_KEY) || "{}");
       const stage = state.age <= 8 ? 1 : state.age <= 12 ? 2 : 3;
       const weekInStage = state.totalWeeksDone % 12;
@@ -173,22 +172,29 @@
 
   /* ================= 4. 畫面元素與音效 ================= */
   const dom = {
+    stage: document.getElementById("scheduleStage"),
     btnBack: document.getElementById("btnBack"),
     btnClose: document.getElementById("btnClose"),
-    hudAgeWeek: document.getElementById("hudAgeWeek"),
-    hudAcademy: document.getElementById("hudAcademy"),
     hudGold: document.getElementById("hudGold"),
     hudStress: document.getElementById("hudStress"),
     hudSickBadge: document.getElementById("hudSickBadge"),
-    slotCounter: document.getElementById("slotCounter"),
+    hudAgeAcademy: document.getElementById("hudAgeAcademy"),
+    btnDetailMode: document.getElementById("btnDetailMode"),
+    detailModeBanner: document.getElementById("detailModeBanner"),
     weekSlots: document.getElementById("weekSlots"),
     btnClearSlots: document.getElementById("btnClearSlots"),
     btnRunWeek: document.getElementById("btnRunWeek"),
     tabBar: document.getElementById("tabBar"),
     courseList: document.getElementById("courseList"),
+    detailModal: document.getElementById("detailModal"),
+    detailModalTitle: document.getElementById("detailModalTitle"),
+    detailModalProgress: document.getElementById("detailModalProgress"),
+    detailModalBody: document.getElementById("detailModalBody"),
+    btnDetailClose: document.getElementById("btnDetailClose"),
     resultModal: document.getElementById("resultModal"),
     resultBody: document.getElementById("resultBody"),
     btnResultOk: document.getElementById("btnResultOk"),
+    btnTestGold: document.getElementById("btnTestGold"),
     btnTestClinic: document.getElementById("btnTestClinic"),
     btnResetAll: document.getElementById("btnResetAll"),
     sfxHover: document.getElementById("sfxHover"),
@@ -212,12 +218,9 @@
     el.play().catch(() => {});
   }
 
-  /* ================= 5. 課程顯示與鎖定規則判定 ================= */
+  /* ================= 5. 課程顯示與鎖定判定 ================= */
   function getPlannedCost() {
-    return weekPlan.reduce((sum, id) => {
-      if (!id) return sum;
-      return sum + (COURSE_MAP[id]?.cost || 0);
-    }, 0);
+    return weekPlan.reduce((sum, id) => sum + (id ? (COURSE_MAP[id]?.cost || 0) : 0), 0);
   }
 
   function isCourseCompleted(courseId) {
@@ -227,7 +230,6 @@
   }
 
   function evaluateCourseStatus(c) {
-    // 日常永遠顯示，但需檢查花費金幣是否足夠
     if (c.tab === "daily") {
       if (c.cost && state.gold - getPlannedCost() < c.cost) {
         return { visible: true, locked: true, reason: `金幣不足（需 ${c.cost} G）` };
@@ -235,77 +237,88 @@
       return { visible: true, locked: false, reason: "" };
     }
 
-    // 未入學時，魔法與課程不開放
     if (state.academyId === "none" && (c.tab === "magic" || c.tab === "course")) {
       return { visible: false, locked: true, reason: "請先完成入學" };
     }
+    if (state.age >= 13 && c.tier === "basic") return { visible: false, locked: true, reason: "" };
+    if (c.minAge && state.age < c.minAge) return { visible: false, locked: true, reason: "" };
+    if (c.academies && !c.academies.includes(state.academyId)) return { visible: false, locked: true, reason: "" };
+    if (c.nextId && isCourseCompleted(c.id)) return { visible: false, locked: true, reason: "" };
+    if (c.prevId && !isCourseCompleted(c.prevId)) return { visible: false, locked: true, reason: "" };
 
-    // 13 歲基礎課關閉（基礎魔法、基礎課程）
-    if (state.age >= 13 && c.tier === "basic") {
-      return { visible: false, locked: true, reason: "" };
-    }
-
-    // 年齡門檻（9歲進階/實習、13歲專精）
-    if (c.minAge && state.age < c.minAge) {
-      return { visible: false, locked: true, reason: "" };
-    }
-
-    // 學院專屬篩選
-    if (c.academies && !c.academies.includes(state.academyId)) {
-      return { visible: false, locked: true, reason: "" };
-    }
-
-    // 同系列進階取代：若 (一) 已修滿且有下一階，隱藏 (一)；若上一階還沒修滿，隱藏 (二)
-    if (c.nextId && isCourseCompleted(c.id)) {
-      return { visible: false, locked: true, reason: "" };
-    }
-    if (c.prevId && !isCourseCompleted(c.prevId)) {
-      return { visible: false, locked: true, reason: "" };
-    }
-
-    // 鎖定條件（顯示於列表但反灰並提示原因）
     if (c.reqCert && !state.certs.includes(c.reqCert)) {
       return { visible: true, locked: true, reason: "需先取得對應基礎魔法證書" };
     }
-
     if (c.reqCourse && !isCourseCompleted(c.reqCourse)) {
-      const reqName = COURSE_MAP[c.reqCourse]?.name || "";
-      return { visible: true, locked: true, reason: `需先修滿：${reqName}` };
+      return { visible: true, locked: true, reason: `需先修滿：${COURSE_MAP[c.reqCourse]?.name || ""}` };
     }
-
     if (c.reqStats) {
       const lacks = [];
       Object.entries(c.reqStats).forEach(([k, minVal]) => {
-        if ((state.stats[k] || 0) < minVal) {
-          lacks.push(`${STAT_LABELS[k]} ≥ ${minVal}`);
-        }
+        if ((state.stats[k] || 0) < minVal) lacks.push(`${STAT_LABELS[k]} ≥ ${minVal}`);
       });
-      if (lacks.length > 0) {
-        return { visible: true, locked: true, reason: `前置：${lacks.join("、")}` };
-      }
+      if (lacks.length > 0) return { visible: true, locked: true, reason: `前置條件：${lacks.join("、")}` };
     }
-
     if (c.cost && state.gold - getPlannedCost() < c.cost) {
       return { visible: true, locked: true, reason: `金幣不足（需 ${c.cost} G）` };
     }
-
     return { visible: true, locked: false, reason: "" };
   }
 
-  /* ================= 6. 畫面渲染 ================= */
+  /* ================= 6. DETAIL 詳情小卡彈窗 ================= */
+  function openCourseDetail(courseId) {
+    const c = COURSE_MAP[courseId];
+    if (!c) return;
+    const status = evaluateCourseStatus(c);
+    const count = state.courseCounts[c.id] || 0;
+
+    dom.detailModalTitle.textContent = c.name;
+    dom.detailModalProgress.textContent = c.target
+      ? `進度：${count} / ${c.target} 堂`
+      : (c.tab === "daily" ? "常態活動" : `累計 ${count} 堂（可續修）`);
+
+    const chips = [];
+    if (c.desc) chips.push(`<span class="detail-chip chip-pos">${c.desc}</span>`);
+    if (c.stats) {
+      Object.entries(c.stats).forEach(([k, val]) => {
+        const cls = val > 0 ? "chip-pos" : "chip-neg";
+        chips.push(`<span class="detail-chip ${cls}">${STAT_LABELS[k]} ${val > 0 ? `+${val}` : val}</span>`);
+      });
+    }
+    if (c.gold) chips.push(`<span class="detail-chip chip-gold">薪資 +${c.gold} G</span>`);
+    if (c.cost) chips.push(`<span class="detail-chip chip-neg">花費 -${c.cost} G</span>`);
+    chips.push(`<span class="detail-chip">壓力 ${c.stress > 0 ? `+${c.stress}` : c.stress}</span>`);
+
+    dom.detailModalBody.innerHTML = `
+      <div class="detail-tags">${chips.join("")}</div>
+      ${status.locked ? `<div class="detail-lock-box">🔒 ${status.reason}</div>` : ""}
+    `;
+    dom.detailModal.hidden = false;
+  }
+
+  function setDetailMode(active) {
+    isDetailMode = Boolean(active);
+    dom.stage.classList.toggle("is-detail-mode", isDetailMode);
+    dom.btnDetailMode.classList.toggle("is-active", isDetailMode);
+    dom.btnDetailMode.setAttribute("aria-pressed", String(isDetailMode));
+    dom.detailModeBanner.hidden = !isDetailMode;
+    renderCourseList();
+  }
+
+  /* ================= 7. 畫面渲染 ================= */
   function renderHUD() {
-    dom.hudAgeWeek.textContent = `${state.age} 歲 · 第 ${state.weekInYear} / 3 週`;
-    dom.hudAcademy.textContent = ACADEMY_NAMES[state.academyId] || "未入學";
     dom.hudGold.textContent = `${state.gold} G`;
-    dom.hudStress.textContent = `壓力 ${state.stress} / ${STRESS_MAX}`;
+    dom.hudStress.textContent = `${state.stress} / ${STRESS_MAX}`;
     dom.hudStress.classList.toggle("is-high", state.stress >= 80);
     dom.hudSickBadge.hidden = !state.isSick;
+    if (dom.hudAgeAcademy) {
+      dom.hudAgeAcademy.textContent = `${state.age}歲 W${state.weekInYear} · ${ACADEMY_NAMES[state.academyId] || "未入學"}`;
+    }
   }
 
   function renderWeekSlots() {
     const dayNames = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
     const filledCount = weekPlan.filter(Boolean).length;
-    dom.slotCounter.textContent = `${filledCount} / 7`;
     dom.btnRunWeek.disabled = filledCount < 7;
 
     dom.weekSlots.innerHTML = "";
@@ -313,18 +326,20 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `day-slot${courseId ? " is-filled" : ""}`;
-      const label = courseId ? COURSE_MAP[courseId].name : "點擊右側項目加入";
       btn.innerHTML = `
         <span class="day-label">${dayNames[idx]}</span>
-        <span class="day-content">${label}</span>
-        ${courseId ? `<span class="day-remove">×</span>` : ""}
+        <span class="day-pill">${courseId ? COURSE_MAP[courseId].name : ""}</span>
       `;
       if (courseId) {
         btn.addEventListener("click", () => {
           playSfx(dom.sfxClick);
-          weekPlan[idx] = null;
-          renderWeekSlots();
-          renderCourseList();
+          if (isDetailMode) {
+            openCourseDetail(courseId);
+          } else {
+            weekPlan[idx] = null;
+            renderWeekSlots();
+            renderCourseList();
+          }
         });
       }
       dom.weekSlots.appendChild(btn);
@@ -341,45 +356,29 @@
       if (!status.visible) return;
       renderedCount++;
 
-      const count = state.courseCounts[c.id] || 0;
-      const progressText = c.target ? `${count} / ${c.target} 堂` : (c.tab === "daily" ? "常態" : "可續修");
-
-      const tags = [];
-      if (c.desc) tags.push(`<span class="tag-pos">${c.desc}</span>`);
-      if (c.stats) {
-        Object.entries(c.stats).forEach(([k, val]) => {
-          const cls = val > 0 ? "tag-pos" : "tag-neg";
-          tags.push(`<span class="${cls}">${STAT_LABELS[k]}${val > 0 ? `+${val}` : val}</span>`);
-        });
-      }
-      if (c.gold) tags.push(`<span class="tag-gold">+${c.gold} G</span>`);
-      if (c.cost) tags.push(`<span class="tag-neg">-${c.cost} G</span>`);
-      tags.push(`<span class="tag-stress">壓力${c.stress > 0 ? `+${c.stress}` : c.stress}</span>`);
-
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "course-card";
-      btn.disabled = status.locked;
-      btn.innerHTML = `
-        <div class="course-top">
-          <span class="course-name">${c.name}</span>
-          <span class="course-progress">${progressText}</span>
-        </div>
-        <div class="course-tags">${tags.join("")}</div>
-        ${status.locked ? `<div class="course-lock-reason">${status.reason}</div>` : ""}
-      `;
+      btn.className = `course-card${status.locked ? " is-locked" : ""}${isDetailMode ? " is-detail-clickable" : ""}`;
+      btn.innerHTML = `${status.locked ? "🔒 " : ""}${c.name}`;
 
-      if (!status.locked) {
-        btn.addEventListener("mouseenter", () => playSfx(dom.sfxHover));
-        btn.addEventListener("click", () => {
-          const emptyIdx = weekPlan.findIndex((item) => item === null);
-          if (emptyIdx === -1) return;
+      btn.addEventListener("mouseenter", () => {
+        if (!status.locked || isDetailMode) playSfx(dom.sfxHover);
+      });
+
+      btn.addEventListener("click", () => {
+        if (isDetailMode) {
           playSfx(dom.sfxClick);
-          weekPlan[emptyIdx] = c.id;
-          renderWeekSlots();
-          renderCourseList();
-        });
-      }
+          openCourseDetail(c.id);
+          return;
+        }
+        if (status.locked) return;
+        const emptyIdx = weekPlan.findIndex((item) => item === null);
+        if (emptyIdx === -1) return;
+        playSfx(dom.sfxClick);
+        weekPlan[emptyIdx] = c.id;
+        renderWeekSlots();
+        renderCourseList();
+      });
 
       dom.courseList.appendChild(btn);
     });
@@ -400,7 +399,7 @@
     renderCourseList();
   }
 
-  /* ================= 7. 執行本週 7 格結算 ================= */
+  /* ================= 8. 執行本週 7 格結算 ================= */
   function runWeekSchedule() {
     if (weekPlan.some((item) => !item)) return;
 
@@ -413,14 +412,12 @@
       const c = COURSE_MAP[courseId];
       if (!c) return;
 
-      // 1. 壓力增減與生病判定
       state.stress = Math.max(0, Math.min(STRESS_MAX, state.stress + (c.stress || 0)));
       if (state.stress >= STRESS_MAX && !state.isSick) {
         state.isSick = true;
         notes.push("⚠ 壓力達到上限，進入「生病」狀態！生病期間無法獲得正向數值，請前往診所治療。");
       }
 
-      // 2. 屬性計算（生病時阻擋所有正向成長）
       if (c.stats) {
         Object.entries(c.stats).forEach(([k, val]) => {
           const applied = state.isSick && val > 0 ? 0 : val;
@@ -436,7 +433,6 @@
         deltaStats[pick] = (deltaStats[pick] || 0) + applied;
       }
 
-      // 3. 薪資收入與活動花費
       if (c.gold) {
         state.gold += c.gold;
         deltaGold += c.gold;
@@ -446,7 +442,6 @@
         deltaGold -= c.cost;
       }
 
-      // 4. 累計堂數與升階提示
       if (c.tab !== "daily") {
         const before = state.courseCounts[c.id] || 0;
         const after = before + 1;
@@ -461,15 +456,13 @@
       }
     });
 
-    // 5. 推進 1 週（每年 3 週；8 歲第 3 週結束時結算第一階段學院 1.25 倍加成）
     state.totalWeeksDone += 1;
     if (state.weekInYear < 3) {
       state.weekInYear += 1;
     } else {
       if (state.age === 8 && !state.stage1BonusApplied && ACADEMY_BONUS_STATS[state.academyId]) {
         state.stage1BonusApplied = true;
-        const bonusKeys = ACADEMY_BONUS_STATS[state.academyId];
-        bonusKeys.forEach((k) => {
+        ACADEMY_BONUS_STATS[state.academyId].forEach((k) => {
           const gain = Math.round(state.stats[k] * 0.25);
           state.stats[k] += gain;
           deltaStats[k] = (deltaStats[k] || 0) + gain;
@@ -484,12 +477,10 @@
     saveState();
     renderAll();
 
-    // 顯示結算彈窗
     const statSummary = Object.entries(deltaStats)
       .filter(([, v]) => v !== 0)
       .map(([k, v]) => `${STAT_LABELS[k]} ${v > 0 ? `+${v}` : v}`)
       .join(" ");
-
     const goldSummary = deltaGold > 0 ? `+${deltaGold} G` : `${deltaGold} G`;
 
     dom.resultBody.innerHTML = `
@@ -501,10 +492,11 @@
     dom.resultModal.hidden = false;
   }
 
-  /* ================= 8. 一鍵還原原始值 & 測試切換 ================= */
+  /* ================= 9. 測試與還原功能 ================= */
   function resetAllToDefault() {
     state = createInitialState();
     weekPlan = Array(7).fill(null);
+    setDetailMode(false);
     localStorage.removeItem(SCHEDULE_STATE_KEY);
     saveState();
     renderAll();
@@ -513,29 +505,27 @@
   function applyTestPreset(preset) {
     state = createInitialState();
     weekPlan = Array(7).fill(null);
-
     if (preset === "age5_none") {
       state.academyId = "none";
-    } else if (preset === "age5_el") {
-      state.academyId = "element";
     } else if (preset === "age9_el") {
       state.age = 9;
       state.totalWeeksDone = 12;
+      state.gold = 100;
       state.certs = ["cert_basic_el"];
       state.courseCounts = { bm_el_1: 20, bc_pot_1: 12, bc_mus_1: 12, bc_hum_1: 12 };
     } else if (preset === "age13_el") {
       state.age = 13;
       state.totalWeeksDone = 24;
+      state.gold = 200;
       state.certs = ["cert_basic_el", "cert_basic_ba"];
       state.stats = { knowledge: 620, craft: 500, charm: 350, physique: 460, perception: 480, element: 400, barrier: 350, healing: 50 };
       state.courseCounts = { bm_el_1: 20, bc_pot_1: 12, bc_mus_1: 12, bc_hum_1: 12 };
     }
-
     saveState();
     renderAll();
   }
 
-  /* ================= 9. 事件綁定與關閉 ================= */
+  /* ================= 10. 事件綁定 ================= */
   function closeSchedule() {
     if (IS_IN_ROOM_IFRAME) {
       window.parent.postMessage({ type: "CLOSE_ROOM_MODULE" }, "*");
@@ -551,6 +541,24 @@
       playSfx(dom.sfxClick);
       setTimeout(closeSchedule, 120);
     });
+  });
+
+  dom.btnDetailMode.addEventListener("mouseenter", () => playSfx(dom.sfxHover));
+  dom.btnDetailMode.addEventListener("click", () => {
+    playSfx(dom.sfxClick);
+    setDetailMode(!isDetailMode);
+  });
+
+  dom.btnDetailClose.addEventListener("click", () => {
+    playSfx(dom.sfxClick);
+    dom.detailModal.hidden = true;
+  });
+
+  dom.detailModal.addEventListener("click", (e) => {
+    if (e.target === dom.detailModal) {
+      playSfx(dom.sfxClick);
+      dom.detailModal.hidden = true;
+    }
   });
 
   dom.tabBar.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -584,6 +592,13 @@
       playSfx(dom.sfxClick);
       applyTestPreset(btn.dataset.preset);
     });
+  });
+
+  dom.btnTestGold.addEventListener("click", () => {
+    playSfx(dom.sfxClick);
+    state.gold += 100;
+    saveState();
+    renderAll();
   });
 
   dom.btnTestClinic.addEventListener("click", () => {
