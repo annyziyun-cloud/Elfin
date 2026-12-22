@@ -67,16 +67,58 @@
     training: [
       "assets/images/schedule/anime-training.png",
       "assets/images/schedule/anime-training2.png"
+    ],
+    military: [
+      "assets/images/schedule/anime-military.png",
+      "assets/images/schedule/anime-military2.png"
+    ],
+    humanities: [
+      "assets/images/schedule/anime-humanities.png",
+      "assets/images/schedule/anime-humanities2.png"
+    ],
+    draw: [
+      "assets/images/schedule/anime-draw.png",
+      "assets/images/schedule/anime-draw2.png"
+    ],
+    music: [
+      "assets/images/schedule/anime-music.png",
+      "assets/images/schedule/anime-music2.png"
+    ],
+    potions: [
+      "assets/images/schedule/anime-potions.png",
+      "assets/images/schedule/anime-potions2.png"
     ]
   };
 
   const COURSE_ANIME_MAP = {
+    // 基礎與進階魔法
     bm_el_1: "basicmagic", bm_el_2: "basicmagic", bm_el_3: "basicmagic",
     bm_ba_1: "basicmagic", bm_ba_2: "basicmagic", bm_ba_3: "basicmagic",
     am_el_1: "basicmagic", am_el_2: "basicmagic",
     am_ba_1: "basicmagic", am_ba_2: "basicmagic",
+
+    // 體能訓練與進階體能
     bc_phy_1: "training", bc_phy_2: "training",
-    ac_phy_1: "training", ac_phy_2: "training"
+    ac_phy_1: "training", ac_phy_2: "training",
+
+    // 軍訓與實戰軍訓
+    bc_mil: "military", ac_mil: "military",
+
+    // 藝術概論、人文、進階美學、進階人文
+    bc_art0: "humanities", bc_hum_1: "humanities", bc_hum_2: "humanities",
+    ac_aes: "humanities", ac_hum_1: "humanities", ac_hum_2: "humanities",
+
+    // 美術與進階美術
+    bc_art_1: "draw", bc_art_2: "draw",
+    ac_art_1: "draw", ac_art_2: "draw",
+
+    // 音樂與進階音樂
+    bc_mus_1: "music", bc_mus_2: "music",
+    ac_mus_1: "music", ac_mus_2: "music",
+
+    // 基礎與進階魔藥學
+    bc_pot_1: "potions", bc_pot_2: "potions",
+    ac_pot_1: "potions", ac_pot_2: "potions"
   };
 
   function getAnimeFrames(courseId) {
